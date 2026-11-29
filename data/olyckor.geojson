@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.101847887,55.376697941]},"properties":{"land":"SE","typ":"Olycka","msg":"Bärgning lastbil mellan Trelleborg och Maglarp. ","allvar":"Stor påverkan","road":"E6","start":"2026-11-29T05:29:00.000Z"}}]}
