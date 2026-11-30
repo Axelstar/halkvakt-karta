@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[17.208312467,59.642223622]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil","allvar":"Liten påverkan","road":"E18","start":"2026-11-30T00:20:00.000Z"}}]}
