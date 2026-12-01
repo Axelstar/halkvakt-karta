@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[18.210071409,63.014617104]},"properties":{"land":"SE","typ":"Olycka","msg":"Lastbil, singelolycka i höjd med Ullånger. Risk för begränsad framkomlighet.","allvar":"Mycket stor påverkan","road":"E4","start":"2026-12-01T02:49:00.000Z"}}]}
