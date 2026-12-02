@@ -1,7 +1,7 @@
 {
  "https://halkvakt.se/lan/": {
-  "lage": "ny halkrisk i 4 och vinterväglag i 8 av 21 län, kallast −7,8 °C vid Rimjokk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk i 5 och vinterväglag i 8 av 21 län, kallast −7,6 °C vid Rimjokk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/varningar/": {
   "lage": "SMHI varnar i Stora delar av Norrland och Stora delar av Norrlands fjälltrakter. Trafikverket: halka eller vinterväglag på 135 av 141 vägavsnitt där. Uppdaterat var 30:e minut.",
@@ -28,24 +28,24 @@
   "andrad": "2026-12-01T15:30:01+00:00"
  },
  "https://halkvakt.se/lan/kronoberg/": {
-  "lage": "ny halkrisk på 1 av 28 vägavsnitt i Kronobergs län, kallast −0,7 °C vid Flybo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 av 28 vägavsnitt i Kronobergs län, kallast −0,4 °C vid Flybo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/kalmar/": {
-  "lage": "ingen halkrisk på 35 vägavsnitt i Kalmar län, kallast −0,3 °C vid Fagerhult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen halkrisk på 35 vägavsnitt i Kalmar län, kallast −0,1 °C vid Fagerhult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/gotland/": {
   "lage": "ingen halkrisk på 10 vägavsnitt i Gotlands län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-11-30T05:00:03+00:00"
  },
  "https://halkvakt.se/lan/blekinge/": {
-  "lage": "ingen halkrisk på 12 vägavsnitt i Blekinge län, kallast −1,0 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 12 vägavsnitt i Blekinge län, kallast −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/skane/": {
-  "lage": "ingen halkrisk på 88 vägavsnitt i Skåne län, kallast −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 88 vägavsnitt i Skåne län, kallast −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/halland/": {
   "lage": "ingen halkrisk på 23 vägavsnitt i Hallands län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -72,28 +72,28 @@
   "andrad": "2026-12-01T17:00:20+00:00"
  },
  "https://halkvakt.se/lan/gavleborg/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 14 av 27 vägavsnitt i Gävleborgs län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T02:00:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 27 vägavsnitt i Gävleborgs län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/vasternorrland/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 20 av 22 vägavsnitt i Västernorrlands län, kallast −3,9 °C vid Graninge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 2 och vinterväglag på 18 av 22 vägavsnitt i Västernorrlands län, kallast −3,6 °C vid Graninge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/jamtland/": {
-  "lage": "ny halkrisk på 5 och vinterväglag på 8 av 17 vägavsnitt i Jämtlands län, kallast −2,8 °C vid Fors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 5 och vinterväglag på 8 av 17 vägavsnitt i Jämtlands län, kallast −2,6 °C vid Fors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/lan/vasterbotten/": {
   "lage": "ny halkrisk på 7 och vinterväglag på 37 av 44 vägavsnitt i Västerbottens län, kallast −5,8 °C vid Ammarnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/lan/norrbotten/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 57 av 58 vägavsnitt i Norrbottens län, kallast −7,8 °C vid Rimjokk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 57 av 58 vägavsnitt i Norrbottens län, kallast −7,6 °C vid Rimjokk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/vag/e4/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 16 av 53 vägavsnitt på E4, kallast −2,3 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 14 av 53 vägavsnitt på E4, kallast −2,2 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/vag/e6/": {
   "lage": "ingen halkrisk på 24 vägavsnitt på E6, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -108,8 +108,8 @@
   "andrad": "2026-12-01T02:00:02+00:00"
  },
  "https://halkvakt.se/vag/e22/": {
-  "lage": "ingen halkrisk på 19 vägavsnitt på E22, kallast −0,2 °C vid Vånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 19 vägavsnitt på E22, kallast −0,1 °C vid Vånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/vag/rv40/": {
   "lage": "ingen halkrisk på 12 vägavsnitt på väg 40, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -152,8 +152,8 @@
   "andrad": "2026-12-01T01:00:02+00:00"
  },
  "https://halkvakt.se/ort/vaxjo/": {
-  "lage": "ingen halkrisk på 6 vägavsnitt till och från Växjö, vägbanan −0,4 °C vid Nöbbele. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 6 vägavsnitt till och från Växjö, vägbanan 0,0 °C vid Tegnaby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/kalmar/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Kalmar. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -180,8 +180,8 @@
   "andrad": "2026-11-30T05:00:03+00:00"
  },
  "https://halkvakt.se/ort/kristianstad/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Kristianstad, vägbanan −0,2 °C vid Anilla. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Kristianstad, vägbanan −0,1 °C vid Vånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/halmstad/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Halmstad. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -252,56 +252,56 @@
   "andrad": "2026-12-01T01:00:02+00:00"
  },
  "https://halkvakt.se/ort/hudiksvall/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Hudiksvall. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-01T06:00:02+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Hudiksvall. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/sundsvall/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Sundsvall, vägbanan −0,9 °C vid Nedansjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/ort/ornskoldsvik/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Örnsköldsvik, vägbanan −2,1 °C vid Mellansel. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Örnsköldsvik, vägbanan −1,9 °C vid Mellansel. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/harnosand/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Härnösand. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T03:30:20+00:00"
  },
  "https://halkvakt.se/ort/solleftea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Sollefteå, vägbanan −3,9 °C vid Graninge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 3 av 4 vägavsnitt till och från Sollefteå, vägbanan −3,6 °C vid Graninge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/ostersund/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Östersund, vägbanan −1,7 °C vid Lillsjöhögen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Östersund, vägbanan −1,9 °C vid Lillsjöhögen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/umea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 6 av 6 vägavsnitt till och från Umeå, vägbanan 0,0 °C vid Långviksvallen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 6 av 6 vägavsnitt till och från Umeå, vägbanan −0,1 °C vid Långviksvallen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/skelleftea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Skellefteå, vägbanan −1,9 °C vid Kåge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Skellefteå, vägbanan −2,0 °C vid Kåge. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/lycksele/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Lycksele, vägbanan −1,8 °C vid Lillsele. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Lycksele, vägbanan −1,7 °C vid Lillsele. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/vilhelmina/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Vilhelmina, vägbanan −1,8 °C vid Meselefors. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Vilhelmina, vägbanan −1,7 °C vid Meselefors. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/lulea/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Luleå, vägbanan −3,8 °C vid Sävastön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T04:00:02+00:00"
  },
  "https://halkvakt.se/ort/pitea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Piteå, vägbanan −2,3 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Piteå, vägbanan −2,2 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/kiruna/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kiruna, vägbanan −5,4 °C vid Kiruna. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kiruna, vägbanan −5,8 °C vid Kiruna. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/botkyrka/": {
   "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Botkyrka. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -544,12 +544,12 @@
   "andrad": "2026-12-01T06:00:02+00:00"
  },
  "https://halkvakt.se/ort/alvesta/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Alvesta, vägbanan −0,4 °C vid Nöbbele. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Alvesta, vägbanan 0,0 °C vid Tegnaby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/lessebo/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Lessebo, vägbanan −0,4 °C vid Tegnaby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Lessebo, vägbanan −0,1 °C vid Lenhovda. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/ljungby/": {
   "lage": "ingen halkrisk på 5 vägavsnitt till och från Ljungby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -560,16 +560,16 @@
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/ort/tingsryd/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Tingsryd, vägbanan −0,7 °C vid Häradsbäck. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Tingsryd, vägbanan −0,2 °C vid Häradsbäck. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/uppvidinge/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Uppvidinge, vägbanan −0,7 °C vid Flybo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Uppvidinge, vägbanan −0,4 °C vid Flybo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/almhult/": {
-  "lage": "ny halkrisk på 1 av 2 vägavsnitt till och från Älmhult, vägbanan −1,0 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 av 2 vägavsnitt till och från Älmhult, vägbanan −0,6 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/borgholm/": {
   "lage": "ingen halkrisk på 2 vägavsnitt till och från Borgholm. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -584,8 +584,8 @@
   "andrad": "2026-12-01T02:30:02+00:00"
  },
  "https://halkvakt.se/ort/hogsby/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Högsby, vägbanan −0,3 °C vid Fagerhult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Högsby, vägbanan −0,1 °C vid Fagerhult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/monsteras/": {
   "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Mönsterås. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -596,8 +596,8 @@
   "andrad": "2026-11-29T23:30:02+00:00"
  },
  "https://halkvakt.se/ort/nybro/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Nybro, vägbanan 0,0 °C vid Alsterbro. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Nybro. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/oskarshamn/": {
   "lage": "ingen halkrisk på 2 vägavsnitt till och från Oskarshamn. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -616,28 +616,28 @@
   "andrad": "2026-12-01T23:30:20+00:00"
  },
  "https://halkvakt.se/ort/karlshamn/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Karlshamn, vägbanan −0,8 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Karlshamn, vägbanan −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/olofstrom/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Olofström, vägbanan −1,0 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Olofström, vägbanan −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/ronneby/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Ronneby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-11-30T03:00:01+00:00"
  },
  "https://halkvakt.se/ort/solvesborg/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Sölvesborg, vägbanan −0,8 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Sölvesborg, vägbanan −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/bjuv/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Bjuv, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Bjuv, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/bromolla/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Bromölla, vägbanan −0,8 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Bromölla, vägbanan −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/burlov/": {
   "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Burlöv. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -648,32 +648,32 @@
   "andrad": "2026-11-30T09:00:20+00:00"
  },
  "https://halkvakt.se/ort/eslov/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Eslöv, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Eslöv, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/hassleholm/": {
-  "lage": "ingen halkrisk på 7 vägavsnitt till och från Hässleholm, vägbanan −0,2 °C vid Anilla. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 7 vägavsnitt till och från Hässleholm, vägbanan 0,0 °C vid Anilla. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/hoganas/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Höganäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-11-30T03:30:20+00:00"
  },
  "https://halkvakt.se/ort/horby/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Hörby, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Hörby, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/hoor/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Höör, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Höör, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/klippan/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Klippan, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Klippan, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/kavlinge/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Kävlinge, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Kävlinge, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/landskrona/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Landskrona. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -684,12 +684,12 @@
   "andrad": "2026-11-30T05:00:03+00:00"
  },
  "https://halkvakt.se/ort/osby/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Osby, vägbanan −1,0 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Osby, vägbanan −0,6 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/perstorp/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Perstorp, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Perstorp, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/simrishamn/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Simrishamn. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -708,8 +708,8 @@
   "andrad": "2026-11-30T05:00:03+00:00"
  },
  "https://halkvakt.se/ort/svalov/": {
-  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Svalöv, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Svalöv, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/svedala/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Svedala. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -736,16 +736,16 @@
   "andrad": "2026-11-30T03:30:20+00:00"
  },
  "https://halkvakt.se/ort/astorp/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Åstorp, vägbanan −0,6 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Åstorp, vägbanan −0,4 °C vid Röstånga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/orkelljunga/": {
   "lage": "ingen halkrisk på 5 vägavsnitt till och från Örkelljunga. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/ort/ostra-goinge/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Östra Göinge, vägbanan −1,0 °C vid Hunshult. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Östra Göinge, vägbanan −1,1 °C vid Olofström. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/falkenberg/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Falkenberg. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1128,12 +1128,12 @@
   "andrad": "2026-12-01T17:00:20+00:00"
  },
  "https://halkvakt.se/ort/ljusdal/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Ljusdal. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-01T16:00:20+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Ljusdal. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/nordanstig/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Nordanstig. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T02:00:20+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Nordanstig. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/ockelbo/": {
   "lage": "inget väglag rapporterat inom 10 km från Ockelbo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1152,8 +1152,8 @@
   "andrad": "2026-12-01T02:00:02+00:00"
  },
  "https://halkvakt.se/ort/kramfors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Kramfors, vägbanan −2,4 °C vid Gammbodarna. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Kramfors, vägbanan −2,3 °C vid Gammbodarna. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/timra/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Timrå, vägbanan −0,9 °C vid Nedansjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1176,107 +1176,107 @@
   "andrad": "2026-12-02T04:00:02+00:00"
  },
  "https://halkvakt.se/ort/krokom/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 1 av 2 vägavsnitt till och från Krokom, vägbanan −1,5 °C vid Mosjön 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 1 av 2 vägavsnitt till och från Krokom, vägbanan −1,3 °C vid Mosjön 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/ragunda/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Ragunda, vägbanan −2,8 °C vid Fors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Ragunda, vägbanan −2,6 °C vid Fors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/stromsund/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Strömsund, vägbanan −2,1 °C vid Hallviken. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Strömsund, vägbanan −2,0 °C vid Hallviken. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/are/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Åre, vägbanan −2,5 °C vid Åre. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Åre, vägbanan −2,4 °C vid Åre. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/bjurholm/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Bjurholm, vägbanan −0,5 °C vid Nyåker. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/dorotea/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 1 av 2 vägavsnitt till och från Dorotea, vägbanan −1,8 °C vid Meselefors. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 1 av 2 vägavsnitt till och från Dorotea, vägbanan −1,7 °C vid Meselefors. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/mala/": {
-  "lage": "ny halkrisk på 1 av 1 vägavsnitt inom 10 km från Malå, vägbanan −2,6 °C vid Holmfors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 1 av 1 vägavsnitt inom 10 km från Malå, vägbanan −2,5 °C vid Holmfors 2. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/nordmaling/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Nordmaling, vägbanan −0,5 °C vid Nyåker. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/ort/norsjo/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt inom 10 km från Norsjö, vägbanan −2,2 °C vid Bjurträsk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 2 av 2 vägavsnitt inom 10 km från Norsjö, vägbanan −2,1 °C vid Bjurträsk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/robertsfors/": {
   "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Robertsfors. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T03:00:20+00:00"
  },
  "https://halkvakt.se/ort/sorsele/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sorsele, vägbanan −3,6 °C vid Giltjaur. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sorsele, vägbanan −3,5 °C vid Giltjaur. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/storuman/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Storuman, vägbanan −3,2 °C vid Lomselenäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Storuman, vägbanan −3,0 °C vid Lomselenäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/vindeln/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Vindeln, vägbanan −1,1 °C vid Hjuken/Hällnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Vindeln, vägbanan −1,0 °C vid Hjuken/Hällnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/vannas/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Vännäs, vägbanan −0,5 °C vid Nyåker. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/asele/": {
-  "lage": "ny halkrisk på 5 av 5 vägavsnitt till och från Åsele, vägbanan −0,4 °C vid Älgsjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ny halkrisk på 5 av 5 vägavsnitt till och från Åsele, vägbanan −0,3 °C vid Älgsjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/arjeplog/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Arjeplog, vägbanan −3,8 °C vid Allejaur. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Arjeplog, vägbanan −3,5 °C vid Allejaur. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/arvidsjaur/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Arvidsjaur, vägbanan −3,3 °C vid Rönnberg. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Arvidsjaur, vägbanan −3,1 °C vid Rönnberg. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/boden/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Boden, vägbanan −5,1 °C vid Bredåker. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Boden, vägbanan −4,9 °C vid Bredåker. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/gallivare/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Gällivare, vägbanan −7,4 °C vid Leipojärvi. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T04:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Gällivare, vägbanan −7,3 °C vid Leipojärvi. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/haparanda/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Haparanda, vägbanan −0,2 °C vid Salmis. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Haparanda, vägbanan −0,3 °C vid Salmis. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/jokkmokk/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Jokkmokk, vägbanan −6,7 °C vid Vajmat. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2026-12-02T05:00:01+00:00"
  },
  "https://halkvakt.se/ort/kalix/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kalix, vägbanan −0,9 °C vid Töre. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kalix, vägbanan −0,8 °C vid Lappträsk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/pajala/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Pajala, vägbanan −2,4 °C vid Aareavaara. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Pajala, vägbanan −2,3 °C vid Aareavaara. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/alvsbyn/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Älvsbyn, vägbanan −4,2 °C vid Riddarhällan. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Älvsbyn, vägbanan −4,0 °C vid Riddarhällan. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/overkalix/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Överkalix, vägbanan −4,8 °C vid Lansån. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T05:00:01+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Överkalix, vägbanan −4,6 °C vid Lansån. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  },
  "https://halkvakt.se/ort/overtornea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Övertorneå, vägbanan −1,3 °C vid Övertorneå. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2026-12-02T03:00:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Övertorneå, vägbanan −1,2 °C vid Övertorneå. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2026-12-02T05:30:02+00:00"
  }
 }
