@@ -164,6 +164,7 @@
     <!-- 3 · Flikarna -->
     <nav class="flikar" role="tablist" aria-label="Område">
       <button role="tab" data-flik="sajten" aria-selected="true">Sajten</button>
+      <button role="tab" data-flik="sok">Sök</button>
       <button role="tab" data-flik="appen">Appen</button>
       <button role="tab" data-flik="annonser">Annonser</button>
       <button role="tab" data-flik="tidningar">Tidningar</button>
@@ -243,6 +244,26 @@
       </details>
     </section>
 
+    <!-- SÖK -->
+    <section class="flik" id="flik-sok" role="tabpanel" hidden>
+      <p class="ingress">Google-sökningar där halkvakt.se visades, ur Google Search Console: vad folk sökte på, var vi hamnade och hur många som klickade.</p>
+      <div class="ruta">
+        <h2>Google-sök</h2>
+        <table id="sok-tal" class="lankar"></table>
+        <div class="stapel" id="sok-dagar" style="height:110px;margin-top:10px"></div>
+        <div class="axel"><span id="sok-fran"></span><span id="sok-till"></span></div>
+        <div class="forklaring"><em style="background:var(--gul)"></em>klick &nbsp; <em style="background:var(--gul2)"></em>visningar i sökresultatet (egen skala)</div>
+        <p class="forklaring" id="sok-meta"></p>
+      </div>
+      <div class="grid">
+        <div class="ruta"><h2>Sökfrågor som gav klick</h2><table id="sok-fragor" class="lankar"></table>
+          <p class="forklaring" id="sok-dolda"></p></div>
+        <div class="ruta"><h2>Syns ofta, får få klick</h2><table id="sok-mojligheter" class="lankar"></table>
+          <p class="forklaring">Sökfrågor med minst 10 visningar där färre än var tjugonde klickar, och där vi ligger bland de 20 första. Talet till höger är visningar.</p></div>
+      </div>
+      <div class="ruta"><h2>Sidor som hittas via Google</h2><table id="sok-sidor" class="lankar"></table></div>
+    </section>
+
     <!-- ANNONSER -->
     <section class="flik" id="flik-annonser" role="tabpanel" hidden>
       <p class="ingress">Apple Ads, annonserna i App Store: vad de kostar och hur många som installerar appen.</p>
@@ -297,6 +318,7 @@
 <script>
 (function () {
   var API = "https://xmpfztykhyvhmrzsnjrc.supabase.co/functions/v1/besok";
+  var SOK_API = "https://xmpfztykhyvhmrzsnjrc.supabase.co/functions/v1/gsc";
   var LANKAR = [
     ["ht", "HT", "https://halkvakt.se/halsingland?r=ht"],
     ["ljusnan", "Ljusnan", "https://halkvakt.se/halsingland?r=ljusnan"],
@@ -366,7 +388,7 @@
   var korthet = {};
   function ritaKorthet() {
     $("korthet-rubrik").textContent = "I korthet, " + periodText();
-    var rader = [korthet.sajten, korthet.appen, korthet.annonser, korthet.tidningar].filter(Boolean);
+    var rader = [korthet.sajten, sokKorthet(), korthet.appen, korthet.annonser, korthet.tidningar].filter(Boolean);
     $("korthet").innerHTML = rader.map(function (r) { return "<li>" + r + "</li>"; }).join("");
   }
 
@@ -664,8 +686,57 @@
     }).join("") : tomRad();
   }
 
+  // Fliken Sök (3/12): Google Search Console via funktionen gsc. Talen byts en gång per natt, så de hämtas om högst var halvtimme
+  // för samma period. Google räknar dygnen i Stillahavstid och fyller på de senaste dygnen i efterhand.
+  var sokData = null, sokFor = "", sokNar = 0;
+  var pos = function (n) { return n === null || n === undefined ? "–" : Number(n).toLocaleString("sv-SE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+  function sokKorthet() {
+    var s = sokData; if (!s || !s.period || !s.period.visningar) return "";
+    return "Google visade halkvakt.se <b>" + fmt(s.period.visningar) + "</b> gånger i sökresultaten, och <b>" + fmt(s.period.klick) + "</b> klickade sig in.";
+  }
+  function ritaSok(s) {
+    var tomt = tomRad("Inget från Search Console för perioden.");
+    if (!s || !s.forst) {
+      $("sok-tal").innerHTML = tomt; $("sok-dagar").innerHTML = ""; $("sok-fran").textContent = $("sok-till").textContent = "";
+      ["sok-fragor", "sok-mojligheter", "sok-sidor"].forEach(function (id) { $(id).innerHTML = tomRad(); });
+      $("sok-dolda").textContent = ""; $("sok-meta").textContent = "Inga siffror från Search Console än."; return;
+    }
+    var p = s.period, fo = s.fore && s.fore.fran >= s.forst ? s.fore : null;
+    var andel = p.visningar ? dec(100 * p.klick / p.visningar) + " % klickar" : "";
+    $("sok-tal").innerHTML = '<tr><td class="namn"><b>' + stor(periodText()) + '</b><br><span class="meta">' + fmt(p.visningar) + " visningar i sökresultatet" +
+      (andel ? " · " + andel : "") + " · snittposition " + pos(p.position) + (fo ? " · " + jamfort(p.klick, fo.klick) : "") +
+      '</span></td><td class="n">' + fmt(p.klick) + '<br><span class="meta">klick</span></td></tr>';
+    var per = {}; (s.per_dag || []).forEach(function (r) { per[r.dag] = r; });
+    var serie = dygnsserie(per, { klick: 0, visningar: 0 });
+    var vmax = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.r.visningar; })));
+    var kmax = Math.max(1, Math.max.apply(null, serie.map(function (x) { return x.r.klick; })));
+    $("sok-dagar").innerHTML = serie.map(function (x) {
+      return '<div title="' + kortDag(x.dag) + ": " + x.r.klick + " klick, " + x.r.visningar + ' visningar"><i class="b" style="height:' + (55 * x.r.visningar / vmax) + '%"></i><i style="height:' + (45 * x.r.klick / kmax) + '%"></i></div>';
+    }).join("");
+    $("sok-fran").textContent = kortDag(serie[0].dag); $("sok-till").textContent = kortDag(serie[serie.length - 1].dag);
+    $("sok-meta").textContent = "Ur Google Search Console" + (s.hamtad ? ", hämtat " + new Date(s.hamtad).toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short" }) : "") +
+      ". Siffrorna finns från " + litenDag(s.forst) + " till " + litenDag(s.sist) + " och hämtas en gång per natt. Google räknar dygnen i Stillahavstid, så ett dygn börjar kl. 09 svensk tid, och de senaste dygnen fylls på i efterhand.";
+    var rad = function (namn, meta, tal) { return '<tr><td class="namn"><b>' + esc(namn) + '</b><br><span class="meta">' + meta + '</span></td><td class="n">' + fmt(tal) + "</td></tr>"; };
+    var fr = s.fragor || [];
+    $("sok-fragor").innerHTML = fr.length ? fr.map(function (r) { return rad(r.fraga, fmt(r.visningar) + " visningar · position " + pos(r.position), r.klick); }).join("") : tomRad();
+    $("sok-dolda").textContent = p.klick ? "Talet till höger är klick. Google visar inte sällsynta sökfrågor: " + fmt(s.klick_synliga) + " av " + fmt(p.klick) + " klick har en synlig fråga." : "";
+    var mo = s.mojligheter || [];
+    $("sok-mojligheter").innerHTML = mo.length ? mo.map(function (r) { return rad(r.fraga, fmt(r.klick) + " klick · position " + pos(r.position), r.visningar); }).join("") : tomRad();
+    var si = s.sidor || [];
+    $("sok-sidor").innerHTML = si.length ? si.map(function (r) { return rad(r.sida, fmt(r.visningar) + " visningar · position " + pos(r.position), r.klick); }).join("") : tomRad();
+  }
+  function laddaSok() {
+    var f = fran, t = till, k = f + "|" + t;
+    if (k === sokFor && Date.now() - sokNar < 30 * 60000) return;
+    fetch(SOK_API + "?fran=" + f + "&till=" + t + "&nyckel=" + encodeURIComponent(nyckel), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("fel"); return r.json(); })
+      .then(function (s) { if (f !== fran || t !== till) return; sokData = s; sokFor = k; sokNar = Date.now(); ritaSok(s); ritaKorthet(); })
+      .catch(function () { if (k !== sokFor) { sokData = null; ritaSok(null); } $("sok-meta").textContent = "Kunde inte hämta Search Console just nu."; });
+  }
+
   function ladda() {
     satPeriod();
+    laddaSok();
     var f = fran, t = till;
     fetch(API + "?fran=" + f + "&till=" + t + "&nyckel=" + encodeURIComponent(nyckel), { cache: "no-store" })
       .then(function (r) { if (r.status === 401) throw new Error("nyckel"); if (!r.ok) throw new Error("fel"); return r.json(); })
