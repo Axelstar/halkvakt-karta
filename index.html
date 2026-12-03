@@ -354,11 +354,11 @@
 
   <section class="sektion" id="storstader">
     <div class="wrap">
-      <div class="rubrikrad"><h2>Halka i Stockholm, Göteborg och Malmö</h2><span class="etikett">Vägarna in till staden och vägbanan runt den</span></div>
+      <div class="rubrikrad"><h2>Halka i Stockholm, Göteborg och Malmö</h2><span class="etikett">Vägarna i och runt staden och vägbanan där</span></div>
       <div class="stader">
-        <a class="panel stad" href="ort/stockholm/"><b>Stockholm</b><p>Väglaget på vägarna till och från Stockholm, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-stockholm">Stockholms län: halka på 7 av 44 vägavsnitt</span><span class="till">Se Stockholm →</span></a>
-        <a class="panel stad" href="ort/goteborg/"><b>Göteborg</b><p>Väglaget på vägarna till och från Göteborg, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-goteborg">Västra Götaland: halka på 104 av 133 vägavsnitt</span><span class="till">Se Göteborg →</span></a>
-        <a class="panel stad" href="ort/malmo/"><b>Malmö</b><p>Väglaget på vägarna till och från Malmö, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-malmo">Skåne: halka på 14 av 88 vägavsnitt</span><span class="till">Se Malmö →</span></a>
+        <a class="panel stad" href="ort/stockholm/"><b>Stockholm</b><p>Väglaget på vägarna i och runt Stockholm, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-stockholm">Stockholms län: halka på 7 av 44 vägavsnitt</span><span class="till">Se Stockholm →</span></a>
+        <a class="panel stad" href="ort/goteborg/"><b>Göteborg</b><p>Väglaget på vägarna i och runt Göteborg, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-goteborg">Västra Götaland: halka på 104 av 133 vägavsnitt</span><span class="till">Se Göteborg →</span></a>
+        <a class="panel stad" href="ort/malmo/"><b>Malmö</b><p>Väglaget på vägarna i och runt Malmö, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-malmo">Skåne: halka på 14 av 88 vägavsnitt</span><span class="till">Se Malmö →</span></a>
       </div>
     </div>
   </section>
@@ -686,11 +686,9 @@
       lista.insertBefore(p, alla); }
     const summa = halt.reduce((s, l) => s + l.halt, 0);
     lanText = halt.length ? 'halka eller vinterväglag på ' + summa + ' vägavsnitt i ' + halt.length + ' län.' : 'ingen halka på Sveriges vägar.';
-    // Storstäderna och de stora vägarna: länets och vägens tal ur samma fil.
-    const avsnitt = (h, n) => h ? 'halka på ' + h + ' av ' + n + ' vägavsnitt' : 'ingen halka på ' + n + ' vägavsnitt';
-    for (const [stad, slug] of [['stockholm', 'stockholm'], ['goteborg', 'vastra-gotaland'], ['malmo', 'skane']]) {
-      const l = d.lan.find(x => x.slug === slug); if (l) satt('s-' + stad, l.kort + ': ' + avsnitt(l.halt, l.vagavsnitt));
-    }
+    // Storstäderna (DECISIONS #1030 i Halkvakt): stadens rad ur samma fil, samma ord som stadssidans svar och som publicera
+    // skriver i HTML:en. Saknas raderna står publiceras text kvar. De stora vägarna: vägens tal.
+    (d.stader || []).forEach(s => satt('s-' + s.slug, s.text));
     (d.vag || []).forEach(v => satt('v-' + v.slug, v.vagavsnitt ? v.halt + ' av ' + v.vagavsnitt + ' hala' : '–'));
     mening();
   }).catch(() => {});
