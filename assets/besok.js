@@ -45,11 +45,14 @@
    Varje allmän knapp ("Hämta appen", "Få varningar i appen") byts mot ett par (.apppar). Båda är gula
    (varumärkesguiden: gult = knapp som gör något). Besökarens egen butik står först (Android: Google Play).
    Knappar som redan gäller en butik ("Ladda ner för iPhone/Android") får bara butikens ikon.
-   Utsidan ser stilen i assets/hv.css (.apppar). Utan skript står App Store-knappen kvar som förut. */
+   Utsidan ser stilen i assets/hv.css (.apppar). Utan skript står App Store-knappen kvar som förut.
+   4/12 (Halkvakt DECISIONS #1037): i telefonen är det i stället en stor knapp och en liten länk (.appknapp), se nedan. */
 (function () {
   try {
     var PLAY = "https://play.google.com/store/apps/details?id=se.halkvakt.app";
     var android = /Android/i.test(navigator.userAgent);
+    // iPhone och iPad (iPadOS säger Mac i webbläsaren, men har pekskärm).
+    var iosEnhet = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var P = {
       ios: "M16.4 1.4c0 1.1-.4 2.2-1.1 3-.8.9-2 1.5-3.1 1.4-.1-1.1.4-2.3 1.1-3 .8-.8 2.1-1.4 3.1-1.4zM20.5 17.2c-.6 1.2-.8 1.8-1.6 2.9-1 1.5-2.4 3.4-4.2 3.4-1.6 0-2-1-4.1-1s-2.6 1-4.1 1c-1.8 0-3.1-1.7-4.1-3.3C-.3 16-.6 11.1 1.1 8.4c1.2-1.9 3.1-3 4.9-3 1.8 0 3 1 4.5 1s2.4-1 4.5-1c1.6 0 3.3.9 4.5 2.4-4 2.2-3.3 7.8 1 9.4z",
       android: "M3.6 1.3c-.2.2-.3.6-.3 1v19.4c0 .4.1.8.3 1l.1.1L14.6 12v-.2L3.7 1.2l-.1.1zM18.2 15.6l-3.6-3.6v-.2l3.6-3.6h.1l4.3 2.4c1.2.7 1.2 1.8 0 2.5l-4.3 2.4h-.1zM18.3 15.6L14.6 12 3.6 22.9c.4.4 1.1.5 1.8.1l12.9-7.4M18.3 8.4L5.4 1c-.7-.4-1.4-.4-1.8.1L14.6 12l3.7-3.6z"
@@ -75,6 +78,25 @@
       var kod = (a.href.match(/[?&]ct=([^&]+)/) || [])[1] || "knapp";
       // 4/12 (Halkvakt DECISIONS #1035 punkt 6, förslagets 1c): koden också som utm_campaign, eftersom Play Console filtrerar på källa och kampanj.
       var playUrl = PLAY + "&referrer=" + encodeURIComponent("utm_source=halkvakt.se&utm_content=" + kod + "&utm_campaign=" + kod);
+      // 4/12 (Halkvakt DECISIONS #1037, förslagets 2b, Axels ja): i telefonen en stor gul knapp till besökarens egen butik och en
+      // liten länk till den andra (.appknapp). På en dator står de två gula knapparna kvar, och toppen (.topp) behåller sina ikoner.
+      if ((android || iosEnhet) && !a.closest(".topp")) {
+        var en = document.createElement("span");
+        en.className = "appknapp";
+        var egen = knapp(android ? "android" : "ios", android ? playUrl : a.href);
+        egen.querySelector(".butik-namn").textContent = android ? "Ladda ner gratis på Google Play" : "Ladda ner gratis i App Store";
+        var annan = document.createElement("span");
+        annan.className = "annan-butik";
+        var lank = document.createElement("a");
+        lank.href = android ? a.href : playUrl;
+        lank.textContent = android ? "App Store →" : "Google Play →";
+        annan.appendChild(document.createTextNode(android ? "Har du iPhone? " : "Har du Android? "));
+        annan.appendChild(lank);
+        en.appendChild(egen);
+        en.appendChild(annan);
+        a.parentNode.replaceChild(en, a);
+        continue;
+      }
       var par = document.createElement("span");
       par.className = "apppar";
       var ios = knapp("ios", a.href, !android), and = knapp("android", playUrl, android);
