@@ -46,7 +46,8 @@
    (varumärkesguiden: gult = knapp som gör något). Besökarens egen butik står först (Android: Google Play).
    Knappar som redan gäller en butik ("Ladda ner för iPhone/Android") får bara butikens ikon.
    Utsidan ser stilen i assets/hv.css (.apppar). Utan skript står App Store-knappen kvar som förut.
-   4/12 (Halkvakt DECISIONS #1037): i telefonen är det i stället en stor knapp och en liten länk (.appknapp), se nedan. */
+   4/12 (Halkvakt DECISIONS #1037): i telefonen är det i stället en stor knapp och en liten länk (.appknapp), och toppens
+   knapp står kvar som en textknapp, "Hämta appen"; se nedan. */
 (function () {
   try {
     var PLAY = "https://play.google.com/store/apps/details?id=se.halkvakt.app";
@@ -78,9 +79,15 @@
       var kod = (a.href.match(/[?&]ct=([^&]+)/) || [])[1] || "knapp";
       // 4/12 (Halkvakt DECISIONS #1035 punkt 6, förslagets 1c): koden också som utm_campaign, eftersom Play Console filtrerar på källa och kampanj.
       var playUrl = PLAY + "&referrer=" + encodeURIComponent("utm_source=halkvakt.se&utm_content=" + kod + "&utm_campaign=" + kod);
+      // 4/12 (Halkvakt DECISIONS #1037, förslagets 5a, Axels ja): toppens knapp står kvar som en gul textknapp, "Hämta appen".
+      // I telefonen går den direkt till besökarens egen butik, och på en dator till halkvakt.se/app (app.html).
+      if (a.closest(".topp")) {
+        a.href = android ? playUrl : iosEnhet ? a.href : "/app";
+        continue;
+      }
       // 4/12 (Halkvakt DECISIONS #1037, förslagets 2b, Axels ja): i telefonen en stor gul knapp till besökarens egen butik och en
-      // liten länk till den andra (.appknapp). På en dator står de två gula knapparna kvar, och toppen (.topp) behåller sina ikoner.
-      if ((android || iosEnhet) && !a.closest(".topp")) {
+      // liten länk till den andra (.appknapp). På en dator står de två gula knapparna kvar.
+      if (android || iosEnhet) {
         var en = document.createElement("span");
         en.className = "appknapp";
         var egen = knapp(android ? "android" : "ios", android ? playUrl : a.href);
