@@ -66,6 +66,23 @@
     color: var(--text); font-size: 14px; line-height: 1.4; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
   .notis b { display: block; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dampad); margin-bottom: 2px; }
   .notis[hidden] { display: none; }
+  /* 4/12 (Halkvakt DECISIONS #1035, förslagets 6a): kortet om appen, ovanför lagerknapparna. Det går att stänga och kommer
+     tillbaka vid nästa besök, eftersom sajten inte sparar något i webbläsaren (#900). Knappen blir App Store och Google Play
+     genom besok.js (regeln från 13/11). Skriptet sätter avståndet till lagerknapparna och lyfter kartans egna knappar över kortet. */
+  .appkort { position: fixed; z-index: 15; left: clamp(16px, 4vw, 60px); bottom: calc(68px + env(safe-area-inset-bottom, 0px)); width: min(400px, calc(100vw - 32px));
+    display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--skilje); border-radius: 16px; padding: 14px 14px 14px 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .5); }
+  .appkort b { font-size: 16px; }
+  .appkort p { margin: 2px 28px 0 0; color: var(--text2); font-size: 14px; line-height: 1.45; }
+  .appkort .stang { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; background: none; border: 0; color: var(--dampad);
+    font-size: 24px; line-height: 1; cursor: pointer; }
+  .appkort > .knapp, .appkort > .apppar { justify-self: start; }
+  @media (max-width: 640px) {
+    .appkort { left: 12px; right: 12px; width: auto; }
+    .appkort .apppar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .appkort .apppar .knapp { padding: 10px 12px; font-size: 14px; gap: 7px; }
+  }
+  html.inbaddad .appkort { display: none; }
   .kalla-rad { position: fixed; z-index: 14; right: 12px; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); font: 500 10px var(--mono);
     letter-spacing: .08em; color: var(--dampad2); text-transform: uppercase; }
   .kalla-rad a { color: var(--dampad); }
@@ -166,6 +183,11 @@
   <button class="chip" data-layer="lansgrans" aria-pressed="true" title="Prickad grå linje: gränsen mellan två län. Inte halka."><i class="linje" style="height:3px;background:radial-gradient(circle,#C9D3D8 1.2px,transparent 1.6px) 0 50%/5px 3px repeat-x"></i>Länsgräns</button>
 </div>
 <p class="notis" id="notis" role="status" hidden></p>
+<aside class="appkort" id="appkort" aria-label="Appen Halkvakt">
+  <button class="stang" type="button" aria-label="Stäng">×</button>
+  <div><b>Ska du köra?</b><p>Kartan visar läget nu. Appen säger till med rösten under resan, innan du är framme vid halkan. Gratis.</p></div>
+  <a class="knapp" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=karta">Få varningar i appen</a>
+</aside>
 <p class="kalla-rad">Data: <a href="https://www.trafikverket.se" rel="noopener">Trafikverket</a> (CC0) · <a href="https://www.digitraffic.fi" rel="noopener">Fintraffic</a> (CC BY 4.0) · <a href="https://www.met.no" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; prognosen räknas ur deras data) · <a href="https://www.dmi.dk/friedata" rel="noopener">DMI</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>) · Karta: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> © OpenStreetMap · Länsgränser: Natural Earth · <a href="ansvar.html">Ansvar och källor</a></p>
 <script>
 const $ = s => document.querySelector(s);
@@ -216,6 +238,24 @@ if (INBADDAD || matchMedia('(max-width: 640px)').matches) {
   map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: document.querySelector('.kalla-rad').innerHTML }), 'top-right');
 }
 map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), 'bottom-right');
+// Kortet om appen (4/12, förslagets 6a): ovanför lagerknapparna, och kartans egna knappar (din position, zoom) lyfts över kortet
+// när de annars skulle hamna under det. Räknas om när kortet ändrar storlek (besok.js gör knappen till två) och när fönstret gör det.
+const appkort = $('#appkort');
+function placeraKortet() {
+  const c = document.querySelector('.maplibregl-ctrl-bottom-right');
+  if (c) c.style.bottom = '';
+  if (!appkort.isConnected) return;
+  appkort.style.bottom = Math.round(innerHeight - document.querySelector('.lager').getBoundingClientRect().top + 10) + 'px';
+  if (!c) return;
+  const k = appkort.getBoundingClientRect(), r = c.getBoundingClientRect();
+  if (r.left < k.right && r.right > k.left && r.bottom > k.top) c.style.bottom = Math.round(innerHeight - k.top + 10) + 'px';
+}
+if (INBADDAD) appkort.remove();
+else {
+  new ResizeObserver(placeraKortet).observe(appkort);
+  addEventListener('resize', placeraKortet);
+  appkort.querySelector('.stang').addEventListener('click', () => { appkort.remove(); placeraKortet(); });
+}
 // Visa kartan ändå om datan dröjer, så att rutan på länssidan aldrig blir tom.
 if (INBADDAD) setTimeout(() => document.documentElement.classList.add('klar'), 4000);
 // Kartans fria yta: det som inte ligger under panelen, lagerknapparna eller toppen. Räknas om vid varje inzoomning.
