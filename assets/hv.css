@@ -166,11 +166,6 @@ p { margin: 0; }
 .apppar .knapp.neutral, .knapp.butik.neutral { color: var(--text); }
 .ladda .apppar { justify-self: start; }
 .ladda .apppar .knapp { width: auto; justify-self: stretch; }
-.topp .apppar { gap: 6px; flex-wrap: nowrap; }
-@media (max-width: 440px) {
-  .topp .apppar .knapp { width: 40px; min-height: 40px; padding: 0; }
-  .topp .apppar .butik-namn { display: none; }
-}
 @media (max-width: 520px) {
   .ladda .apppar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .ladda .apppar .knapp { padding: 10px 12px; font-size: 14px; gap: 7px; }
