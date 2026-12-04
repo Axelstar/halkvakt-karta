@@ -73,7 +73,8 @@
       var g = a.getAttribute("data-plattform") || (/play\.google\.com/.test(a.href) || /Android/.test(text) ? "android" : /iPhone/.test(text) ? "ios" : "");
       if (g) { a.insertAdjacentHTML("afterbegin", ikon(g)); a.classList.add("butik"); continue; }
       var kod = (a.href.match(/[?&]ct=([^&]+)/) || [])[1] || "knapp";
-      var playUrl = PLAY + "&referrer=" + encodeURIComponent("utm_source=halkvakt.se&utm_content=" + kod);
+      // 4/12 (Halkvakt DECISIONS #1035 punkt 6, förslagets 1c): koden också som utm_campaign, eftersom Play Console filtrerar på källa och kampanj.
+      var playUrl = PLAY + "&referrer=" + encodeURIComponent("utm_source=halkvakt.se&utm_content=" + kod + "&utm_campaign=" + kod);
       var par = document.createElement("span");
       par.className = "apppar";
       var ios = knapp("ios", a.href, !android), and = knapp("android", playUrl, android);
