@@ -258,13 +258,25 @@
 .tvasteg .fortroende span { color: var(--text2); }
 .tvasteg .takt { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
 .tvasteg .qrblock { display: none; }
+/* 4/12 (förslagets 4b): raden med fyra skärmbilder ur appen, som går att svepa i telefonen. Bilderna tas ur det bygge som släpps. */
+.tvasteg .appbilder { display: grid; gap: 10px; border-top: 1px solid var(--kant); padding-top: 14px; margin-top: 2px; }
+.tvasteg .appbilder .etikett { display: block; text-align: left; font-size: 11px; margin: 0; }
+.skarmar { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; }
+.skarmar::-webkit-scrollbar { display: none; }
+.skarmar figure { margin: 0; flex: none; width: 140px; scroll-snap-align: start; }
+.skarmar img { display: block; width: 140px; height: 280px; border-radius: 16px; border: 1px solid var(--kant); }
+.skarmar figcaption { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--text2); }
 @media (max-width: 520px) { .tvasteg .apppar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .tvasteg .apppar .knapp { padding: 10px 12px; font-size: 14px; gap: 7px; } }
 @media (max-width: 640px) { .snabb { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * clamp(16px, 4vw, 60px)); padding-inline: clamp(16px, 4vw, 60px); } .snabb a, .snabb .etikett { flex: none; } }
 @media (min-width: 861px) and (hover: hover) {
   .hero.sok .tvasteg { grid-template-columns: 1fr 190px; column-gap: 28px; padding: 22px 26px; }
   .tvasteg > * { grid-column: 1; }
   .tvasteg .nytta { font-size: 19px; line-height: 1.4; }
-  .tvasteg .qrblock { display: grid; gap: 8px; justify-items: center; align-content: start; text-align: center; grid-column: 2; grid-row: 1 / span 5; }
+  .tvasteg .qrblock { display: grid; gap: 8px; justify-items: center; align-content: start; text-align: center; grid-column: 2; grid-row: 1 / span 4; }
+  .tvasteg .appbilder, .tvasteg .takt { grid-column: 1 / -1; }
+  .skarmar { overflow: visible; margin: 0; padding: 0; gap: 16px; }
+  .skarmar figure { width: 160px; }
+  .skarmar img { width: 160px; height: 320px; }
   .qrblock .qrkod { width: 150px; height: 150px; border-radius: 8px; }
   .qrblock b { font-size: 15px; }
   .qrblock small { color: var(--dampad); font-size: 13px; line-height: 1.4; }
@@ -372,6 +384,14 @@
         <p class="nytta">Då säger appen till med rösten innan du är framme vid halkan.</p>
         <a class="knapp" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=band">Få varningar i appen</a>
         <p class="fortroende"><span>Du behöver inte titta på telefonen.</span> Gratis · inget konto · ingen reklam · din position skickas aldrig till Halkvakt av sig själv</p>
+        <div class="appbilder"><p class="etikett">Skärmbilder ur appen</p>
+          <div class="skarmar">
+            <figure><img src="assets/appbilder/intro.png" width="140" height="280" loading="lazy" alt="Appens introduktion: Varnad innan du är framme. Kör som vanligt, Halkvakt säger till i bilens högtalare."><figcaption>Varnar med rösten i förväg</figcaption></figure>
+            <figure><img src="assets/appbilder/nara-dig.png" width="140" height="280" loading="lazy" alt="Appens startsida: halkrisk 1,2 km bort, knapparna Starta vakten och Planera resa, och det som ligger närmast."><figcaption>Det närmaste just nu</figcaption></figure>
+            <figure><img src="assets/appbilder/planera-resan.png" width="140" height="280" loading="lazy" alt="En planerad resa till Uppsala, med Åker nu eller Åker senare och en påminnelse en kvart innan."><figcaption>Planera resan</figcaption></figure>
+            <figure><img src="assets/appbilder/varna-for.png" width="140" height="280" loading="lazy" alt="Inställningen Varna för: olyckor och hinder, halt väglag, frysrisk, vilt och fartkameror."><figcaption>Välj vad du varnas för</figcaption></figure>
+          </div>
+        </div>
         <p class="takt">Medan vakten är på hämtar appen nytt läge ungefär varannan minut. Den här sidan skrivs om var 30:e minut.</p>
         <div class="qrblock"><svg role="img" aria-label="QR-kod till halkvakt.se/app" viewBox="0 0 33 33" class="qrkod"><path fill="#fff" d="M0 0h33v33h-33z"/><path stroke="#000" d="M4 4.5h7m1 0h1m2 0h3m4 0h7m-25 1h1m5 0h1m1 0h1m5 0h1m3 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h4m1 0h2m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m2 0h2m2 0h1m-17 1h1m2 0h6m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m-24 1h1m3 0h1m1 0h3m1 0h5m3 0h5m-22 1h2m1 0h2m1 0h4m1 0h1m1 0h4m1 0h2m2 0h1m-24 1h1m2 0h2m1 0h1m1 0h3m2 0h3m1 0h1m1 0h5m-23 1h2m1 0h2m1 0h2m2 0h1m3 0h1m1 0h2m4 0h1m-25 1h1m1 0h4m1 0h4m2 0h4m3 0h1m2 0h1m-24 1h2m1 0h1m1 0h2m1 0h6m1 0h1m1 0h1m2 0h5m-25 1h1m3 0h1m5 0h2m4 0h1m1 0h2m1 0h2m1 0h1m-25 1h1m1 0h1m2 0h5m3 0h1m1 0h6m1 0h2m-16 1h5m1 0h1m1 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h2m2 0h5m3 0h1m2 0h1m-24 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h7m2 0h2m-25 1h1m1 0h3m1 0h1m1 0h2m7 0h2m4 0h2m-25 1h1m1 0h3m1 0h1m5 0h1m1 0h1m2 0h1m2 0h5m-25 1h1m5 0h1m2 0h1m5 0h1m1 0h1m1 0h2m1 0h3m-25 1h7m1 0h1m1 0h1m1 0h3m1 0h1m4 0h1m2 0h1"/></svg><b>Skanna med mobilen</b><small>Sitter du vid datorn? Kameran i telefonen öppnar rätt butik.</small></div>
       </div>
