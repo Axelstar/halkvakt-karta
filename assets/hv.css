@@ -175,3 +175,9 @@ p { margin: 0; }
   .ladda .apppar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .ladda .apppar .knapp { padding: 10px 12px; font-size: 14px; gap: 7px; }
 }
+/* 4/12 (Halkvakt DECISIONS #1037, förslagets 2b): i telefonen en stor knapp till besökarens egen butik och en liten länk till den andra. */
+.appknapp { display: grid; gap: 8px; width: 100%; max-width: 420px; justify-self: start; }
+.appknapp .knapp { gap: 9px; min-height: 50px; padding: 12px 22px; font-size: 16px; width: 100%; box-sizing: border-box; }
+.appknapp .knapp svg { width: 19px; height: 19px; flex: none; display: block; }
+.appknapp .annan-butik { font-size: 14px; color: var(--dampad); }
+.appknapp .annan-butik a { color: var(--text); }
