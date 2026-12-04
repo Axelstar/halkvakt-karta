@@ -315,11 +315,13 @@
       { till: 'Åsarna', delar: [['E 45', 'Brunflo - Åsarna']] },
       { till: 'Stugun', delar: [['Väg 87', 'Östersund - Stugun']] }
     ] },
+    // 4/12: Trafikverket flyttade 3/12 biten Sveg–Älvros, där E 45 och väg 84 går ihop, till väg 84 Sveg - Kårböle;
+    // E 45 norrut börjar nu i Älvros (Ytterhogdal - Älvros).
     sveg: { lan: 'jamtland', fran: 'Sveg', strak: [
       { till: 'Hede', delar: [['Väg 84', 'Hede - Sveg']] },
-      { till: 'Ytterhogdal', delar: [['E 45', 'Ytterhogdal - Sveg']] },
+      { till: 'Ytterhogdal', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros']] },
       { till: 'Kårböle', delar: [['Väg 84', 'Sveg - Kårböle']] },
-      { till: 'Åsarna', delar: [['E 45', 'Ytterhogdal - Sveg'], ['E 45', 'Åsarna - Ytterhogdal']] }
+      { till: 'Åsarna', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros'], ['E 45', 'Åsarna - Ytterhogdal']] }
     ] },
     // Åre (Axel 22/11, förslaget till Åre Destination): vägarna till Åre för den som ska resa dit, inte pendlarstråk från en ort.
     // &strak=are, bara med &lan=jamtland. flik: flikens namn i stället för Pendling. forst: rutan öppnar på stråken om inget &flik= anges.
@@ -327,7 +329,7 @@
     are: { lan: 'jamtland', fran: 'Åre', flik: 'Till Åre', forst: true, rubrik: 'Vägarna till Åre just nu', mitt: [13.081, 63.399], strak: [
       { fran: 'Östersund', till: 'Åre', delar: [['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
       { fran: 'Bräcke', till: 'Åre', delar: [['E 14', 'Brunflo - Bräcke'], ['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
-      { fran: 'Sveg', till: 'Åre', delar: [['E 45', 'Ytterhogdal - Sveg'], ['E 45', 'Åsarna - Ytterhogdal'], ['E 45', 'Brunflo - Åsarna'], ['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
+      { fran: 'Sveg', till: 'Åre', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros'], ['E 45', 'Åsarna - Ytterhogdal'], ['E 45', 'Brunflo - Åsarna'], ['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
       { fran: 'Dorotea', till: 'Åre', delar: [['E 45', 'Dorotea - Hallviken'], ['E 45', 'Hallviken - Östersund'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
       { fran: 'Storlien', till: 'Åre', delar: [['E 14', 'Storlien Norska gränsen - Gevsjön'], ['E 14', 'Gevsjön - Järpen']] }
     ] },
