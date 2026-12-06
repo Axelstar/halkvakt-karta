@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[17.018106065,61.334568323]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka personbil i höjd med trafikplats Styvje. Begränsad framkomlighet under räddningsarbetet. ","allvar":"Stor påverkan","road":"E4","start":"2026-12-06T01:10:00.000Z"}}]}
