@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[14.701040082,56.17521456]},"properties":{"land":"SE","typ":"Olycka","msg":"Begränsad framkomlighet.  Singelolycka mellan Pukavik och Mörrum. ","allvar":"Mycket stor påverkan","road":"E22","start":"2026-12-06T06:42:00.000Z"}}]}
