@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[21.409286493,65.30587319]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil i höjd med Bergsviken. ","allvar":null,"road":"E4","start":"2026-12-07T05:01:00.000Z"}}]}
