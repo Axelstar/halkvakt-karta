@@ -260,7 +260,7 @@
 .stad p { margin: 0; color: var(--text2); font-size: 15px; line-height: 1.45; }
 .stad .lan { font: 500 12px var(--mono); letter-spacing: .08em; color: var(--text); border-top: 1px dashed var(--skilje); padding-top: 12px; }
 .stad .till { font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-.sidokolumn .lanpanel { padding: 20px 24px; display: grid; gap: 12px; }
+.sidokolumn .lanpanel { padding: 20px 24px; display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto 1fr; }
 .lanpanel select { appearance: none; -webkit-appearance: none; min-height: 48px; padding: 0 44px 0 16px; border-radius: 14px; border: 1px solid #34424A;
   background: var(--mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFC94A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;
   color: var(--text); font: 500 16px var(--sans); cursor: pointer; width: 100%; }
@@ -814,6 +814,8 @@
         a.querySelector('u').style.width = Math.max(3, Math.round(100 * per[l.slug] / max)) + '%'; lista.insertBefore(a, alla); });
       if (!rader.length) { const p = document.createElement('p'); p.className = 'lugnt';
         p.textContent = VY === 'olyckor' ? (LAGER ? 'Ingen olycka rapporterad på Sveriges vägar just nu.' : 'Hämtar olyckorna …') : 'Hämtar kamerorna …'; lista.insertBefore(p, alla); }
+      else if (VY === 'olyckor') { const p = document.createElement('p'); p.className = 'lugnt';
+        p.textContent = 'Ingen olycka rapporterad i övriga ' + (d.lan.length - rader.length) + ' län.'; lista.insertBefore(p, alla); }
       return;
     }
     // Raderna (DECISIONS #820): hala vägavsnitt av alla i länet, med stapel. Samma rader skriver publicera i HTML:en.
