@@ -302,6 +302,29 @@
 .lanpanel select { max-width: 320px; }
 .dold { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .fragor p { margin: 0; color: var(--text2); font-size: 16px; line-height: 1.55; }
+
+  /* Appens ruta under sökningen och filtren i "Mer än bara halka" (8/12, startsidans prototyp förslag 1C) */
+  .liveband { max-width: 760px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; padding: 20px 24px; text-align: left; background: var(--panel); border: 1px solid var(--gul); border-radius: 20px; }
+  .liveband-text { display: grid; gap: 4px; flex: 1 1 300px; }
+  .liveband-etikett { display: inline-flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gul); margin: 0; }
+  .liveband-etikett svg { width: 15px; height: 15px; }
+  .liveband-rubrik { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; color: var(--text); margin: 0; }
+  .liveband-under { font-size: 15px; color: var(--text2); margin: 0; }
+  .liveband-knappar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .butikknapp { display: inline-flex; align-items: center; gap: 10px; min-width: 168px; min-height: 56px; padding: 8px 18px; border-radius: 14px; background: var(--gul); color: var(--mark); text-decoration: none; }
+  .butikknapp:hover { filter: brightness(1.06); color: var(--mark); }
+  .butikknapp svg { width: 24px; height: 24px; flex: none; }
+  .butikknapp span { display: grid; font-size: 18px; font-weight: 600; line-height: 1.1; }
+  .butikknapp small { font-size: 11px; font-weight: 500; letter-spacing: .02em; }
+  .lage-ingress { color: var(--text2); font-size: 17px; margin: -8px 0 18px; }
+  .lageflikar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .lageflikar button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--kant); color: var(--text2); font: 500 15px var(--sans); cursor: pointer; }
+  .lageflikar button svg { width: 18px; height: 18px; }
+  .lageflikar button:hover { border-color: #34424A; color: var(--text); }
+  .lageflikar button[aria-selected="true"] { background: var(--gul); border-color: var(--gul); color: var(--mark); }
+  .lage-app { font-size: 14px; color: var(--dampad); margin: 0 0 18px; }
+  .lage-app a { color: var(--text2); }
+  [data-vy][hidden] { display: none !important; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halkvakt.se/#org","name":"Halkvakt","url":"https://halkvakt.se/","logo":"https://halkvakt.se/logo-512.png","email":"hej@halkvakt.se","sameAs":["https://www.instagram.com/halkvakt/","https://www.facebook.com/profile.php?id=61595485615603","https://apps.apple.com/se/app/halkvakt/id6806939784","https://play.google.com/store/apps/details?id=se.halkvakt.app"]},{"@type":"WebSite","@id":"https://halkvakt.se/#site","name":"Halkvakt","url":"https://halkvakt.se/","inLanguage":"sv-SE","publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"MobileApplication","name":"Halkvakt","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":"sv-SE","url":"https://halkvakt.se/","installUrl":"https://apps.apple.com/se/app/halkvakt/id6806939784","description":"Varnar med rösten för halka, frysrisk, olyckor, vilt och fartkameror innan du är där. Trafikverkets data i realtid.","offers":{"@type":"Offer","price":"0","priceCurrency":"SEK"},"publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Hur ofta uppdateras väglaget?", "acceptedAnswer": {"@type": "Answer", "text": "Var 30:e minut, med Trafikverkets väglag och vägväderstationer och SMHI:s varningar."}},{"@type": "Question", "name": "När blir det halt på vägarna?", "acceptedAnswer": {"@type": "Answer", "text": "Oftast när vägbanan är 0 °C eller kallare och det finns fukt, till exempel klara nätter efter regn. Broar fryser före vägen runt omkring."}},{"@type": "Question", "name": "Vad betyder Prognos på kartan?", "acceptedAnswer": {"@type": "Answer", "text": "Prognos är Halkvakts egen beräkning av var vägen kan bli hal framöver, också mellan mätstationerna. Den är modellerad, inte uppmätt, och Trafikverkets rapporterade halka går alltid först."}},{"@type": "Question", "name": "Finns det en app som varnar för halka?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Halkvakt säger till med rösten när halka är rapporterad på vägen framför dig. Appen är gratis för iPhone och Android."}},{"@type": "Question", "name": "Var kommer uppgifterna ifrån?", "acceptedAnswer": {"@type": "Answer", "text": "Från Trafikverkets öppna data och SMHI. Halkvakt är fristående från myndigheterna."}}]}]}</script>
 </head>
@@ -348,6 +371,17 @@
         <ul class="forslag" id="forslag" role="listbox" hidden></ul>
       </div>
       <nav class="snabb" aria-label="Vanligast"><span class="etikett">Vanligast</span><a href="ort/stockholm/">Stockholm</a><a href="ort/goteborg/">Göteborg</a><a href="ort/malmo/">Malmö</a><a href="ort/uppsala/">Uppsala</a><a href="ort/umea/">Umeå</a><a href="ort/lulea/">Luleå</a><a href="vag/e4/">E4</a></nav>
+      <div class="liveband">
+        <div class="liveband-text">
+          <p class="liveband-etikett"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>När du kör</p>
+          <p class="liveband-rubrik">Ladda ned appen och få väglaget i realtid i bilen.</p>
+          <p class="liveband-under">Gratis för iPhone och Android. Rösten varnar medan du kör, du behöver inte titta på skärmen.</p>
+        </div>
+        <div class="liveband-knappar">
+          <a class="butikknapp" href="https://apps.apple.com/se/app/halkvakt/id6806939784"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 1.4c0 1.1-.4 2.2-1.1 3-.8.9-2 1.5-3.1 1.4-.1-1.1.4-2.3 1.1-3 .8-.8 2.1-1.4 3.1-1.4zM20.5 17.2c-.6 1.2-.8 1.8-1.6 2.9-1 1.5-2.4 3.4-4.2 3.4-1.6 0-2-1-4.1-1s-2.6 1-4.1 1c-1.8 0-3.1-1.7-4.1-3.3C-.3 16-.6 11.1 1.1 8.4c1.2-1.9 3.1-3 4.9-3 1.8 0 3 1 4.5 1s2.4-1 4.5-1c1.6 0 3.3.9 4.5 2.4-4 2.2-3.3 7.8 1 9.4z"/></svg><span><small>Hämta i</small>App Store</span></a>
+          <a class="butikknapp" href="https://play.google.com/store/apps/details?id=se.halkvakt.app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.3c-.2.2-.3.6-.3 1v19.4c0 .4.1.8.3 1l.1.1L14.6 12v-.2L3.7 1.2l-.1.1zM18.2 15.6l-3.6-3.6v-.2l3.6-3.6h.1l4.3 2.4c1.2.7 1.2 1.8 0 2.5l-4.3 2.4h-.1zM18.3 15.6L14.6 12 3.6 22.9c.4.4 1.1.5 1.8.1l12.9-7.4M18.3 8.4L5.4 1c-.7-.4-1.4-.4-1.8.1L14.6 12l3.7-3.6z"/></svg><span><small>Ladda ned från</small>Google Play</span></a>
+        </div>
+      </div>
       <p class="definition">Halkvakt visar Trafikverkets väglag och vägbanans temperatur, uppdaterat var 30:e minut. Appen Halkvakt är gratis för iPhone och Android och säger till med rösten när halka är rapporterad på vägen framför dig. <a href="om-halkvakt.html">Om Halkvakt</a></p>
     </div>
   </section>
@@ -365,9 +399,32 @@
 
   <section class="sektion landet" id="lage">
     <div class="wrap">
-      <div class="rubrikrad"><h2>Läget län för län</h2><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="t-tid">Hela landet · 19:00</span></p></div>
+      <div class="rubrikrad"><h2>Mer än bara halka</h2><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="t-tid">Hela landet · 19:00</span></p></div>
+      <p class="lage-ingress">Läget län för län. Välj vad du vill se.</p>
+      <div class="lageflikar" role="tablist" aria-label="Vad kartan och listan visar">
+        <button type="button" role="tab" aria-selected="true" data-val="alla">Alla</button>
+        <button type="button" role="tab" aria-selected="false" data-val="halka"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-halka"/></svg>Halka</button>
+        <button type="button" role="tab" aria-selected="false" data-val="olyckor"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-olycka"/></svg>Olyckor</button>
+        <button type="button" role="tab" aria-selected="false" data-val="kameror"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-kamera"/></svg>Fartkameror</button>
+      </div>
+      <p class="lage-app">Frysrisk och vilt varnar appen för längs vägen du kör. <a href="#appen">Så fungerar appen</a></p>
       <div class="panel tal tal-rad">
-        <dl class="kvitto">
+        <dl class="kvitto" data-vy="alla">
+            <div><dt>Halka rapporterad</dt><dd class="stort"><b id="a-halka">–</b><span>sträckor</span></dd></div>
+            <div><dt>Olyckor just nu</dt><dd class="stort"><b id="a-olyckor">–</b><span id="a-olyckor-lan">i Sverige</span></dd></div>
+            <div><dt>Fartkameror</dt><dd class="stort"><b id="a-kameror">–</b><span>längs vägarna</span></dd></div>
+          </dl>
+        <dl class="kvitto" data-vy="olyckor" hidden>
+            <div><dt>Olyckor just nu</dt><dd class="stort"><b id="o-antal">–</b><span>rapporterade</span></dd></div>
+            <div><dt>Län med olyckor</dt><dd class="stort"><b id="o-lan">–</b><span>av 21 län</span></dd></div>
+            <div><dt>Senast</dt><dd class="stort"><b id="o-senast">–</b><span id="o-senast-vag"></span></dd></div>
+          </dl>
+        <dl class="kvitto" data-vy="kameror" hidden>
+            <div><dt>Fartkameror</dt><dd class="stort"><b id="f-antal">–</b><span>i Sverige</span></dd></div>
+            <div><dt>Flest i</dt><dd class="stort"><b id="f-lan">–</b><span id="f-lan-n"></span></dd></div>
+            <div><dt>Vanligast på</dt><dd class="stort"><b id="f-vag">–</b><span id="f-vag-n"></span></dd></div>
+          </dl>
+        <dl class="kvitto" data-vy="halka" hidden>
             <div><dt>Halka rapporterad</dt><dd class="stort"><b id="t-halka">228</b><span>sträckor</span></dd></div>
             <div><dt>Vägbana under noll</dt><dd class="stort"><b id="t-kalla">736</b><span id="t-av">av 798 stationer</span></dd></div>
             <div><dt>Kallaste station</dt><dd class="stort"><b id="t-kallast">−11,1 °C</b><span id="t-plats">vid Brattmon</span></dd></div>
@@ -380,17 +437,19 @@
             <div class="hoger"><a class="oppna" href="karta.html"><span class="lang">ÖPPNA </span>KARTAN →</a></div></div>
           <canvas id="karta" aria-hidden="true"></canvas>
           <div class="forklaring">
-            <span><i style="background:var(--gul)"></i>Halka rapporterad · <b id="k-halka">228</b> sträckor</span>
-            <span><i style="background:rgba(233,239,242,.55);width:5px;height:5px"></i>Vägbana under noll · <b id="k-kalla">736</b></span>
-            <span><i style="background:#FF8F6B;border-radius:1px;height:3px;width:12px;vertical-align:3px"></i>Prognos · halka framöver, modellerad</span>
-            <span><i style="background:#34424A"></i>Över noll · <b id="k-varma">62</b></span>
+            <span data-vy="alla halka"><i style="background:var(--gul)"></i>Halka rapporterad · <b id="k-halka">228</b> sträckor</span>
+            <span data-vy="halka" hidden><i style="background:rgba(233,239,242,.55);width:5px;height:5px"></i>Vägbana under noll · <b id="k-kalla">736</b></span>
+            <span data-vy="alla halka"><i style="background:#FF8F6B;border-radius:1px;height:3px;width:12px;vertical-align:3px"></i>Prognos · halka framöver, modellerad</span>
+            <span data-vy="alla olyckor"><i style="background:#FF5A4F;width:9px;height:9px;border:2px solid #080B0D"></i>Olycka · <b id="k-olyckor">–</b></span>
+            <span data-vy="alla kameror"><i style="background:#7CD3FF;width:5px;height:5px"></i>Fartkamera · <b id="k-kameror">–</b></span>
+            <span data-vy="halka" hidden><i style="background:#34424A"></i>Över noll · <b id="k-varma">62</b></span>
           </div>
         </div>
         <div class="sidokolumn">
           <div class="panel lanpanel">
             <label class="dold" for="lanval">Välj län</label>
             <select id="lanval" aria-label="Välj län"><option value="">Välj län</option></select>
-            <p class="etikett">Hala vägavsnitt av alla i länet</p>
+            <p class="etikett" id="lista-rubrik">Hala vägavsnitt av alla i länet</p>
             <div class="halt-lista rader" id="halt-lista"><a class="lan-halt" href="lan/norrbotten/" title="Halka eller vinterväglag på 55 av 59 vägavsnitt"><span>Norrbotten</span><em>55 av 59</em><s><u style="width:93%"></u></s></a><a class="lan-halt" href="lan/vasterbotten/" title="Halka eller vinterväglag på 46 av 46 vägavsnitt"><span>Västerbotten</span><em>46 av 46</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/varmland/" title="Halka eller vinterväglag på 27 av 53 vägavsnitt"><span>Värmland</span><em>27 av 53</em><s><u style="width:51%"></u></s></a><a class="lan-halt" href="lan/dalarna/" title="Halka eller vinterväglag på 21 av 38 vägavsnitt"><span>Dalarna</span><em>21 av 38</em><s><u style="width:55%"></u></s></a><a class="lan-halt" href="lan/vastra-gotaland/" title="Halka eller vinterväglag på 18 av 133 vägavsnitt"><span>Västra Götaland</span><em>18 av 133</em><s><u style="width:14%"></u></s></a><a class="lan-halt" href="lan/gavleborg/" title="Halka eller vinterväglag på 17 av 27 vägavsnitt"><span>Gävleborg</span><em>17 av 27</em><s><u style="width:63%"></u></s></a><a class="lan-halt" href="lan/vasternorrland/" title="Halka eller vinterväglag på 17 av 23 vägavsnitt"><span>Västernorrland</span><em>17 av 23</em><s><u style="width:74%"></u></s></a><a class="lan-halt" href="lan/jamtland/" title="Halka eller vinterväglag på 15 av 17 vägavsnitt"><span>Jämtland</span><em>15 av 17</em><s><u style="width:88%"></u></s></a><a class="lan-halt" href="lan/gotland/" title="Halka eller vinterväglag på 6 av 11 vägavsnitt"><span>Gotland</span><em>6 av 11</em><s><u style="width:55%"></u></s></a><a class="lan-halt" href="lan/vastmanland/" title="Halka eller vinterväglag på 6 av 24 vägavsnitt"><span>Västmanland</span><em>6 av 24</em><s><u style="width:25%"></u></s></a><p class="lugnt">Ingen halka rapporterad i <a href="lan/stockholm/">Stockholms län</a>, <a href="lan/uppsala/">Uppsala län</a>, <a href="lan/sodermanland/">Södermanland</a>, <a href="lan/ostergotland/">Östergötland</a>, <a href="lan/jonkoping/">Jönköpings län</a>, <a href="lan/kronoberg/">Kronoberg</a>, <a href="lan/kalmar/">Kalmar län</a>, <a href="lan/blekinge/">Blekinge</a>, <a href="lan/skane/">Skåne</a>, <a href="lan/halland/">Halland</a> och <a href="lan/orebro/">Örebro län</a>.</p><a class="lank-mono" href="lan/">Alla 21 län →</a></div>
           </div>
         </div>
@@ -455,7 +514,7 @@
     </div>
     <div class="wrap">
       <div class="panel lofte-rad">
-        <div><p class="etikett">Löftet</p><p class="lofte-text">Din position skickas aldrig till Halkvakt av sig själv.</p></div>
+        <div><p class="etikett">Löftet</p><p class="lofte-text">Din exakta position skickas inte till Halkvakt.</p></div>
         <a class="lank-mono" href="integritet.html">Läs integritetspolicyn →</a>
       </div>
     </div>
@@ -634,7 +693,10 @@
     fetch('data/vaglag.geojson' + bust).then(r => r.json()),
     fetch('assets/norden.json').then(r => r.json()).catch(() => ({})),
     fetch('data/kandidat.geojson' + bust).then(r => r.json()).catch(() => ({ features: [] })),
-  ]).then(([meta, vader, vaglag, norden, kandidat]) => {
+    fetch('data/olyckor.geojson' + bust).then(r => r.json()).catch(() => ({ features: [] })),
+    fetch('data/kameror.geojson' + bust).then(r => r.json()).catch(() => ({ features: [] })),
+    fetch('assets/lan.geojson').then(r => r.json()).catch(() => ({ features: [] })),
+  ]).then(([meta, vader, vaglag, norden, kandidat, olyckorFil, kamerorFil, lanGeo]) => {
     // Prognos syns från början på alla kartor sedan 7/11 (Axel och Bengt, DECISIONS #819); tom när brytaren är av (#578).
     const prognos = meta.kandidat && meta.kandidat.pa === false ? [] : kandidat.features;
     const n = sthlm(new Date(meta.generated_at));
@@ -660,41 +722,100 @@
     satt('k-halka', halt.length);
     satt('k-kalla', kalla.length);
     satt('k-varma', stat.length - kalla.length);
-    rita(stat, halt, norden, prognos);
-    addEventListener('resize', () => rita(stat, halt, norden, prognos));
+    // Olyckor och fartkameror (8/12): bara Sverige, och varje punkt får sitt län ur länsgränserna, så att listan kan visa dem per län.
+    const olyckor = olyckorFil.features.filter(f => f.properties.land !== 'NO' && f.properties.land !== 'FI' && f.geometry && f.geometry.type === 'Point');
+    const kameror = kamerorFil.features.filter(f => f.geometry && f.geometry.type === 'Point');
+    const lanFor = lanHittare(lanGeo);
+    PER.olyckor = raknaPerLan(olyckor, lanFor); PER.kameror = raknaPerLan(kameror, lanFor);
+    satt('a-halka', halt.length); satt('a-olyckor', olyckor.length); satt('a-kameror', kameror.length);
+    satt('k-olyckor', olyckor.length); satt('k-kameror', kameror.length);
+    const olLan = Object.keys(PER.olyckor).length;
+    satt('a-olyckor-lan', olyckor.length ? 'i ' + olLan + ' län' : 'rapporterade');
+    satt('o-antal', olyckor.length); satt('o-lan', olLan);
+    const senast = olyckor.slice().sort((a, b) => String(b.properties.start).localeCompare(String(a.properties.start)))[0];
+    if (senast) { satt('o-senast', sthlm(new Date(senast.properties.start)).tid); satt('o-senast-vag', senast.properties.road ? 'på ' + senast.properties.road : ''); }
+    else { satt('o-senast', '–'); satt('o-senast-vag', 'ingen olycka rapporterad'); }
+    satt('f-antal', kameror.length);
+    const flestLan = Object.entries(PER.kameror).sort((a, b) => b[1] - a[1])[0];
+    if (flestLan) { const kort = { stockholm: 'Stockholm', 'vastra-gotaland': 'V. Götaland' }[flestLan[0]] || (LAN[flestLan[0]] || flestLan[0]).replace(/ län$/, ''); satt('f-lan', kort); satt('f-lan-n', flestLan[1] + ' kameror'); }
+    const perVag = {}; kameror.forEach(f => { const r = f.properties.road; if (r) perVag[r] = (perVag[r] || 0) + 1; });
+    const flestVag = Object.entries(perVag).sort((a, b) => b[1] - a[1])[0];
+    if (flestVag) { satt('f-vag', flestVag[0]); satt('f-vag-n', flestVag[1] + ' kameror'); }
+    LAGER = { stat, halt, norden, prognos, olyckor, kameror };
+    rita(); visaLista();
+    addEventListener('resize', () => rita());
   }).catch(() => { satt('h-tid', 'Just nu'); });
 
   // ---- Halka per län, ur samma fil som länssidorna (data/lan.json) ----
   let stationer = '', lanText = '', nar = '';
   function mening() { if (!nar || !lanText) return; satt('l-mening', [nar + ' rapporterar Trafikverket ' + lanText, stationer].filter(Boolean).join(' ')); }
   fetch('data/lan.json' + bust).then(r => r.json()).then(d => {
+    LANDATA = d;
     const halt = d.lan.filter(l => l.halt > 0).sort((a, b) => b.halt - a.halt);
-    const lista = document.getElementById('halt-lista');
-    const alla = lista.querySelector('.lank-mono');
-    // Länen står redan i HTML:en sedan publicera skrev dem (6/11, DECISIONS #806); här byts de mot de färska.
-    lista.querySelectorAll('.lan-halt, .lugnt').forEach(e => e.remove());
-    // Raderna (DECISIONS #820): hala vägavsnitt av alla i länet, med stapel. Samma rader skriver publicera i HTML:en.
-    halt.forEach(l => { const a = document.createElement('a'); a.className = 'lan-halt'; a.href = 'lan/' + l.slug + '/';
-      a.title = 'Halka eller vinterväglag på ' + l.halt + ' av ' + l.vagavsnitt + ' vägavsnitt';
-      a.innerHTML = '<span></span><em></em><s><u></u></s>'; a.firstChild.textContent = l.kort; a.children[1].textContent = l.halt + ' av ' + l.vagavsnitt;
-      a.querySelector('u').style.width = Math.max(3, Math.round(100 * l.halt / Math.max(1, l.vagavsnitt))) + '%'; lista.insertBefore(a, alla); });
-    const lugna = d.lan.filter(l => !l.halt);
-    if (lugna.length) { const p = document.createElement('p'); p.className = 'lugnt';
-      p.append(halt.length ? 'Ingen halka rapporterad i ' : 'Ingen halka rapporterad just nu i något län. ');
-      if (halt.length) { lugna.forEach((l, i) => { const a = document.createElement('a'); a.href = 'lan/' + l.slug + '/'; a.textContent = l.kort;
-        p.append(a, i < lugna.length - 2 ? ', ' : i === lugna.length - 2 ? ' och ' : '.'); }); }
-      lista.insertBefore(p, alla); }
+    visaLista();
     const summa = halt.reduce((s, l) => s + l.halt, 0);
     lanText = halt.length ? 'halka eller vinterväglag på ' + summa + ' vägavsnitt i ' + halt.length + ' län.' : 'ingen halka på Sveriges vägar.';
-    // Storstäderna (DECISIONS #1030 i Halkvakt): stadens rad ur samma fil, samma ord som stadssidans svar och som publicera
-    // skriver i HTML:en. Saknas raderna står publiceras text kvar. De stora vägarna: vägens tal.
     (d.stader || []).forEach(s => satt('s-' + s.slug, s.text));
     (d.vag || []).forEach(v => satt('v-' + v.slug, v.vagavsnitt ? v.halt + ' av ' + v.vagavsnitt + ' hala' : '–'));
     mening();
   }).catch(() => {});
 
+  // ---- Filtren (8/12): Alla, Halka, Olyckor, Fartkameror styr talen, kartan och listan per län ----
+  let VY = 'alla', LANDATA = null, LAGER = null;
+  const PER = { olyckor: {}, kameror: {} };
+  const flikarLage = [...document.querySelectorAll('.lageflikar button')];
+  flikarLage.forEach(b => b.addEventListener('click', () => { VY = b.dataset.val;
+    flikarLage.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('#lage [data-vy]').forEach(e => { e.hidden = !e.dataset.vy.split(' ').includes(VY); });
+    rita(); visaLista(); }));
+  // Punkt i polygon, för att ge varje olycka och kamera sitt län.
+  function lanHittare(geo) {
+    const inne = (p, ring) => { let i = false; for (let a = 0, b = ring.length - 1; a < ring.length; b = a++) {
+      const [xa, ya] = ring[a], [xb, yb] = ring[b];
+      if ((ya > p[1]) !== (yb > p[1]) && p[0] < (xb - xa) * (p[1] - ya) / (yb - ya) + xa) i = !i; } return i; };
+    const lan = (geo.features || []).map(f => ({ slug: f.properties.slug,
+      polys: f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates }));
+    return p => { for (const l of lan) for (const poly of l.polys) if (inne(p, poly[0]) && !poly.slice(1).some(h => inne(p, h))) return l.slug; return null; };
+  }
+  function raknaPerLan(fs, lanFor) { const u = {}; fs.forEach(f => { const s = lanFor(f.geometry.coordinates); if (s) u[s] = (u[s] || 0) + 1; }); return u; }
+  function visaLista() {
+    const d = LANDATA; if (!d) return;
+    const lista = document.getElementById('halt-lista');
+    const alla = lista.querySelector('.lank-mono');
+    // Länen står redan i HTML:en sedan publicera skrev dem (6/11, DECISIONS #806); här byts de mot de färska.
+    lista.querySelectorAll('.lan-halt, .lugnt').forEach(e => e.remove());
+    const rubrik = { alla: 'Halka och olyckor i länet', halka: 'Hala vägavsnitt av alla i länet', olyckor: 'Olyckor just nu i länet', kameror: 'Fartkameror i länet' }[VY];
+    satt('lista-rubrik', rubrik);
+    if (VY === 'olyckor' || VY === 'kameror') {
+      const per = PER[VY], max = Math.max(1, ...Object.values(per));
+      const rader = d.lan.filter(l => per[l.slug]).sort((a, b) => per[b.slug] - per[a.slug]);
+      rader.forEach(l => { const a = document.createElement('a'); a.className = 'lan-halt'; a.href = 'lan/' + l.slug + '/';
+        a.innerHTML = '<span></span><em></em><s><u></u></s>'; a.firstChild.textContent = l.kort;
+        a.children[1].textContent = per[l.slug] + (VY === 'olyckor' ? (per[l.slug] === 1 ? ' olycka' : ' olyckor') : ' st');
+        a.querySelector('u').style.width = Math.max(3, Math.round(100 * per[l.slug] / max)) + '%'; lista.insertBefore(a, alla); });
+      if (!rader.length) { const p = document.createElement('p'); p.className = 'lugnt';
+        p.textContent = VY === 'olyckor' ? (LAGER ? 'Ingen olycka rapporterad på Sveriges vägar just nu.' : 'Hämtar olyckorna …') : 'Hämtar kamerorna …'; lista.insertBefore(p, alla); }
+      return;
+    }
+    // Raderna (DECISIONS #820): hala vägavsnitt av alla i länet, med stapel. Samma rader skriver publicera i HTML:en.
+    const halt = d.lan.filter(l => l.halt > 0 || (VY === 'alla' && PER.olyckor[l.slug])).sort((a, b) => b.halt - a.halt || (PER.olyckor[b.slug] || 0) - (PER.olyckor[a.slug] || 0));
+    halt.forEach(l => { const a = document.createElement('a'); a.className = 'lan-halt'; a.href = 'lan/' + l.slug + '/';
+      a.title = 'Halka eller vinterväglag på ' + l.halt + ' av ' + l.vagavsnitt + ' vägavsnitt';
+      a.innerHTML = '<span></span><em></em><s><u></u></s>'; a.firstChild.textContent = l.kort; a.children[1].textContent = l.halt + ' av ' + l.vagavsnitt + (VY === 'alla' && PER.olyckor[l.slug] ? ' · ' + PER.olyckor[l.slug] + (PER.olyckor[l.slug] === 1 ? ' olycka' : ' olyckor') : '');
+      a.querySelector('u').style.width = Math.max(3, Math.round(100 * l.halt / Math.max(1, l.vagavsnitt))) + '%'; lista.insertBefore(a, alla); });
+    const lugna = d.lan.filter(l => !halt.includes(l));
+    if (lugna.length) { const p = document.createElement('p'); p.className = 'lugnt';
+      p.append(halt.length ? (VY === 'alla' ? 'Ingen halka eller olycka rapporterad i ' : 'Ingen halka rapporterad i ') : 'Ingen halka rapporterad just nu i något län. ');
+      if (halt.length) { lugna.forEach((l, i) => { const a = document.createElement('a'); a.href = 'lan/' + l.slug + '/'; a.textContent = l.kort;
+        p.append(a, i < lugna.length - 2 ? ', ' : i === lugna.length - 2 ? ' och ' : '.'); }); }
+      lista.insertBefore(p, alla); }
+  }
+
   // ---- Kartan: stationer och hala sträckor, Sverige, enkel projektion ----
-  function rita(stat, halt, norden, prognos) {
+  function rita() {
+    if (!LAGER) return;
+    const { stat, halt, norden, prognos, olyckor, kameror } = LAGER;
+    const visaHalka = VY === 'alla' || VY === 'halka';
     const cv = document.getElementById('karta');
     const box = cv.getBoundingClientRect();
     const dpr = Math.min(2, devicePixelRatio || 1);
@@ -716,11 +837,12 @@
     land(norden && norden.SE, '#162024', '#34424A');
     // Stationer över noll: små och svaga, de är bakgrund. Halkan och kylan ska synas först.
     c.fillStyle = '#34424A';
-    stat.forEach(f => { if (f.properties.yta >= 0) { const [x, y] = xy(f.geometry.coordinates); c.beginPath(); c.arc(x, y, 1.2, 0, Math.PI * 2); c.fill(); } });
+    if (VY === 'halka') stat.forEach(f => { if (f.properties.yta >= 0) { const [x, y] = xy(f.geometry.coordinates); c.beginPath(); c.arc(x, y, 1.2, 0, Math.PI * 2); c.fill(); } });
+    if (visaHalka) {
     // Stationer under noll: små, halvgenomskinliga och under sträckorna (Axel 24/11). En kall natt är nästan alla
     // stationer under noll, och då ska de läsas som en bakgrund av kyla, inte skymma halkan och prognosen.
     c.fillStyle = 'rgba(233,239,242,.55)';
-    stat.forEach(f => { if (f.properties.yta < 0) { const [x, y] = xy(f.geometry.coordinates); c.beginPath(); c.arc(x, y, 1.3, 0, Math.PI * 2); c.fill(); } });
+    if (VY === 'halka') stat.forEach(f => { if (f.properties.yta < 0) { const [x, y] = xy(f.geometry.coordinates); c.beginPath(); c.arc(x, y, 1.3, 0, Math.PI * 2); c.fill(); } });
     // Hala sträckor
     c.strokeStyle = '#FFC94A'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
     c.shadowColor = 'rgba(255,201,74,.6)'; c.shadowBlur = 8;
@@ -739,6 +861,14 @@
     c.fillStyle = '#FF8F6B';
     (prognos || []).forEach(f => { if (f.geometry && f.geometry.type === 'Point') { const [x, y] = xy(f.geometry.coordinates);
       c.beginPath(); c.arc(x, y, 1.6, 0, Math.PI * 2); c.fill(); } });
+    }
+    // Fartkameror: små blå prickar. Olyckor: röda punkter med mörk kant, överst.
+    c.shadowBlur = 0;
+    if (VY === 'alla' || VY === 'kameror') { c.fillStyle = VY === 'alla' ? 'rgba(124,211,255,.35)' : '#7CD3FF';
+      kameror.forEach(f => { const [x, y] = xy(f.geometry.coordinates); c.beginPath(); c.arc(x, y, VY === 'alla' ? 0.9 : 1.4, 0, Math.PI * 2); c.fill(); }); }
+    if (VY === 'alla' || VY === 'olyckor') { olyckor.forEach(f => { const [x, y] = xy(f.geometry.coordinates);
+      c.beginPath(); c.arc(x, y, 5.5, 0, Math.PI * 2); c.fillStyle = '#080B0D'; c.fill();
+      c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fillStyle = '#FF5A4F'; c.fill(); }); }
   }
 })();
 </script>
