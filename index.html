@@ -390,6 +390,27 @@
     .telrad { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; margin-inline: -28px; padding: 0 28px 6px; }
     .telrad::-webkit-scrollbar { display: none; }
     .telrad .tel-kol { flex: 0 0 70%; scroll-snap-align: center; }
+    .c-band { padding: 26px 20px 22px; border-radius: 24px; }
+    .c-huvud { margin-bottom: 0; }
+    .c-rubrik { font-size: 32px; line-height: 1.02; }
+    .c-ingress { font-size: 16px; line-height: 1.45; }
+    .c-knappar { width: 100%; } .c-knappar .knapp { width: 100%; justify-content: center; min-height: 52px; }
+    .c-not { margin-top: 18px; font-size: 10px; }
+    .c-lofte { font-size: 14px; margin-top: 16px; padding-top: 14px; }
+    .telrad { margin-top: 22px; }
+    /* Scrolla genom appen (DECISIONS #1078): byggs av skriptet nedan; utan skriptet står telefonerna kvar att svepa */
+    .c-band.d-pa .telrad, .c-band.d-pa .c-not { display: none; }
+    .d-spar { display: none; position: relative; margin: 14px -20px 0; }
+    .c-band.d-pa .d-spar { display: block; }
+    .d-pin { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 20px 0; }
+    .d-scen { position: relative; width: min(56%, calc((100vh - 260px) * 600 / 1304)); aspect-ratio: 600/1304; perspective: 900px; }
+    .d-scen .riktig-tel { position: absolute; inset: 0; padding: 6px; border-radius: 30px; }
+    .d-scen .riktig-tel img { border-radius: 25px; }
+    .d-text { position: relative; height: 70px; width: 100%; text-align: center; }
+    .d-text p { position: absolute; inset: 0; margin: 0; font-size: 18px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; color: var(--mark); }
+    .d-text p span { display: block; font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gultext); margin-bottom: 6px; }
+    .d-steg { display: flex; gap: 6px; } .d-steg i { width: 26px; height: 4px; border-radius: 2px; background: rgba(8,11,13,.14); overflow: hidden; position: relative; }
+    .d-steg i b { position: absolute; inset: 0; background: var(--mark); transform-origin: left; transform: scaleX(0); }
     .orter-fall > summary { display: block; cursor: pointer; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--kant); border-radius: 14px; background: var(--panel); font-weight: 600; list-style: none; }
     .orter-fall > summary::-webkit-details-marker { display: none; }
     .orter-fall > summary::after { content: " ↓"; color: var(--gul); }
@@ -547,6 +568,19 @@
           <figure class="tel-kol"><div class="riktig-tel"><img src="assets/app/planera-resa.webp" width="600" height="1304" loading="lazy" alt="Planera resa i appen: Vart ska du? med sökning på Örebro."></div><figcaption class="c-chip">Planera resa</figcaption></figure>
           <figure class="tel-kol"><div class="riktig-tel"><img src="assets/app/varning-fore-resan.webp" width="600" height="1304" loading="lazy" alt="Frågan i appen: När det är halt i din kommun säger Halkvakt till, med ett exempel på notis."></div><figcaption class="c-chip">Varning innan du kör</figcaption></figure>
         </div>
+        <div class="d-spar" aria-hidden="true"><div class="d-pin">
+          <div class="d-scen">
+            <div class="riktig-tel"><img src="assets/app/startsidan.webp" width="600" height="1304" alt=""></div>
+            <div class="riktig-tel"><img src="assets/app/planera-resa.webp" width="600" height="1304" alt=""></div>
+            <div class="riktig-tel"><img src="assets/app/varning-fore-resan.webp" width="600" height="1304" alt=""></div>
+          </div>
+          <div class="d-text">
+            <p><span>Startsidan</span>Se hur långt det är till halkan.</p>
+            <p><span>Planera resa</span>Skriv vart du ska och se läget längs vägen.</p>
+            <p><span>Varningen</span>Få en varning innan du kör, när det är halt i din kommun.</p>
+          </div>
+          <div class="d-steg"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        </div></div>
         <p class="c-not">Skärmbilder ur appen för iPhone, version 0.4.3. Android-appen har samma skärmar.</p>
         <div class="c-lofte"><p><b>Löftet:</b> din exakta position skickas inte till Halkvakt.</p><p><a href="app-som-varnar-for-halka.html">Så varnar appen för halka</a> · <a href="integritet.html">Läs integritetspolicyn</a></p></div>
       </div>
@@ -878,5 +912,45 @@
 })();
 </script>
 <script src="/assets/besok.js" defer></script>
+<script>
+// Mobilen: det gula bandet stannar och skärmarna byts medan man scrollar (DECISIONS #1078). GSAP laddas först när bandet
+// närmar sig, bara på mobilen och bara om animationer är på; går något fel står telefonerna kvar att svepa.
+(() => {
+  if (!matchMedia('(max-width: 640px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const band = document.querySelector('#appen .c-band'); if (!band || !('IntersectionObserver' in window)) return;
+  const ladda = src => new Promise((ok, fel) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = fel; document.head.appendChild(t); });
+  const io = new IntersectionObserver(async poster => {
+    if (!poster.some(p => p.isIntersecting)) return;
+    io.disconnect();
+    try {
+      await ladda('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
+      await ladda('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+    } catch (e) { return; }
+    const gsap = window.gsap, ST = window.ScrollTrigger; if (!gsap || !ST) return;
+    gsap.registerPlugin(ST);
+    band.classList.add('d-pa');
+    const spar = band.querySelector('.d-spar'), pin = band.querySelector('.d-pin');
+    const tels = [...band.querySelectorAll('.d-scen .riktig-tel')];
+    const texter = [...band.querySelectorAll('.d-text p')];
+    const steg = [...band.querySelectorAll('.d-steg b')];
+    const VAG = 700;
+    const topp = () => (document.querySelector('.topp')?.offsetHeight || 0) + 8;
+    spar.style.height = (pin.offsetHeight + VAG) + 'px';
+    gsap.set(tels.slice(1), { opacity: 0, yPercent: 12, rotationX: 12 });
+    gsap.set(texter.slice(1), { opacity: 0, y: 16 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: spar, start: () => 'top ' + topp() + 'px', end: '+=' + VAG, pin: pin, pinSpacing: false, scrub: .5, invalidateOnRefresh: true } });
+    tl.to(steg[0], { scaleX: 1, duration: 1, ease: 'none' });
+    for (let n = 1; n < tels.length; n++) {
+      tl.to(tels[n - 1], { opacity: 0, yPercent: -10, scale: .92, duration: .5 }, '>')
+        .to(texter[n - 1], { opacity: 0, y: -16, duration: .3 }, '<')
+        .to(tels[n], { opacity: 1, yPercent: 0, rotationX: 0, duration: .5 }, '<.15')
+        .to(texter[n], { opacity: 1, y: 0, duration: .3 }, '<.1')
+        .to(steg[n], { scaleX: 1, duration: 1, ease: 'none' });
+    }
+    ST.refresh();
+  }, { rootMargin: '600px 0px' });
+  io.observe(band);
+})();
+</script>
 </body>
 </html>
