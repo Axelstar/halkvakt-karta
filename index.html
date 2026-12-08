@@ -344,6 +344,18 @@
   @media (max-width: 760px) { .telrad { grid-template-columns: 1fr; } .riktig-tel { max-width: 260px; } }
   .c-lofte { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(8,11,13,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--mark); font-size: 15px; }
   .c-lofte p { margin: 0; } .c-lofte a { color: var(--mark); }
+
+  /* Appens ruta, kompakt (8/12, förslag A): samma som läns-, väg- och ortssidorna */
+  .approta { display: grid; gap: 12px; max-width: 520px; margin: 28px auto 0; padding: 16px; text-align: left; background: var(--panel); border: 1px solid var(--gul); border-radius: 18px; }
+  .approta .huvud { display: flex; gap: 12px; align-items: center; }
+  .approta .ikon { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--gul); display: grid; place-items: center; }
+  .approta .ikon svg { width: 26px; }
+  .approta p { margin: 0; }
+  .approta .et { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gul); }
+  .approta b { display: block; font-size: 17px; line-height: 1.25; letter-spacing: -.01em; color: var(--text); }
+  .approta a.knapp { display: flex; justify-content: center; min-height: 48px; }
+  .approta .liten { font-size: 13px; color: var(--dampad); text-align: center; }
+  .approta .liten a { color: var(--text2); }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halkvakt.se/#org","name":"Halkvakt","url":"https://halkvakt.se/","logo":"https://halkvakt.se/logo-512.png","email":"hej@halkvakt.se","sameAs":["https://www.instagram.com/halkvakt/","https://www.facebook.com/profile.php?id=61595485615603","https://apps.apple.com/se/app/halkvakt/id6806939784","https://play.google.com/store/apps/details?id=se.halkvakt.app"]},{"@type":"WebSite","@id":"https://halkvakt.se/#site","name":"Halkvakt","url":"https://halkvakt.se/","inLanguage":"sv-SE","publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"MobileApplication","name":"Halkvakt","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":"sv-SE","url":"https://halkvakt.se/","installUrl":"https://apps.apple.com/se/app/halkvakt/id6806939784","description":"Varnar med rösten för halka, frysrisk, olyckor, vilt och fartkameror innan du är där. Trafikverkets data i realtid.","offers":{"@type":"Offer","price":"0","priceCurrency":"SEK"},"publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Hur ofta uppdateras väglaget?", "acceptedAnswer": {"@type": "Answer", "text": "Var 30:e minut, med Trafikverkets väglag och vägväderstationer och SMHI:s varningar."}},{"@type": "Question", "name": "När blir det halt på vägarna?", "acceptedAnswer": {"@type": "Answer", "text": "Oftast när vägbanan är 0 °C eller kallare och det finns fukt, till exempel klara nätter efter regn. Broar fryser före vägen runt omkring."}},{"@type": "Question", "name": "Vad betyder Prognos på kartan?", "acceptedAnswer": {"@type": "Answer", "text": "Prognos är Halkvakts egen beräkning av var vägen kan bli hal framöver, också mellan mätstationerna. Den är modellerad, inte uppmätt, och Trafikverkets rapporterade halka går alltid först."}},{"@type": "Question", "name": "Finns det en app som varnar för halka?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Halkvakt säger till med rösten när halka är rapporterad på vägen framför dig. Appen är gratis för iPhone och Android."}},{"@type": "Question", "name": "Var kommer uppgifterna ifrån?", "acceptedAnswer": {"@type": "Answer", "text": "Från Trafikverkets öppna data och SMHI. Halkvakt är fristående från myndigheterna."}}]}]}</script>
 </head>
@@ -390,17 +402,9 @@
         <ul class="forslag" id="forslag" role="listbox" hidden></ul>
       </div>
       <nav class="snabb" aria-label="Vanligast"><span class="etikett">Vanligast</span><a href="ort/stockholm/">Stockholm</a><a href="ort/goteborg/">Göteborg</a><a href="ort/malmo/">Malmö</a><a href="ort/uppsala/">Uppsala</a><a href="ort/umea/">Umeå</a><a href="ort/lulea/">Luleå</a><a href="vag/e4/">E4</a></nav>
-      <div class="liveband">
-        <div class="liveband-text">
-          <p class="liveband-etikett"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>När du kör</p>
-          <p class="liveband-rubrik">Ladda ned appen och få väglaget i realtid i bilen.</p>
-          <p class="liveband-under">Gratis för iPhone och Android. Rösten varnar medan du kör, du behöver inte titta på skärmen.</p>
-        </div>
-        <div class="liveband-knappar">
-          <a class="butikknapp" href="https://apps.apple.com/se/app/halkvakt/id6806939784"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 1.4c0 1.1-.4 2.2-1.1 3-.8.9-2 1.5-3.1 1.4-.1-1.1.4-2.3 1.1-3 .8-.8 2.1-1.4 3.1-1.4zM20.5 17.2c-.6 1.2-.8 1.8-1.6 2.9-1 1.5-2.4 3.4-4.2 3.4-1.6 0-2-1-4.1-1s-2.6 1-4.1 1c-1.8 0-3.1-1.7-4.1-3.3C-.3 16-.6 11.1 1.1 8.4c1.2-1.9 3.1-3 4.9-3 1.8 0 3 1 4.5 1s2.4-1 4.5-1c1.6 0 3.3.9 4.5 2.4-4 2.2-3.3 7.8 1 9.4z"/></svg><span><small>Hämta i</small>App Store</span></a>
-          <a class="butikknapp" href="https://play.google.com/store/apps/details?id=se.halkvakt.app"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.3c-.2.2-.3.6-.3 1v19.4c0 .4.1.8.3 1l.1.1L14.6 12v-.2L3.7 1.2l-.1.1zM18.2 15.6l-3.6-3.6v-.2l3.6-3.6h.1l4.3 2.4c1.2.7 1.2 1.8 0 2.5l-4.3 2.4h-.1zM18.3 15.6L14.6 12 3.6 22.9c.4.4 1.1.5 1.8.1l12.9-7.4M18.3 8.4L5.4 1c-.7-.4-1.4-.4-1.8.1L14.6 12l3.7-3.6z"/></svg><span><small>Ladda ned från</small>Google Play</span></a>
-        </div>
-      </div>
+      <div class="approta appval"><div class="huvud"><span class="ikon"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#080B0D" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg></span><div><p class="et">När du kör</p><b>Ladda ned appen och få väglaget i realtid i bilen.</b></div></div>
+        <a class="knapp appval-knapp" data-plattform="ios" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=start-ruta">Hämta i App Store</a>
+        <p class="liten">Gratis · rösten varnar medan du kör · <a class="appval-annan" href="https://play.google.com/store/apps/details?id=se.halkvakt.app">Har du Android? Google Play</a></p></div>
       <p class="definition">Halkvakt visar Trafikverkets väglag och vägbanans temperatur, uppdaterat var 30:e minut. Appen Halkvakt är gratis för iPhone och Android och säger till med rösten när halka är rapporterad på vägen framför dig. <a href="om-halkvakt.html">Om Halkvakt</a></p>
     </div>
   </section>

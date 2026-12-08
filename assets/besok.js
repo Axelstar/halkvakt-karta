@@ -33,10 +33,72 @@
         if (!a) return;
         var g = /apps\.apple\.com/.test(a.href) ? "ios" : /play\.google\.com/.test(a.href) ? "android" : "";
         if (!g) return;
-        var o = { p: location.pathname, r: ref, k: kod, m: mobil, t: "k", g: g };
+        // 8/12: knappens spårkod följer med klicket (ct= i App Store-länken, data-ct på Play), efter sidans egen kod.
+        var ct = a.getAttribute("data-ct") || (a.href.match(/[?&]ct=([^&]+)/) || [])[1] || "";
+        var o = { p: location.pathname, r: ref, k: ct ? (kod ? kod + "|" : "") + ct : kod, m: mobil, t: "k", g: g };
         skicka(o);
       } catch (x) {}
     }, true);
+  } catch (e) {}
+})();
+
+/* 8/12 (Halkvakt DECISIONS #1077): rätt butik för rätt telefon, och listen längst ned på mobilen.
+   - .appval: HTML:en bär App Store som stor knapp och Google Play som liten länk. På Android byts de, så att besökaren
+     får sin egen butik först. Utan skript står App Store kvar, och länken till Google Play finns alltid.
+   - Listen: på läns-, väg- och ortssidorna, på en smal skärm, glider en list upp när svaret har rullat ur bild. En knapp,
+     besökarens butik, och ett kryss. Den ligger ovanpå sidan och knuffar inget. Krysset gäller sidan: sajten sparar
+     ingenting i webbläsaren (integritetspolicyn), så listen kan komma igen på nästa sida. */
+(function () {
+  try {
+    var PLAY = "https://play.google.com/store/apps/details?id=se.halkvakt.app";
+    var APP = "https://apps.apple.com/se/app/halkvakt/id6806939784";
+    var android = /Android/i.test(navigator.userAgent);
+    var sida = (location.pathname.split("/")[1] || "start").replace(/\.html$/, "");
+    function playUrl(ct) { return PLAY + "&referrer=" + encodeURIComponent("utm_source=halkvakt.se&utm_content=" + ct); }
+    if (android) {
+      var rutor = document.querySelectorAll(".appval");
+      for (var i = 0; i < rutor.length; i++) {
+        var k = rutor[i].querySelector(".appval-knapp"), l = rutor[i].querySelector(".appval-annan");
+        if (!k || !l) continue;
+        var ct = (k.href.match(/[?&]ct=([^&]+)/) || [])[1] || sida;
+        k.href = playUrl(ct); k.setAttribute("data-ct", ct); k.setAttribute("data-plattform", "android"); k.textContent = "Hämta i Google Play";
+        l.href = APP + "?ct=" + ct; l.textContent = "Har du iPhone? App Store";
+      }
+    }
+    var svar = document.querySelector(".dok .svar");
+    if (!svar || !("IntersectionObserver" in window)) return;
+    var ctL = "lista-" + sida;
+    var st = document.createElement("style");
+    st.textContent = ".hvlist{position:fixed;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:10px;" +
+      "padding:10px 8px 10px 12px;border-radius:18px;background:rgba(15,21,24,.97);border:1px solid #FFC94A;box-shadow:0 12px 30px rgba(0,0,0,.5);" +
+      "transform:translateY(150%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);font-family:inherit}" +
+      ".hvlist.syns{transform:none}.hvlist .i{flex:none;width:36px;height:36px;border-radius:9px;background:#FFC94A;display:grid;place-items:center}" +
+      ".hvlist .i svg{width:20px}.hvlist .t{flex:1;min-width:0;font-size:13px;line-height:1.25;color:#8FA0A9}.hvlist .t b{display:block;font-size:14px;color:#E9EFF2}" +
+      ".hvlist a.k{flex:none;background:#FFC94A;color:#080B0D;font-weight:600;font-size:14px;border-radius:14px;padding:10px 14px;text-decoration:none}" +
+      ".hvlist button{flex:none;background:none;border:0;color:#8FA0A9;font-size:22px;line-height:1;width:32px;height:40px;cursor:pointer}" +
+      "@media (min-width:760px){.hvlist{display:none}}@media (prefers-reduced-motion:reduce){.hvlist{transition:none}}";
+    document.head.appendChild(st);
+    var bar = document.createElement("div");
+    bar.className = "hvlist"; bar.setAttribute("role", "complementary"); bar.setAttribute("aria-label", "Appen Halkvakt");
+    bar.innerHTML = '<span class="i"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#080B0D" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg></span>' +
+      '<span class="t"><b>Få väglaget i bilen</b>Gratis · rösten varnar</span><a class="k"></a><button type="button" aria-label="Stäng">×</button>';
+    var a = bar.querySelector("a.k");
+    a.textContent = "Hämta"; a.href = android ? playUrl(ctL) : APP + "?ct=" + ctL; a.setAttribute("data-ct", ctL);
+    a.setAttribute("aria-label", android ? "Hämta Halkvakt i Google Play" : "Hämta Halkvakt i App Store");
+    document.body.appendChild(bar);
+    var stangd = false, forbi = false, rutaSyns = false;
+    function visa() { bar.classList.toggle("syns", !stangd && forbi && !rutaSyns); }
+    bar.querySelector("button").addEventListener("click", function () { stangd = true; visa(); });
+    // Svaret ovanför skärmen: besökaren har läst det och rullar vidare.
+    var svarObs = new IntersectionObserver(function (e) { forbi = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; visa(); });
+    svarObs.observe(svar);
+    // Medan appens ruta själv syns behövs inte listen.
+    var rutor2 = document.querySelectorAll(".appval"), synliga = new Set();
+    var rutaObs = new IntersectionObserver(function (e) {
+      e.forEach(function (x) { if (x.isIntersecting) synliga.add(x.target); else synliga.delete(x.target); });
+      rutaSyns = synliga.size > 0; visa();
+    });
+    for (var r = 0; r < rutor2.length; r++) rutaObs.observe(rutor2[r]);
   } catch (e) {}
 })();
 
