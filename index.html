@@ -32,7 +32,7 @@
   .lage { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 14px; margin-top: 44px; }
   @media (max-width: 960px) { .lage { grid-template-columns: 1fr; } }
   .kartruta { position: relative; min-height: 520px; overflow: hidden; display: block; }
-  .kartruta canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .kartruta canvas { position: absolute; inset: 52px 0 92px; width: 100%; height: calc(100% - 144px); }
   .kartruta .kartlank { position: absolute; inset: 0; z-index: 1; }
   .kartruta .ovre { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 12px;
     align-items: center; z-index: 2; font-size: 11px; pointer-events: none; }
@@ -358,6 +358,41 @@
   .approta .liten a { color: var(--text2); }
   .per-enhet-annan { flex-basis: 100%; margin: 2px 0 0; font-size: 14px; }
   .c-knappar .per-enhet-annan a { color: var(--mark); }
+
+  /* Mobilen, genomgång 8/12: en rad snabblänkar och filter som går att svepa, kompakta tal, kortare sektioner,
+     telefonerna i det gula bandet sida vid sida att svepa, och orterna hopfällda. */
+  .orter-fall > summary { display: none; }
+  @media (max-width: 640px) {
+    .meny { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 24px; }
+    .snabb { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px 4px; }
+    .snabb::-webkit-scrollbar { display: none; }
+    .hero.sok .snabb .etikett { display: none; }
+    .sokruta button { padding: 0 18px; }
+    .landet .tal-rad .stort { text-align: left !important; justify-content: start !important; }
+    .kartruta { min-height: 500px; }
+    .snabb a { flex: none; }
+    .hero.sok .definition { font-size: 14px; }
+    .sektion { padding-block: 40px; }
+    .lageflikar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 0 16px 2px; }
+    .lageflikar::-webkit-scrollbar { display: none; }
+    .lageflikar button { flex: none; }
+    .landet .tal-rad .kvitto { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .landet .tal-rad .kvitto > div { padding: 12px 10px !important; border-top: 0 !important; border-left: 1px dashed var(--skilje) !important; gap: 4px !important; }
+    .landet .tal-rad .kvitto > div:first-child { border-left: 0 !important; }
+    .landet .tal-rad dt { font-size: 9px; letter-spacing: .08em; }
+    .landet .tal-rad .stort { display: grid !important; gap: 0 !important; }
+    .landet .tal-rad .stort b { font-size: 22px !important; }
+    .landet .tal-rad .stort span { font-size: 12px !important; }
+    .stad > p { display: none; }
+    .telrad { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; margin-inline: -28px; padding: 0 28px 6px; }
+    .telrad::-webkit-scrollbar { display: none; }
+    .telrad .tel-kol { flex: 0 0 70%; scroll-snap-align: center; }
+    .orter-fall > summary { display: block; cursor: pointer; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--kant); border-radius: 14px; background: var(--panel); font-weight: 600; list-style: none; }
+    .orter-fall > summary::-webkit-details-marker { display: none; }
+    .orter-fall > summary::after { content: " ↓"; color: var(--gul); }
+    .orter-fall[open] > summary::after { content: " ↑"; }
+    .fot .wrap { grid-template-columns: 1fr !important; }
+  }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halkvakt.se/#org","name":"Halkvakt","url":"https://halkvakt.se/","logo":"https://halkvakt.se/logo-512.png","email":"hej@halkvakt.se","sameAs":["https://www.instagram.com/halkvakt/","https://www.facebook.com/profile.php?id=61595485615603","https://apps.apple.com/se/app/halkvakt/id6806939784","https://play.google.com/store/apps/details?id=se.halkvakt.app"]},{"@type":"WebSite","@id":"https://halkvakt.se/#site","name":"Halkvakt","url":"https://halkvakt.se/","inLanguage":"sv-SE","publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"MobileApplication","name":"Halkvakt","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":"sv-SE","url":"https://halkvakt.se/","installUrl":"https://apps.apple.com/se/app/halkvakt/id6806939784","description":"Varnar med rösten för halka, frysrisk, olyckor, vilt och fartkameror innan du är där. Trafikverkets data i realtid.","offers":{"@type":"Offer","price":"0","priceCurrency":"SEK"},"publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Hur ofta uppdateras väglaget?", "acceptedAnswer": {"@type": "Answer", "text": "Var 30:e minut, med Trafikverkets väglag och vägväderstationer och SMHI:s varningar."}},{"@type": "Question", "name": "När blir det halt på vägarna?", "acceptedAnswer": {"@type": "Answer", "text": "Oftast när vägbanan är 0 °C eller kallare och det finns fukt, till exempel klara nätter efter regn. Broar fryser före vägen runt omkring."}},{"@type": "Question", "name": "Vad betyder Prognos på kartan?", "acceptedAnswer": {"@type": "Answer", "text": "Prognos är Halkvakts egen beräkning av var vägen kan bli hal framöver, också mellan mätstationerna. Den är modellerad, inte uppmätt, och Trafikverkets rapporterade halka går alltid först."}},{"@type": "Question", "name": "Finns det en app som varnar för halka?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Halkvakt säger till med rösten när halka är rapporterad på vägen framför dig. Appen är gratis för iPhone och Android."}},{"@type": "Question", "name": "Var kommer uppgifterna ifrån?", "acceptedAnswer": {"@type": "Answer", "text": "Från Trafikverkets öppna data och SMHI. Halkvakt är fristående från myndigheterna."}}]}]}</script>
 </head>
@@ -406,7 +441,7 @@
       <nav class="snabb" aria-label="Vanligast"><span class="etikett">Vanligast</span><a href="ort/stockholm/">Stockholm</a><a href="ort/goteborg/">Göteborg</a><a href="ort/malmo/">Malmö</a><a href="ort/uppsala/">Uppsala</a><a href="ort/umea/">Umeå</a><a href="ort/lulea/">Luleå</a><a href="vag/e4/">E4</a></nav>
       <div class="approta appval"><div class="huvud"><span class="ikon"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#080B0D" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg></span><div><p class="et">När du kör</p><b>Ladda ned appen och få väglaget i realtid i bilen.</b></div></div>
         <a class="knapp appval-knapp" data-plattform="ios" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=start-ruta">Hämta i App Store</a>
-        <p class="liten">Gratis · rösten varnar medan du kör · <a class="appval-annan" href="https://play.google.com/store/apps/details?id=se.halkvakt.app">Har du Android? Google Play</a></p></div>
+        <p class="liten">Gratis · rösten varnar medan du kör<br><a class="appval-annan" href="https://play.google.com/store/apps/details?id=se.halkvakt.app">Har du Android? Google Play</a></p></div>
       <p class="definition">Halkvakt visar Trafikverkets väglag och vägbanans temperatur, uppdaterat var 30:e minut. Appen Halkvakt är gratis för iPhone och Android och säger till med rösten när halka är rapporterad på vägen framför dig. <a href="om-halkvakt.html">Om Halkvakt</a></p>
     </div>
   </section>
@@ -531,6 +566,7 @@
     <div class="wrap">
       <p class="etikett">Län, orter och vägar</p>
       <h2 class="rubrik">Halka och väglag där du kör</h2>
+      <details class="orter-fall" open><summary>Visa alla län, orter och vägar</summary>
 <!-- hv:lankar -->
 <ul class="hv-lankar">
 <li><a href="lan/stockholm/"><b>Stockholms län</b></a> · <a href="ort/stockholm/">Stockholm</a> · <a href="ort/sodertalje/">Södertälje</a> · <a href="ort/botkyrka/" data-alias="Tumba">Botkyrka</a> · <a href="ort/danderyd/" data-alias="Djursholm">Danderyd</a> · <a href="ort/ekero/">Ekerö</a> · <a href="ort/haninge/" data-alias="Handen">Haninge</a> · <a href="ort/huddinge/">Huddinge</a> · <a href="ort/jarfalla/" data-alias="Jakobsberg">Järfälla</a> · <a href="ort/lidingo/">Lidingö</a> · <a href="ort/nacka/">Nacka</a> · <a href="ort/norrtalje/">Norrtälje</a> · <a href="ort/nykvarn/">Nykvarn</a> · <a href="ort/nynashamn/">Nynäshamn</a> · <a href="ort/salem/">Salem</a> · <a href="ort/sigtuna/" data-alias="Märsta">Sigtuna</a> · <a href="ort/sollentuna/">Sollentuna</a> · <a href="ort/solna/">Solna</a> · <a href="ort/sundbyberg/">Sundbyberg</a> · <a href="ort/tyreso/">Tyresö</a> · <a href="ort/taby/">Täby</a> · <a href="ort/upplands-vasby/">Upplands Väsby</a> · <a href="ort/upplands-bro/" data-alias="Kungsängen">Upplands-Bro</a> · <a href="ort/vallentuna/">Vallentuna</a> · <a href="ort/vaxholm/">Vaxholm</a> · <a href="ort/varmdo/" data-alias="Gustavsberg">Värmdö</a> · <a href="ort/osteraker/" data-alias="Åkersberga">Österåker</a></li>
@@ -558,6 +594,7 @@
 <p class="hv-lankar-vagar"><b>Stora vägar:</b> <a href="vag/e4/">E4</a> · <a href="vag/e6/">E6</a> · <a href="vag/e18/">E18</a> · <a href="vag/e20/">E20</a> · <a href="vag/e22/">E22</a> · <a href="vag/rv40/">Väg 40</a></p>
 <p class="hv-lankar-vagar"><a href="varningar/">Halkvarning idag: SMHI:s varningar</a> · <a href="nar-blir-det-halt.html">När blir det halt?</a> · <a href="app-som-varnar-for-halka.html">App som varnar för halka</a></p>
 <!-- /hv:lankar -->
+      </details>
     </div>
   </section>
 </main>
@@ -601,6 +638,12 @@
   const vagFraga = n => { let m = /^e\s*(\d+)$/.exec(n); if (m) return 'e' + m[1];
     m = /^(?:riksvag|lansvag|vag|rv|lv)?\s*(\d+)$/.exec(n); return m ? 'vag ' + m[1] : ''; };
   const q = document.getElementById('q'), ul = document.getElementById('forslag');
+  // Mobilen (8/12): kortare platshållare, och orterna hopfällda (texten står kvar i HTML:en för sökmotorerna).
+  if (matchMedia('(max-width: 640px)').matches) {
+    q.placeholder = 'Ort, län eller väg';
+    const knapp = document.querySelector('#sok button'); if (knapp) knapp.textContent = 'Visa';
+    const fall = document.querySelector('.orter-fall'); if (fall) fall.open = false;
+  }
   let traffar = [], vald = -1;
   const sok = t => { const n = norm(t), nv = vagFraga(n); if (!n) return [];
     return sidor.filter(x => passar(x.n, n) || passar(x.na, n) || (nv && x.nv.startsWith(nv)))
