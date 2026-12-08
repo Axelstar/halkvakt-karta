@@ -65,6 +65,21 @@
         l.href = APP + "?ct=" + ct; l.textContent = "Har du iPhone? App Store";
       }
     }
+    // Knappar i par på mobilen (.per-enhet, t.ex. startsidans gula band): bara besökarens butik som knapp, den andra som
+    // en liten länk under. På datorn och i okända webbläsare står båda kvar.
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (ios || android) {
+      var par = document.querySelectorAll(".per-enhet");
+      for (var j = 0; j < par.length; j++) {
+        var egen = par[j].querySelector(android ? 'a[href*="play.google.com"]' : 'a[href*="apps.apple.com"]');
+        var annan = par[j].querySelector(android ? 'a[href*="apps.apple.com"]' : 'a[href*="play.google.com"]');
+        if (!egen || !annan) continue;
+        annan.style.display = "none";
+        var lp = document.createElement("p"); lp.className = "per-enhet-annan";
+        var la = document.createElement("a"); la.href = annan.href; la.textContent = android ? "Har du iPhone? App Store" : "Har du Android? Google Play";
+        lp.appendChild(la); par[j].appendChild(lp);
+      }
+    }
     var svar = document.querySelector(".dok .svar");
     if (!svar || !("IntersectionObserver" in window)) return;
     var ctL = "lista-" + sida;
