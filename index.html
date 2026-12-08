@@ -384,6 +384,9 @@
     .landet .tal-rad .stort b { font-size: 22px !important; }
     .landet .tal-rad .stort span { font-size: 12px !important; }
     .stad > p { display: none; }
+    .stader { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; margin-inline: -28px; padding: 0 28px 6px; scroll-padding-inline: 28px; }
+    .stader::-webkit-scrollbar { display: none; }
+    .stader .stad { flex: 0 0 84%; scroll-snap-align: start; padding: 20px 22px; }
     .telrad { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 16px; margin-inline: -28px; padding: 0 28px 6px; }
     .telrad::-webkit-scrollbar { display: none; }
     .telrad .tel-kol { flex: 0 0 70%; scroll-snap-align: center; }
