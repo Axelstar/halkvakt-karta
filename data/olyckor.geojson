@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.606611695,57.90829419]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka. Räddningstjänst på väg.","allvar":null,"road":"Väg 2792","start":"2026-12-08T08:40:00.000Z"}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.606611695,57.90829419]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka. Räddningstjänst på plats.","allvar":null,"road":"Väg 2792","start":"2026-12-08T08:40:00.000Z"}}]}
