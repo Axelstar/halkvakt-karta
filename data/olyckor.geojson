@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[12.572164813,59.195872708]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka personbil, räddningstjänst på plats. ","allvar":"Liten påverkan","road":"Väg 525","start":"2026-12-08T09:47:00.000Z"}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.147669853,59.165768625]},"properties":{"land":"SE","typ":"Olycka","msg":"","allvar":null,"road":"Väg 214","start":"2026-12-08T10:57:00.000Z"}}]}
