@@ -342,6 +342,8 @@
   .c-chip { background: var(--mark); color: var(--text); border-radius: 999px; padding: 6px 14px; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .c-not { margin: 28px 0 0; text-align: center; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #3A2E0B; }
   @media (max-width: 760px) { .telrad { grid-template-columns: 1fr; } .riktig-tel { max-width: 260px; } }
+  .c-lofte { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(8,11,13,.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--mark); font-size: 15px; }
+  .c-lofte p { margin: 0; } .c-lofte a { color: var(--mark); }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://halkvakt.se/#org","name":"Halkvakt","url":"https://halkvakt.se/","logo":"https://halkvakt.se/logo-512.png","email":"hej@halkvakt.se","sameAs":["https://www.instagram.com/halkvakt/","https://www.facebook.com/profile.php?id=61595485615603","https://apps.apple.com/se/app/halkvakt/id6806939784","https://play.google.com/store/apps/details?id=se.halkvakt.app"]},{"@type":"WebSite","@id":"https://halkvakt.se/#site","name":"Halkvakt","url":"https://halkvakt.se/","inLanguage":"sv-SE","publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"MobileApplication","name":"Halkvakt","operatingSystem":"iOS, Android","applicationCategory":"TravelApplication","inLanguage":"sv-SE","url":"https://halkvakt.se/","installUrl":"https://apps.apple.com/se/app/halkvakt/id6806939784","description":"Varnar med rösten för halka, frysrisk, olyckor, vilt och fartkameror innan du är där. Trafikverkets data i realtid.","offers":{"@type":"Offer","price":"0","priceCurrency":"SEK"},"publisher":{"@id":"https://halkvakt.se/#org"}},{"@type":"FAQPage","mainEntity":[{"@type": "Question", "name": "Hur ofta uppdateras väglaget?", "acceptedAnswer": {"@type": "Answer", "text": "Var 30:e minut, med Trafikverkets väglag och vägväderstationer och SMHI:s varningar."}},{"@type": "Question", "name": "När blir det halt på vägarna?", "acceptedAnswer": {"@type": "Answer", "text": "Oftast när vägbanan är 0 °C eller kallare och det finns fukt, till exempel klara nätter efter regn. Broar fryser före vägen runt omkring."}},{"@type": "Question", "name": "Vad betyder Prognos på kartan?", "acceptedAnswer": {"@type": "Answer", "text": "Prognos är Halkvakts egen beräkning av var vägen kan bli hal framöver, också mellan mätstationerna. Den är modellerad, inte uppmätt, och Trafikverkets rapporterade halka går alltid först."}},{"@type": "Question", "name": "Finns det en app som varnar för halka?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Halkvakt säger till med rösten när halka är rapporterad på vägen framför dig. Appen är gratis för iPhone och Android."}},{"@type": "Question", "name": "Var kommer uppgifterna ifrån?", "acceptedAnswer": {"@type": "Answer", "text": "Från Trafikverkets öppna data och SMHI. Halkvakt är fristående från myndigheterna."}}]}]}</script>
 </head>
@@ -488,7 +490,7 @@
     </div>
   </section>
 
-  <section class="sektion" id="favoriter">
+  <section class="sektion" id="appen">
     <div class="wrap">
       <div class="c-band">
         <div class="c-huvud">
@@ -502,42 +504,11 @@
           <figure class="tel-kol"><div class="riktig-tel"><img src="assets/app/varning-fore-resan.webp" width="600" height="1304" loading="lazy" alt="Frågan i appen: När det är halt i din kommun säger Halkvakt till, med ett exempel på notis."></div><figcaption class="c-chip">Varning innan du kör</figcaption></figure>
         </div>
         <p class="c-not">Skärmbilder ur appen för iPhone, version 0.4.3. Android-appen har samma skärmar.</p>
+        <div class="c-lofte"><p><b>Löftet:</b> din exakta position skickas inte till Halkvakt.</p><p><a href="app-som-varnar-for-halka.html">Så varnar appen för halka</a> · <a href="integritet.html">Läs integritetspolicyn</a></p></div>
       </div>
     </div>
   </section>
 
-  <section class="sektion appen" id="appen">
-    <div class="wrap">
-      <div>
-        <p class="etikett">Appen</p>
-        <h2 class="rubrik">Rösten talar. Kortet visar samma sak.</h2>
-        <p class="ingress">Ett gult kort i åtta sekunder, sedan försvinner det själv. Ordagrant det rösten sa. Inget att trycka på medan du kör: vakten vaknar själv när du kör och somnar efter en kvart parkerad.</p>
-        <div class="flikar" role="tablist" aria-label="Exempel på varningar">
-          <button role="tab" aria-selected="true" data-kort="halka"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-halka"/></svg>Halka</button>
-          <button role="tab" aria-selected="false" data-kort="frys"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-frys"/></svg>Frysrisk</button>
-          <button role="tab" aria-selected="false" data-kort="kamera"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-kamera"/></svg>Fartkamera</button>
-          <button role="tab" aria-selected="false" data-kort="vilt"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-vilt"/></svg>Vilt</button>
-          <button role="tab" aria-selected="false" data-kort="olycka"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-olycka"/></svg>Olycka</button>
-        </div>
-        <div class="appknappar"><a class="knapp stor" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=appen">Ladda ner för iPhone</a><a class="knapp stor" href="https://play.google.com/store/apps/details?id=se.halkvakt.app&amp;referrer=utm_source%3Dhalkvakt.se%26utm_content%3Dappen">Ladda ner för Android</a></div>
-        <p><a href="app-som-varnar-for-halka.html">Så varnar appen för halka</a></p>
-        <p class="etikett gratis-rad">Gratis för iPhone och Android</p>
-      </div>
-      <div class="telefon" role="img" aria-label="Halkvakts varningskort i telefonen">
-        <div class="skarm">
-          <div class="statusrad"><span id="s-klocka">06:58</span><span></span></div>
-          <div class="kortet" id="kortet"></div>
-          <div class="hem" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="panel lofte-rad">
-        <div><p class="etikett">Löftet</p><p class="lofte-text">Din exakta position skickas inte till Halkvakt.</p></div>
-        <a class="lank-mono" href="integritet.html">Läs integritetspolicyn →</a>
-      </div>
-    </div>
-  </section>
   <section class="sektion" id="fragor">
     <div class="wrap">
       <div class="rubrikrad"><h2>Vanliga frågor</h2><a class="lank-mono" href="om.html">Fler frågor →</a></div>
@@ -647,45 +618,6 @@
   });
   document.getElementById('sok').addEventListener('submit', e => { e.preventDefault(); visaForslag(); if (vald >= 0) location.href = traffar[vald].href; });
   document.addEventListener('click', e => { if (!e.target.closest('.sokruta')) { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
-
-  // ---- Varningskorten (repliker ordagrant från motorn, engine/src/texts.ts) ----
-  const KORT = {
-    halka:  { ikon: 'i-halka',  titel: 'Halka',      avstand: '<span class="text">FRAMFÖR DIG</span>', replik: 'Varning: halka rapporterad på vägen framför dig.' },
-    frys:   { ikon: 'i-frys',   titel: 'Frysrisk',   avstand: '<span class="text">FRAMÖVER</span>', replik: 'Isrisk framöver — vägbanan nära noll grader.' },
-    kamera: { ikon: 'i-kamera', titel: 'Fartkamera', avstand: '<span class="tal">500<small>M</small></span><span class="grans">80</span>', replik: 'Fartkamera om 500 meter. Gränsen är 80.' },
-    vilt:   { ikon: 'i-vilt',   titel: 'Vilt',       avstand: '<span class="text">FRAMÖVER</span>', replik: 'Viltrisk framöver.' },
-    olycka: { ikon: 'i-olycka', titel: 'Olycka',     avstand: '<span class="tal">3<small>KM</small></span><span class="vag">E18</span>', replik: 'Olycka rapporterad på E18 3 kilometer framför dig.' },
-  };
-  const ordning = ['halka', 'frys', 'kamera', 'vilt', 'olycka'];
-  const kortet = document.getElementById('kortet');
-  const flikar = [...document.querySelectorAll('.flikar button')];
-  const lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let aktiv = 'halka', start = 0, raf = 0;
-  function visa(namn) {
-    aktiv = namn;
-    const k = KORT[namn];
-    kortet.innerHTML =
-      '<div class="kortrad"><span><svg viewBox="3 3 94 83" aria-hidden="true"><use href="#m-tri" fill="#080B0D"/></svg>HALKVAKT VARNAR</span><span>06:58</span></div>' +
-      '<svg class="ikon" viewBox="0 0 48 48" aria-hidden="true" style="color:#080B0D"><use href="#' + k.ikon + '"/></svg>' +
-      '<div class="titel">' + k.titel + '</div>' +
-      '<div class="avstand">' + k.avstand + '</div>' +
-      '<div class="repliken"><span class="vagor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>”' + k.replik + '”</span></div>' +
-      '<div class="tid"><span class="spar"><i id="spar"></i></span><span id="sek">8 S</span></div>';
-    flikar.forEach(b => b.setAttribute('aria-selected', b.dataset.kort === namn ? 'true' : 'false'));
-    start = performance.now();
-    cancelAnimationFrame(raf);
-    if (!lugn) raf = requestAnimationFrame(tick);
-  }
-  function tick(t) {
-    const kvar = Math.max(0, 8000 - (t - start));
-    const spar = document.getElementById('spar'), sek = document.getElementById('sek');
-    if (spar) spar.style.transform = 'scaleX(' + (kvar / 8000) + ')';
-    if (sek) sek.textContent = Math.ceil(kvar / 1000) + ' S';
-    if (kvar <= 0) { visa(ordning[(ordning.indexOf(aktiv) + 1) % ordning.length]); return; }
-    raf = requestAnimationFrame(tick);
-  }
-  flikar.forEach(b => b.addEventListener('click', () => visa(b.dataset.kort)));
-  visa('halka');
 
   // ---- Läget just nu, ur samma data som livekartan ----
   const MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
