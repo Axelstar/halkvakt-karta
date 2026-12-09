@@ -451,9 +451,9 @@
 <main>
   <section class="hero sok">
     <div class="wrap">
-      <p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="h-tid">Just nu · onsdag 9 dec · 19:30</span></p>
+      <p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="h-tid">Just nu · onsdag 9 dec · 20:00</span></p>
       <h1 class="jatte">Är det halt där du ska köra?</h1>
-      <p class="nu-mening" id="l-mening">Onsdag 9 december kl. 19:30 rapporterar Trafikverket halka eller vinterväglag på 293 vägavsnitt i 15 län. Vägbanan är under noll vid 641 av 798 stationer, kallast −9,1 °C vid Karesuando.</p>
+      <p class="nu-mening" id="l-mening">Onsdag 9 december kl. 20:00 rapporterar Trafikverket halka eller vinterväglag på 279 vägavsnitt i 15 län. Vägbanan är under noll vid 640 av 798 stationer, kallast −8,8 °C vid Nedre Soppero.</p>
       <div class="sokruta">
         <form action="sok/" method="get" role="search" id="sok">
           <svg class="lupp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -473,7 +473,7 @@
 
   <section class="sektion landet" id="lage">
     <div class="wrap">
-      <div class="rubrikrad"><h2>Mer än bara halka</h2><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="t-tid">Hela landet · 19:30</span></p></div>
+      <div class="rubrikrad"><h2>Mer än bara halka</h2><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="t-tid">Hela landet · 20:00</span></p></div>
       <p class="lage-ingress">Läget län för län. Välj vad du vill se.</p>
       <div class="lageflikar" role="tablist" aria-label="Vad kartan och listan visar">
         <button type="button" role="tab" aria-selected="true" data-val="alla">Alla</button>
@@ -499,24 +499,24 @@
             <div><dt>Vanligast på</dt><dd class="stort"><b id="f-vag">–</b><span id="f-vag-n"></span></dd></div>
           </dl>
         <dl class="kvitto" data-vy="halka" hidden>
-            <div><dt>Halka rapporterad</dt><dd class="stort"><b id="t-halka">293</b><span>sträckor</span></dd></div>
-            <div><dt>Vägbana under noll</dt><dd class="stort"><b id="t-kalla">641</b><span id="t-av">av 798 stationer</span></dd></div>
-            <div><dt>Kallaste station</dt><dd class="stort"><b id="t-kallast">−9,1 °C</b><span id="t-plats">vid Karesuando</span></dd></div>
+            <div><dt>Halka rapporterad</dt><dd class="stort"><b id="t-halka">279</b><span>sträckor</span></dd></div>
+            <div><dt>Vägbana under noll</dt><dd class="stort"><b id="t-kalla">640</b><span id="t-av">av 798 stationer</span></dd></div>
+            <div><dt>Kallaste station</dt><dd class="stort"><b id="t-kallast">−8,8 °C</b><span id="t-plats">vid Nedre Soppero</span></dd></div>
           </dl>
       </div>
       <div class="lage">
         <div class="kartruta panel">
           <a class="kartlank" href="karta.html" aria-label="Öppna livekartan"></a>
-          <div class="ovre"><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="k-tid">Livekartan · uppdaterad 19:30</span></p>
+          <div class="ovre"><p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="k-tid">Livekartan · uppdaterad 20:00</span></p>
             <div class="hoger"><a class="oppna" href="karta.html"><span class="lang">ÖPPNA </span>KARTAN →</a></div></div>
           <canvas id="karta" aria-hidden="true"></canvas>
           <div class="forklaring">
-            <span data-vy="alla halka"><i style="background:var(--gul)"></i>Halka rapporterad · <b id="k-halka">293</b> sträckor</span>
-            <span data-vy="halka" hidden><i style="background:rgba(233,239,242,.55);width:5px;height:5px"></i>Vägbana under noll · <b id="k-kalla">641</b></span>
+            <span data-vy="alla halka"><i style="background:var(--gul)"></i>Halka rapporterad · <b id="k-halka">279</b> sträckor</span>
+            <span data-vy="halka" hidden><i style="background:rgba(233,239,242,.55);width:5px;height:5px"></i>Vägbana under noll · <b id="k-kalla">640</b></span>
             <span data-vy="alla halka"><i style="background:#FF8F6B;border-radius:1px;height:3px;width:12px;vertical-align:3px"></i>Prognos · halka framöver, modellerad</span>
             <span data-vy="alla olyckor"><i style="background:#FF5A4F;width:9px;height:9px;border:2px solid #080B0D"></i>Olycka · <b id="k-olyckor">–</b></span>
             <span data-vy="alla kameror"><i style="background:#7CD3FF;width:5px;height:5px"></i>Fartkamera · <b id="k-kameror">–</b></span>
-            <span data-vy="halka" hidden><i style="background:#34424A"></i>Över noll · <b id="k-varma">157</b></span>
+            <span data-vy="halka" hidden><i style="background:#34424A"></i>Över noll · <b id="k-varma">158</b></span>
           </div>
         </div>
         <div class="sidokolumn">
@@ -524,7 +524,7 @@
             <label class="dold" for="lanval">Välj län</label>
             <select id="lanval" aria-label="Välj län"><option value="">Välj län</option></select>
             <p class="etikett" id="lista-rubrik">Hala vägavsnitt av alla i länet</p>
-            <div class="halt-lista rader" id="halt-lista"><a class="lan-halt" href="lan/norrbotten/" title="Halka eller vinterväglag på 59 av 59 vägavsnitt"><span>Norrbotten</span><em>59 av 59</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/vasterbotten/" title="Halka eller vinterväglag på 46 av 46 vägavsnitt"><span>Västerbotten</span><em>46 av 46</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/vastra-gotaland/" title="Halka eller vinterväglag på 27 av 133 vägavsnitt"><span>Västra Götaland</span><em>27 av 133</em><s><u style="width:20%"></u></s></a><a class="lan-halt" href="lan/dalarna/" title="Halka eller vinterväglag på 21 av 38 vägavsnitt"><span>Dalarna</span><em>21 av 38</em><s><u style="width:55%"></u></s></a><a class="lan-halt" href="lan/vasternorrland/" title="Halka eller vinterväglag på 21 av 23 vägavsnitt"><span>Västernorrland</span><em>21 av 23</em><s><u style="width:91%"></u></s></a><a class="lan-halt" href="lan/stockholm/" title="Halka eller vinterväglag på 19 av 45 vägavsnitt"><span>Stockholms län</span><em>19 av 45</em><s><u style="width:42%"></u></s></a><a class="lan-halt" href="lan/gavleborg/" title="Halka eller vinterväglag på 17 av 27 vägavsnitt"><span>Gävleborg</span><em>17 av 27</em><s><u style="width:63%"></u></s></a><a class="lan-halt" href="lan/jamtland/" title="Halka eller vinterväglag på 17 av 17 vägavsnitt"><span>Jämtland</span><em>17 av 17</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/varmland/" title="Halka eller vinterväglag på 15 av 53 vägavsnitt"><span>Värmland</span><em>15 av 53</em><s><u style="width:28%"></u></s></a><a class="lan-halt" href="lan/vastmanland/" title="Halka eller vinterväglag på 12 av 24 vägavsnitt"><span>Västmanland</span><em>12 av 24</em><s><u style="width:50%"></u></s></a><a class="lan-halt" href="lan/jonkoping/" title="Halka eller vinterväglag på 11 av 52 vägavsnitt"><span>Jönköpings län</span><em>11 av 52</em><s><u style="width:21%"></u></s></a><a class="lan-halt" href="lan/skane/" title="Halka eller vinterväglag på 9 av 88 vägavsnitt"><span>Skåne</span><em>9 av 88</em><s><u style="width:10%"></u></s></a><a class="lan-halt" href="lan/ostergotland/" title="Halka eller vinterväglag på 7 av 36 vägavsnitt"><span>Östergötland</span><em>7 av 36</em><s><u style="width:19%"></u></s></a><a class="lan-halt" href="lan/kronoberg/" title="Halka eller vinterväglag på 7 av 28 vägavsnitt"><span>Kronoberg</span><em>7 av 28</em><s><u style="width:25%"></u></s></a><a class="lan-halt" href="lan/uppsala/" title="Halka eller vinterväglag på 5 av 25 vägavsnitt"><span>Uppsala län</span><em>5 av 25</em><s><u style="width:20%"></u></s></a><p class="lugnt">Ingen halka rapporterad i <a href="lan/sodermanland/">Södermanland</a>, <a href="lan/kalmar/">Kalmar län</a>, <a href="lan/gotland/">Gotland</a>, <a href="lan/blekinge/">Blekinge</a>, <a href="lan/halland/">Halland</a> och <a href="lan/orebro/">Örebro län</a>.</p><a class="lank-mono" href="lan/">Alla 21 län →</a></div>
+            <div class="halt-lista rader" id="halt-lista"><a class="lan-halt" href="lan/norrbotten/" title="Halka eller vinterväglag på 59 av 59 vägavsnitt"><span>Norrbotten</span><em>59 av 59</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/vasterbotten/" title="Halka eller vinterväglag på 46 av 46 vägavsnitt"><span>Västerbotten</span><em>46 av 46</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/vastra-gotaland/" title="Halka eller vinterväglag på 27 av 133 vägavsnitt"><span>Västra Götaland</span><em>27 av 133</em><s><u style="width:20%"></u></s></a><a class="lan-halt" href="lan/dalarna/" title="Halka eller vinterväglag på 21 av 38 vägavsnitt"><span>Dalarna</span><em>21 av 38</em><s><u style="width:55%"></u></s></a><a class="lan-halt" href="lan/vasternorrland/" title="Halka eller vinterväglag på 21 av 23 vägavsnitt"><span>Västernorrland</span><em>21 av 23</em><s><u style="width:91%"></u></s></a><a class="lan-halt" href="lan/gavleborg/" title="Halka eller vinterväglag på 17 av 27 vägavsnitt"><span>Gävleborg</span><em>17 av 27</em><s><u style="width:63%"></u></s></a><a class="lan-halt" href="lan/jamtland/" title="Halka eller vinterväglag på 17 av 17 vägavsnitt"><span>Jämtland</span><em>17 av 17</em><s><u style="width:100%"></u></s></a><a class="lan-halt" href="lan/varmland/" title="Halka eller vinterväglag på 15 av 53 vägavsnitt"><span>Värmland</span><em>15 av 53</em><s><u style="width:28%"></u></s></a><a class="lan-halt" href="lan/vastmanland/" title="Halka eller vinterväglag på 12 av 24 vägavsnitt"><span>Västmanland</span><em>12 av 24</em><s><u style="width:50%"></u></s></a><a class="lan-halt" href="lan/jonkoping/" title="Halka eller vinterväglag på 11 av 52 vägavsnitt"><span>Jönköpings län</span><em>11 av 52</em><s><u style="width:21%"></u></s></a><a class="lan-halt" href="lan/skane/" title="Halka eller vinterväglag på 9 av 88 vägavsnitt"><span>Skåne</span><em>9 av 88</em><s><u style="width:10%"></u></s></a><a class="lan-halt" href="lan/ostergotland/" title="Halka eller vinterväglag på 7 av 36 vägavsnitt"><span>Östergötland</span><em>7 av 36</em><s><u style="width:19%"></u></s></a><a class="lan-halt" href="lan/kronoberg/" title="Halka eller vinterväglag på 7 av 28 vägavsnitt"><span>Kronoberg</span><em>7 av 28</em><s><u style="width:25%"></u></s></a><a class="lan-halt" href="lan/stockholm/" title="Halka eller vinterväglag på 5 av 45 vägavsnitt"><span>Stockholms län</span><em>5 av 45</em><s><u style="width:11%"></u></s></a><a class="lan-halt" href="lan/uppsala/" title="Halka eller vinterväglag på 5 av 25 vägavsnitt"><span>Uppsala län</span><em>5 av 25</em><s><u style="width:20%"></u></s></a><p class="lugnt">Ingen halka rapporterad i <a href="lan/sodermanland/">Södermanland</a>, <a href="lan/kalmar/">Kalmar län</a>, <a href="lan/gotland/">Gotland</a>, <a href="lan/blekinge/">Blekinge</a>, <a href="lan/halland/">Halland</a> och <a href="lan/orebro/">Örebro län</a>.</p><a class="lank-mono" href="lan/">Alla 21 län →</a></div>
           </div>
         </div>
       </div>
@@ -535,7 +535,7 @@
     <div class="wrap">
       <div class="rubrikrad"><h2>Halka i Stockholm, Göteborg och Malmö</h2><span class="etikett">Vägarna i och runt staden och vägbanan där</span></div>
       <div class="stader">
-        <a class="panel stad" href="ort/stockholm/"><b>Stockholm</b><p>Väglaget på vägarna i och runt Stockholm, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-stockholm">Inom 10 km från Stockholm: ny halkrisk på 3 av 12 vägavsnitt · Stockholms län: ny halkrisk på 19 av 45 vägavsnitt</span><span class="till">Se Stockholm →</span></a>
+        <a class="panel stad" href="ort/stockholm/"><b>Stockholm</b><p>Väglaget på vägarna i och runt Stockholm, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-stockholm">Inom 10 km från Stockholm: ingen halkrisk på 12 vägavsnitt · Stockholms län: ny halkrisk på 5 av 45 vägavsnitt</span><span class="till">Se Stockholm →</span></a>
         <a class="panel stad" href="ort/goteborg/"><b>Göteborg</b><p>Väglaget på vägarna i och runt Göteborg, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-goteborg">Inom 10 km från Göteborg: ny halkrisk på 2 och vinterväglag på 10 av 24 vägavsnitt · Västra Götaland: ny halkrisk på 17 och vinterväglag på 10 av 133 vägavsnitt</span><span class="till">Se Göteborg →</span></a>
         <a class="panel stad" href="ort/malmo/"><b>Malmö</b><p>Väglaget på vägarna i och runt Malmö, vägbanan vid stationerna runt staden och olyckor just nu.</p><span class="lan" id="s-malmo">Inom 10 km från Malmö: ingen halkrisk på 11 vägavsnitt · Skåne: ny halkrisk på 9 av 88 vägavsnitt</span><span class="till">Se Malmö →</span></a>
       </div>
@@ -546,9 +546,9 @@
     <div class="wrap">
       <div class="rubrikrad"><h2>Stora vägar</h2><span class="etikett">Hala vägavsnitt längs vägen</span></div>
       <div class="vagar6">
-        <a class="panel vagkort" href="vag/e4/"><b class="nr">E4</b><span>Helsingborg–Haparanda</span><em id="v-e4">22 av 54 hala</em></a>
+        <a class="panel vagkort" href="vag/e4/"><b class="nr">E4</b><span>Helsingborg–Haparanda</span><em id="v-e4">18 av 54 hala</em></a>
         <a class="panel vagkort" href="vag/e6/"><b class="nr">E6</b><span>Trelleborg–Svinesund</span><em id="v-e6">4 av 24 hala</em></a>
-        <a class="panel vagkort" href="vag/e18/"><b class="nr">E18</b><span>Värmland–Kapellskär</span><em id="v-e18">9 av 20 hala</em></a>
+        <a class="panel vagkort" href="vag/e18/"><b class="nr">E18</b><span>Värmland–Kapellskär</span><em id="v-e18">6 av 20 hala</em></a>
         <a class="panel vagkort" href="vag/e20/"><b class="nr">E20</b><span>Malmö–Stockholm</span><em id="v-e20">0 av 19 hala</em></a>
         <a class="panel vagkort" href="vag/e22/"><b class="nr">E22</b><span>Trelleborg–Norrköping</span><em id="v-e22">1 av 19 hala</em></a>
         <a class="panel vagkort" href="vag/rv40/"><b class="nr">Väg 40</b><span>Göteborg–Västervik</span><em id="v-rv40">2 av 12 hala</em></a>
