@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[12.461388098,57.162938108]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka personbil som har kört i diket.","allvar":null,"road":"Väg 815","start":"2026-12-09T19:27:27.000Z"}}]}
