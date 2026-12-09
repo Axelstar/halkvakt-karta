@@ -124,6 +124,47 @@
   html.inbaddad .notis { bottom: 56px; }
   html.inbaddad .maplibregl-ctrl-bottom-right { bottom: 54px; }
   html.inbaddad .maplibregl-ctrl-top-right { top: 0; }
+  /* 9/12 (Axel: "väldigt många klick in här", canvas "Halkvakt – appen på kartsidan"): appen på tre ställen, var och en med egen spårkod.
+     A (karta-ruta): längst ner i panelen, på datorn. B (karta-stracka): i rutan när man klickar på en hal sträcka eller Prognos.
+     C (karta-mobil): en rad ovanför lagerknapparna på mobilen. Inget av dem i inbäddat läge, där länssidan har sin egen appruta. */
+  .appdel { margin-top: 0; padding-top: 12px; border-top: 1px dashed var(--skilje); display: grid; gap: 6px; }
+  .appdel h2 { font-size: 18px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+  .appdel p { font-size: 14px; line-height: 1.45; }
+  .appdel .butiker, .pop-app .butiker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+  .status .appdel .knapp, .pop-app .knapp, .appknapp .knapp { color: var(--mark); text-decoration: none; }
+  .appdel .knapp, .pop-app .knapp { width: 100%; min-height: 44px; padding: 8px 10px; font-size: 15px; }
+  .pop-app { margin-top: 10px; padding: 12px; background: var(--upp); border-radius: 12px; }
+  .pop-app > b { display: block; font: 600 15px var(--sans); }
+  .pop-app p { margin: 2px 0 0; color: var(--text2); font-size: 13px; line-height: 1.45; }
+  .pop-app .butiker.en { grid-template-columns: minmax(0, 1fr); }
+  .pop-app .annan { display: block; margin-top: 10px; text-align: center; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dampad); text-decoration: none; }
+  .maplibregl-popup-content { max-width: 300px; }
+  .appknapp, .ark { display: none; }
+  @media (max-width: 640px), (max-height: 620px) { .appdel { display: none; } }
+  @media (max-width: 640px) {
+    .appknapp { position: fixed; z-index: 15; left: 12px; right: 12px; bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; background: rgba(15, 21, 24, .97);
+      border: 1px solid var(--kant); border-radius: 16px; }
+    .appknapp .t { flex: 1; min-width: 0; }
+    .appknapp .t .etikett { font-size: 10px; }
+    .appknapp .t b { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .appknapp .knapp { flex: none; min-height: 44px; padding: 8px 18px; font-size: 15px; }
+    .appknapp[hidden], .ark[hidden] { display: none; }
+    .maplibregl-ctrl-bottom-right { bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+    .notis { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); }
+    /* B på mobilen: rutan som ark nerifrån i stället för en liten ruta på kartan. */
+    .ark { display: block; position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; max-height: 75vh; overflow-y: auto;
+      padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 1px solid var(--kant);
+      border-radius: 22px 22px 0 0; box-shadow: 0 -18px 40px rgba(0, 0, 0, .5); font: 15px/1.45 var(--sans); }
+    .ark::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: #26323A; margin: 0 auto 12px; }
+    .ark-stang { position: absolute; right: 8px; top: 6px; width: 44px; height: 44px; background: none; border: 0; color: var(--dampad); font-size: 24px; cursor: pointer; }
+    .ark .pop h3 { font-size: 11px; }
+    .ark .pop-app { margin-top: 14px; padding: 14px 0 0; background: none; border-top: 1px dashed var(--skilje); border-radius: 0; }
+    .ark .pop-app > b { font-size: 17px; }
+    .ark .pop-app p { font-size: 15px; }
+    .ark .pop-app .knapp { min-height: 52px; font-size: 17px; }
+  }
+  html.inbaddad .appdel, html.inbaddad .appknapp, html.inbaddad .ark { display: none !important; }
   .ortnal { display: flex; align-items: center; gap: 7px; pointer-events: none; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase;
     color: var(--text); text-shadow: 0 0 4px #080B0D, 0 0 8px #080B0D; }
   .ortnal i { width: 12px; height: 12px; border-radius: 50%; background: #E9EFF2; box-shadow: 0 0 0 2px #080B0D; }
@@ -155,8 +196,22 @@
     <p id="rader">327 av 825 sträckor med halka eller vinterväglag.</p>
     <button class="mer" id="mer" type="button" aria-expanded="false" aria-controls="detaljer" hidden>Detaljer</button>
     <dl class="kvitto" id="detaljer" hidden></dl>
+    <div class="appdel">
+      <p class="etikett">När du kör din bil</p>
+      <h2>Ladda ned appen och få informationen i realtid i bilen.</h2>
+      <p>Halkvakt säger till med rösten innan du är där. Gratis, inget konto.</p>
+      <div class="butiker">
+        <a class="knapp" data-plattform="ios" data-ct="karta-ruta" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=karta-ruta">App Store</a>
+        <a class="knapp" data-plattform="android" data-ct="karta-ruta" href="https://play.google.com/store/apps/details?id=se.halkvakt.app&amp;referrer=utm_source%3Dhalkvakt.se%26utm_content%3Dkarta-ruta">Google Play</a>
+      </div>
+    </div>
   </div>
 </div>
+<div class="appknapp" id="appknapp" role="complementary" aria-label="Appen Halkvakt">
+  <div class="t"><p class="etikett">När du kör din bil</p><b>Få det här i realtid i bilen</b></div>
+  <a class="knapp" id="appknapp-lank" data-ct="karta-mobil" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=karta-mobil" aria-label="Ladda ner Halkvakt i App Store">Ladda ner</a>
+</div>
+<div class="ark" id="ark" role="dialog" aria-label="Om sträckan" hidden><button class="ark-stang" id="ark-stang" type="button" aria-label="Stäng">×</button><div id="ark-inne"></div></div>
 <div class="lager" role="group" aria-label="Kartlager">
   <button class="chip" data-layer="vaglag" aria-pressed="true"><i class="linje" style="background:#FFC94A"></i>Halka</button>
   <button class="chip" data-layer="olyckor" aria-pressed="true"><i style="background:#FFC94A;box-shadow:0 0 0 2px #080B0D,0 0 0 3px #FFC94A"></i>Olyckor</button>
@@ -196,6 +251,25 @@ for (const [slug, [, namn]] of Object.entries(LAN).sort((a, b) => a[1][1].locale
 }
 $('#lanval').value = lanVal ? lanVal.slug : '';
 const INBADDAD = document.documentElement.classList.contains('inbaddad');
+// Appen (9/12): besökarens butik. På mobilen en knapp till den egna butiken, på datorn båda.
+const ANDROID = /Android/i.test(navigator.userAgent), IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+const MOBIL = !INBADDAD && matchMedia('(max-width: 640px)').matches;
+const APPSTORE = ct => 'https://apps.apple.com/se/app/halkvakt/id6806939784?ct=' + ct;
+const PLAYSTORE = ct => 'https://play.google.com/store/apps/details?id=se.halkvakt.app&referrer=' + encodeURIComponent('utm_source=halkvakt.se&utm_content=' + ct);
+{ const a = $('#appknapp-lank');
+  a.href = ANDROID ? PLAYSTORE('karta-mobil') : APPSTORE('karta-mobil');
+  a.setAttribute('data-plattform', ANDROID ? 'android' : 'ios');
+  a.setAttribute('aria-label', 'Ladda ner Halkvakt i ' + (ANDROID ? 'Google Play' : 'App Store')); }
+// B: appen i rutan för en hal sträcka eller Prognos. Inte i inbäddat läge (länken skulle öppnas inne i länssidans ram).
+function appDel() {
+  if (INBADDAD) return '';
+  const ct = 'karta-stracka', knapp = (g, text) => `<a class="knapp" data-plattform="${g}" data-ct="${ct}" href="${g === 'ios' ? APPSTORE(ct) : PLAYSTORE(ct)}">${text}</a>`;
+  const butiker = ANDROID || IOS
+    ? `<div class="butiker en">${ANDROID ? knapp('android', 'Ladda ner i Google Play') : knapp('ios', 'Ladda ner i App Store')}</div>`
+      + `<a class="annan" data-ct="${ct}" href="${ANDROID ? APPSTORE(ct) : PLAYSTORE(ct)}">${ANDROID ? 'Har du iPhone? App Store →' : 'Har du Android? Google Play →'}</a>`
+    : `<div class="butiker">${knapp('ios', 'App Store')}${knapp('android', 'Google Play')}</div>`;
+  return `<div class="pop-app"><b>Kör du här?</b><p>Halkvakt säger till med rösten innan du är där. Gratis, inget konto.</p>${butiker}</div>`;
+}
 const PUNKT = (() => { const q = new URLSearchParams(location.search), p = (q.get('punkt') || '').split(',').map(Number);
   return p.length === 2 && p.every(Number.isFinite) ? { lon: p[0], lat: p[1], namn: (q.get('namn') || '').slice(0, 40) } : null; })();
 // Inbäddad i en sida som skrollar: ett finger skrollar sidan, två fingrar (eller Ctrl/⌘ och hjulet) flyttar kartan.
@@ -221,7 +295,8 @@ if (INBADDAD) setTimeout(() => document.documentElement.classList.add('klar'), 4
 // Kartans fria yta: det som inte ligger under panelen, lagerknapparna eller toppen. Räknas om vid varje inzoomning.
 function kanter() {
   const st = document.querySelector('.status').getBoundingClientRect(), la = document.querySelector('.lager').getBoundingClientRect();
-  const nere = Math.max(24, Math.round(innerHeight - la.top) + 16);
+  const ak = document.querySelector('.appknapp').getBoundingClientRect();
+  const nere = Math.max(24, Math.round(innerHeight - (ak.height ? Math.min(la.top, ak.top) : la.top)) + 16);
   if (INBADDAD) return { top: 20, bottom: nere, left: 20, right: 20 };
   if (innerWidth > 900) return { top: Math.round(st.top) + 8, bottom: nere, left: Math.round(st.right) + 32, right: 64 };
   return { top: Math.round(st.bottom) + 16, bottom: nere, left: 20, right: 20 };
@@ -396,7 +471,20 @@ map.on('load', async () => {
     c.lastChild.textContent = 'Prognos · avstängd'; c.setAttribute('aria-disabled', 'true'); c.setAttribute('aria-pressed', 'false'); c.title = 'Avstängd just nu';
   }
 
-  const pop = (e, html) => new maplibregl.Popup({ closeButton: false }).setLngLat(e.lngLat).setHTML(`<div class="pop">${html}</div>`).addTo(map);
+  // På mobilen öppnas rutan som ett ark nerifrån (9/12), och appraden göms så länge arket är öppet. Ett tryck på kartan utanför stänger.
+  let arkKlick = null;
+  const stangArk = () => { $('#ark').hidden = true; $('#appknapp').hidden = false; };
+  $('#ark-stang').addEventListener('click', stangArk);
+  map.on('click', e => { if (e.originalEvent !== arkKlick) stangArk(); });
+  const pop = (e, html) => {
+    if (MOBIL) {
+      arkKlick = e.originalEvent;
+      $('#ark-inne').innerHTML = `<div class="pop">${html}</div>`;
+      $('#ark').hidden = false; $('#appknapp').hidden = true; $('#ark').scrollTop = 0;
+      return;
+    }
+    new maplibregl.Popup({ closeButton: false }).setLngLat(e.lngLat).setHTML(`<div class="pop">${html}</div>`).addTo(map);
+  };
   // DMI mäter gräsytan, inte vägen, och nederbördsfältet bär då 'grass' (Halkvakt DECISIONS #45, #585).
   // Nederbördens koder (Halkvakts värdevakt, precipitation) på svenska; en okänd kod visas som den är (Bengt 20/11).
   const NBD = { no: 'ingen', dry: 'ingen', rain: 'regn', snow: 'snö', sleet: 'snöblandat regn', freezing_rain: 'underkylt regn', yes: 'nederbörd' };
@@ -411,7 +499,7 @@ map.on('load', async () => {
   const vaglagKlick = e => { if (under(e, ['kandidat-traff', 'kandidat-stad', 'vader', 'vader-ovr', 'olyckor', 'kameror'])) return;
     const p = (e.features.find(f => f.properties.code > 1) ?? e.features[0]).properties; let info = [];
     try { info = JSON.parse(p.info || '[]'); } catch {}
-    pop(e, `<h3>${esc(vagNamn(p.road, true) || 'Vägsträcka')}</h3><div><b>${esc(p.text)}</b></div><div class="k">${esc(info.join(', '))}</div>`); };
+    pop(e, `<h3>${esc(vagNamn(p.road, true) || 'Vägsträcka')}</h3><div><b>${esc(p.text)}</b></div><div class="k">${esc(info.join(', '))}</div>${p.code > 1 ? appDel() : ''}`); };
   map.on('click', 'vaglag-traff', vaglagKlick);
   map.on('click', 'vaglag', e => { if (!under(e, ['vaglag-traff'])) vaglagKlick(e); });
   map.on('click', 'olyckor', e => { const p = e.features[0].properties;
@@ -422,11 +510,11 @@ map.on('load', async () => {
   // exempel väg 13, 113 och 23 vid Eslöv och Höör). B får därför bara rubriken Prognos, utan ord om vägen eller väglaget (Bengt 27/11).
   const stadRuta = e => { const gata = String(e.features[0].properties.segment_id).startsWith('C-');
     pop(e, `<h3>Prognos${gata ? ' · stadens gata' : ''}</h3><div><b>Halka framöver</b></div><div>Modellerat, inte uppmätt</div>
-      <div class="k">Frysrisken beräknad ur väderdata, och fukten ur nederbördsradarn.${gata ? ' Trafikverkets väglag finns inte för stadens gator.' : ''}</div>`); };
+      <div class="k">Frysrisken beräknad ur väderdata, och fukten ur nederbördsradarn.${gata ? ' Trafikverkets väglag finns inte för stadens gator.' : ''}</div>${appDel()}`); };
   map.on('click', 'kandidat-traff', e => { if (under(e, ['kandidat-stad', 'vader', 'vader-ovr', 'olyckor', 'kameror'])) return; const p = e.features[0].properties;
     if (p.stad) return stadRuta(e);
     pop(e, `<h3>Prognos</h3><div><b>Halka framöver</b></div><div>Modellerat, inte uppmätt</div>
-      <div class="k">Vägytan beräknad ur MET Nordic och vägväderstationerna runt omkring.</div>`); });
+      <div class="k">Vägytan beräknad ur MET Nordic och vägväderstationerna runt omkring.</div>${appDel()}`); });
   map.on('click', 'kandidat-stad', e => { if (under(e, ['vader', 'vader-ovr', 'olyckor', 'kameror'])) return; stadRuta(e); });
   map.on('click', 'kameror', e => { const p = e.features[0].properties;
     pop(e, `<h3>Fartkamera</h3><div>${esc(p.name)}</div><div class="k">${esc(vagNamn(p.road, true))}</div>`); });
