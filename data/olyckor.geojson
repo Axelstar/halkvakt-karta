@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[11.868264016,57.704316525]},"properties":{"land":"SE","typ":"Olycka","msg":"Kollision två personbilar. Vägassistans och bärgare på plats.","allvar":"Mycket stor påverkan","road":"Väg 155","start":"2026-12-09T05:47:00.000Z"}}]}
