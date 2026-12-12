@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[14.078424521,55.972182905]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka med flera fordon öster om Tollarp.","allvar":"Stor påverkan","road":"Väg 19","start":"2026-12-12T19:33:00.000Z"}}]}
