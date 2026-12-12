@@ -329,9 +329,11 @@ map.on('load', async () => {
              'line-opacity': ['case', ['>', ['get', 'code'], 1], .95, .55] } }, forstaText());
   // Prognos (DECISIONS #579; hette "Halkvakt tror · beta" till 31/10): kandidatens bitar av vägen — modellerat, inte uppmätt. Påslaget från början
   // sedan 7/11 (Axel och Bengt, DECISIONS #819), och tomt när brytaren är av (#578). Streckat så att det inte förväxlas med Trafikverkets rapporterade halka under.
+  // Smal (2 px) ovanpå Trafikverkets 4 px gula, så att det gula syns i kanterna där båda finns (Bengt 12/12, prov). Strecken syns inte
+  // utzoomat: prognosen är korta bitar av vägen, och mönstret börjar om i varje bit.
   map.addSource('kandidat', { type: 'geojson', data: d.kandidat });
   map.addLayer({ id: 'kandidat', type: 'line', source: 'kandidat', layout: { visibility: 'visible', 'line-cap': 'round' },
-    paint: { 'line-width': 4, 'line-color': '#FF8F6B', 'line-dasharray': [1.4, 1], 'line-opacity': .95 } }, forstaText());
+    paint: { 'line-width': 2, 'line-color': '#FF8F6B', 'line-dasharray': [1.4, 1], 'line-opacity': .95 } }, forstaText());
   // Storstädernas punkter (Halkvakt DECISIONS #804, #926, #935; Bengt 21/11: "Bygg linjer"): stadens gator har ingen sträcka i
   // Trafikverkets väglag, så varje varnande punkt får en bit längs sin väg eller gata (stadsgata), ritad av lagret kandidat ovan med
   // properties.stad. En punkt utan linje ritas här, som en prick där den står, i Prognos-färgen, och följer Prognos-knappen.
