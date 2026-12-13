@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.064076621,56.712238239]},"properties":{"land":"SE","typ":"Olycka","msg":"Vägen avstängd. Singelolycka med personbil mellan Trekanten och Nybro. Ingen prognos för när vägen beräknas öppna.","allvar":"Mycket stor påverkan","road":"Väg 25","start":"2026-12-13T10:11:00.000Z"}}]}
