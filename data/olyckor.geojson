@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.175656014,59.967690587]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil, i höjd med Norrhörende. Risk för begränsad framkomlighet.","allvar":null,"road":"Väg 256","start":"2026-12-13T13:15:00.000Z"}}]}
