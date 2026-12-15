@@ -623,6 +623,20 @@
    "exempel_stracka": "Skillingaryd–Värnamo",
    "montage": "neutral",
    "kommentar": "Förslaget till Skillingaryd.nu (Axel 19/11): samma upplägg som de andra tidningssidorna, byggd av generatorn för tidningssidorna."
+  },
+  {
+   "slug": "ft",
+   "fullnamn": "Filipstads Tidning",
+   "namn": "Filipstads Tidning",
+   "genitiv": "Filipstads Tidnings",
+   "doman": "filipstadstidning.se",
+   "lank": "https://www.filipstadstidning.se/",
+   "lan": "varmland",
+   "strak": "filipstad",
+   "lasarort": "Hagfors",
+   "exempel_stracka": "Filipstad–Storfors",
+   "montage": "neutral",
+   "kommentar": "Förslaget till Filipstads Tidning (Axel 15/12, efter Jeanettes svar om väg 62, 26 och 246): samma upplägg som de andra tidningssidorna, byggd av generatorn för tidningssidorna."
   }
  ]
 }

@@ -423,6 +423,15 @@
       { till: 'Falköping', delar: [['Väg 46', 'Åsarp - Ulricehamn'], ['Väg 46', 'Falköping - Åsarp']] },
       { till: 'Limmared', delar: [['Väg 157', 'Ulricehamn - Gällstad'], ['Väg 157', 'Gällstad - Limmared']] }
     ] },
+    // Filipstads Tidning (Axel 15/12, svar från Jeanette): bara deras tre vägar, 26, 62 och 246. Rutan öppnar på stråken.
+    // &strak=filipstad, bara med &lan=varmland. Väg 26 norr om Tyfors (Dalarna) syns inte, rutan läser ett län.
+    filipstad: { lan: 'varmland', fran: 'Filipstad', flik: 'Våra vägar', forst: true, rubrik: 'Väg 26, 62 och 246 just nu', mitt: [14.168, 59.713], strak: [
+      { fran: 'Filipstad', till: 'Kristinehamn', delar: [['Väg 26', 'Filipstad - Storfors'], ['Väg 26', 'Storfors - Kristinehamn']] },
+      { fran: 'Filipstad', till: 'Storfors', delar: [['Väg 26', 'Filipstad - Storfors']] },
+      { fran: 'Filipstad', till: 'Hagfors', delar: [['Väg 246', 'Geijersholm - Filipstad'], ['Väg 246', 'Uddeholm - Geijersholm']] },
+      { fran: 'Filipstad', till: 'Tyfors', delar: [['Väg 26', 'Tyfors - Filipstad']] },
+      { fran: 'Hagfors', till: 'Karlstad', delar: [['Väg 62', 'Fastnäs - Olsätter'], ['Väg 62', 'Olsätter - Ilandamotet Karlstad']] }
+    ] },
     // Lysekilsposten (Axel 19/11): stråken från Lysekil.
     lysekil: { lan: 'vastra-gotaland', fran: 'Lysekil', mitt: [11.435, 58.275], strak: [
       { till: 'Uddevalla', delar: [['Väg 161', 'Uddevalla - Lysekil']] },

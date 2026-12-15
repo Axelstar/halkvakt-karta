@@ -61,7 +61,12 @@ def exempeldata(lan_slug, ort, strak=None):
     for l in lan['lan']:
         if l['slug'] == lan_slug:
             forsta = next((x for v in strackor_lan for x in [v.get('kallast')] if x), None)
-            l.update(halt=min(antal, l['vagavsnitt']), kalla=6, olyckor=1,
+            halt = min(antal, l['vagavsnitt'])
+            # Exemplets halt ersätter dagens; ny och vinter_vecka måste rymmas i det, annars blir vinterväglag negativt (15/12).
+            if isinstance(l.get('ny'), int):
+                l['ny'] = halt // 3
+                l['vinter_vecka'] = min(l.get('vinter_vecka', 0), halt - l['ny'])
+            l.update(halt=halt, kalla=6, olyckor=1,
                      kallast={'yta': -2.6, 'namn': ort or (forsta['namn'] if forsta else l['kort'])})
     return lan, strackor
 
