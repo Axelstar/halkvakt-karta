@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[25.716997043,62.295706282]},"properties":{"land":"FI","typ":"Olycka","msg":"Tie 4, Jyväskylä. Ensitiedote liikenneonnettomuudesta.  · Onnettomuus","allvar":null,"road":null,"start":"2026-12-16T21:12:00.000Z"}}]}
