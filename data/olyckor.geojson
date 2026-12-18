@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[11.988076928,58.344869206]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka mellan lastbil och personbil i vänster körfält. Räddningstjänst är på plats. Vägen stängs helt i riktning mot Trollhättan","allvar":"Mycket stor påverkan","road":"Väg 44","start":"2026-12-18T04:16:36.000Z"}}]}
