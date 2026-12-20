@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.668399792,56.517019129]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil mellan Strömsnäsbruk och Markaryd. ","allvar":"Stor påverkan","road":"E4","start":"2026-12-20T03:51:00.000Z"}}]}
