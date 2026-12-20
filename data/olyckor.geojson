@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.003377354,56.72602974]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil mellan Nybro och Trekanten.","allvar":"Liten påverkan","road":"Väg 25","start":"2026-12-20T01:05:00.000Z"}}]}
