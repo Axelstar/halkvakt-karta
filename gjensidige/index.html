@@ -406,7 +406,8 @@ html.gsap .in{opacity:0}
 .turkort li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--navy)}
 .turkort b{color:var(--text)}
 html:not(.gsap) .turkort{opacity:1}
-@media (max-width:900px){.tur{grid-template-columns:1fr;gap:24px}.turtel{position:relative;top:0}.turtel .tel{--s:.56}.tursteg,.tursteg:first-child{min-height:0;padding:8px 0}.turkort{opacity:1}}
+@media (max-width:900px){.turtel{width:100%;min-width:0}.karusell{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;width:100%;padding:10px 4px 18px;scrollbar-width:none}.karusell::-webkit-scrollbar{display:none}.karusell .tel{--s:.56;scroll-snap-align:center}.karusell .skarm{opacity:1!important}
+.tur{grid-template-columns:1fr;gap:24px}.turtel{position:relative;top:0}.turtel .tel{--s:.56}.tursteg,.tursteg:first-child{min-height:0;padding:8px 0}.turkort{opacity:1}}
 .delat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .delat .kort ul{margin:0;padding:0;list-style:none}
 .delat li{padding:13px 0;border-top:1px dashed var(--bla2);color:var(--text2);font-size:16px;line-height:1.5}
@@ -789,7 +790,8 @@ footer{padding-block:40px 64px;background:var(--navy);color:rgba(255,255,255,.55
   const bar=document.getElementById('bar');
   const sk=()=>bar.classList.toggle('skuggad',scrollY>8); addEventListener('scroll',sk,{passive:true}); sk();
 
-  const ok=window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smal=matchMedia('(max-width:900px)').matches;
+  const ok=!smal&&window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(ok){
     document.documentElement.classList.add('gsap');
     gsap.registerPlugin(ScrollTrigger);
@@ -800,7 +802,6 @@ footer{padding-block:40px 64px;background:var(--navy);color:rgba(255,255,255,.55
     gsap.fromTo('#fara',{scale:0,transformOrigin:'236px 300px'},{scale:1,duration:.5,ease:'power3.out',delay:2.3});
     gsap.timeline({delay:2.8}).fromTo('#hero-banner',{y:-150,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out'}).fromTo('#hero-stapel',{scaleX:1},{scaleX:0,duration:8,ease:'none'},'<.3');
 
-    const smal=matchMedia('(max-width:900px)').matches;
     if(!smal){gsap.set('.reveal',{opacity:0,y:28});
     ScrollTrigger.batch('.reveal',{start:'top 88%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08,overwrite:true})});}
 
@@ -822,6 +823,10 @@ footer{padding-block:40px 64px;background:var(--navy);color:rgba(255,255,255,.55
       ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>gsap.to(o,{v:m,duration:1.4,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v).toLocaleString('sv-SE')+suf}})})});
   } else {
     document.querySelectorAll('.tursteg').forEach(s=>s.classList.add('aktiv'));
+    // mobil (Axel 20/12): inga animationer, skärmarna i en rad att svepa mellan
+    if(smal){const k=document.createElement('div');k.className='karusell';
+      tt.querySelectorAll('.skarm').forEach(sk=>{const t=document.createElement('div');t.className='tel';t.appendChild(sk);k.appendChild(t)});
+      tt.replaceWith(k);const tips=document.querySelector('.turtel .not');if(tips)tips.textContent='Svep för att se alla sex skärmar';}
   }
 }
 </script>
