@@ -462,6 +462,159 @@
       { till: 'Hillerstorp', delar: [['Väg 152', 'Skillingaryd - Hillerstorp']] },
       { till: 'Gnosjö', delar: [['Väg 152', 'Skillingaryd - Hillerstorp'], ['Väg 151', 'Hestra - Hillerstorp']] },
       { till: 'Vrigstad', delar: [['E 4', 'Stigamo - Skillingaryd'], ['Väg 30', 'Stigamo - Vrigstad']] }
+    ] },
+    // Bonnier News Locals titlar som saknades (Axel 20/12): stråken från tidningarnas orter.
+    malmo: { lan: 'skane', fran: 'Malmö', strak: [
+      { till: 'Lund', delar: [['E 22', 'Gårdstånga trafikplats - Malmö']] },
+      { till: 'Trelleborg', delar: [['E 6', 'Malmö Trafikplats Petersborg - Trelleborg']] },
+      { till: 'Landskrona', delar: [['E 6', 'Landskrona - Malmö Trafikplats Kronetorp']] },
+      { till: 'Ystad', delar: [['E 65', 'Svedala - Malmö'], ['E 65', 'Ystad Ringvägen - Svedala']] },
+      { till: 'Köpenhamn', delar: [['E 20', 'Malmö Trafikplats Petersborg - E20 Betalstationen Öresundsbron'], ['E 20', 'E20 Betalstationen Öresundsbron - E20 Kastrup i Köpenhamn']] },
+      { till: 'Sjöbo', delar: [['Väg 11', 'Dalby - Malmö'], ['Väg 11', 'Sjöbo - Dalby']] }
+    ] },
+    helsingborg: { lan: 'skane', fran: 'Helsingborg', strak: [
+      { till: 'Landskrona', delar: [['E 6', 'Helsingborg - Landskrona']] },
+      { till: 'Malmö', delar: [['E 6', 'Helsingborg - Landskrona'], ['E 6', 'Landskrona - Malmö Trafikplats Kronetorp']] },
+      { till: 'Ängelholm', delar: [['E 6', 'Hjärnarp - Helsingborg']] },
+      { till: 'Åstorp', delar: [['E 4', 'Åstorp - Helsingborg']] },
+      { till: 'Höganäs', delar: [['Väg 111', 'Höganäs - Helsingborg']] }
+    ] },
+    jonkoping: { lan: 'jonkoping', fran: 'Jönköping', strak: [
+      { till: 'Huskvarna', delar: [['E 4', 'Huskvarna - Jönköping']] },
+      { till: 'Nässjö', delar: [['Väg 31', 'Jönköping - Nässjö']] },
+      { till: 'Värnamo', delar: [['E 4', 'Jönköping - Stigamo'], ['E 4', 'Stigamo - Skillingaryd'], ['E 4', 'Skillingaryd - Värnamo']] },
+      { till: 'Gränna', delar: [['E 4', 'Huskvarna - Jönköping'], ['E 4', 'Gränna - Huskvarna']] },
+      { till: 'Mullsjö', delar: [['Väg 26', 'Månseryd - Hedenstorp Jönköping'], ['Väg 26', 'Mullsjö - Månseryd']] }
+    ] },
+    varnamo: { lan: 'jonkoping', fran: 'Värnamo', strak: [
+      { till: 'Jönköping', delar: [['E 4', 'Skillingaryd - Värnamo'], ['E 4', 'Stigamo - Skillingaryd'], ['E 4', 'Jönköping - Stigamo']] },
+      { till: 'Gislaved', delar: [['Väg 27', 'Bredaryd - Värnamo'], ['Väg 27', 'Gislaved - Bredaryd']] },
+      { till: 'Vetlanda', delar: [['Väg 127', 'Vrigstad - Värnamo'], ['Väg 127', 'Vetlanda - Vrigstad']] },
+      { till: 'Skillingaryd', delar: [['E 4', 'Skillingaryd - Värnamo']] },
+      { till: 'Hillerstorp', delar: [['Väg 151', 'Hillerstorp - Värnamo']] }
+    ] },
+    gislaved: { lan: 'jonkoping', fran: 'Gislaved', strak: [
+      { till: 'Värnamo', delar: [['Väg 27', 'Gislaved - Bredaryd'], ['Väg 27', 'Bredaryd - Värnamo']] },
+      { till: 'Hestra', delar: [['Väg 26', 'Hestra - Gislaved']] },
+      { till: 'Smålandsstenar', delar: [['Väg 27', 'Gislaved - Bredaryd'], ['Väg 153', 'Bredaryd - Smålandsstenar']] },
+      { till: 'Skeppshult', delar: [['Väg 26', 'Gislaved - Skeppshult']] }
+    ] },
+    vetlanda: { lan: 'jonkoping', fran: 'Vetlanda', strak: [
+      { till: 'Nässjö', delar: [['Väg 31', 'Nässjö - Vetlanda']] },
+      { till: 'Jönköping', delar: [['Väg 31', 'Nässjö - Vetlanda'], ['Väg 31', 'Jönköping - Nässjö']] },
+      { till: 'Värnamo', delar: [['Väg 127', 'Vetlanda - Vrigstad'], ['Väg 127', 'Vrigstad - Värnamo']] },
+      { till: 'Lindshammar', delar: [['Väg 31', 'Vetlanda - Lindshammar']] },
+      { till: 'Järnforsen', delar: [['Väg 47', 'Vetlanda - Järnforsen']] }
+    ] },
+    eksjo: { lan: 'jonkoping', fran: 'Eksjö', strak: [
+      { till: 'Nässjö', delar: [['Väg 40', 'Eksjö - Nässjö']] },
+      { till: 'Jönköping', delar: [['Väg 40', 'Eksjö - Nässjö'], ['Väg 31', 'Jönköping - Nässjö']] },
+      { till: 'Tranås', delar: [['Väg 32', 'Aneby - Eksjö'], ['Väg 32', 'Tranås - Aneby']] },
+      { till: 'Sävsjö', delar: [['Väg 128', 'Eksjö - Sävsjö']] },
+      { till: 'Mariannelund', delar: [['Väg 40', 'Mariannelund - Eksjö']] }
+    ] },
+    tranas: { lan: 'jonkoping', fran: 'Tranås', strak: [
+      { till: 'Jönköping', delar: [['Väg 133', 'Tranås - Gränna'], ['E 4', 'Gränna - Huskvarna'], ['E 4', 'Huskvarna - Jönköping']] },
+      { till: 'Eksjö', delar: [['Väg 32', 'Tranås - Aneby'], ['Väg 32', 'Aneby - Eksjö']] },
+      { till: 'Boxholm', delar: [['Väg 32', 'Boxholm - Tranås']] },
+      { till: 'Gränna', delar: [['Väg 133', 'Tranås - Gränna']] }
+    ] },
+    ljungby: { lan: 'kronoberg', fran: 'Ljungby', strak: [
+      { till: 'Växjö', delar: [['Väg 25', 'Alvesta - Ljungby'], ['Väg 25', 'Växjö - Alvesta']] },
+      { till: 'Alvesta', delar: [['Väg 25', 'Alvesta - Ljungby']] },
+      { till: 'Markaryd', delar: [['E 4', 'Ljungby - Markaryd']] }
+    ] },
+    borlange: { lan: 'dalarna', fran: 'Borlänge', strak: [
+      { till: 'Falun', delar: [['E 16', 'Falun - Borlänge']] },
+      { till: 'Ludvika', delar: [['Väg 50', 'Borlänge - Ludvika']] },
+      { till: 'Hedemora', delar: [['Väg 70', 'Borlänge - Hedemora']] },
+      { till: 'Avesta', delar: [['Väg 70', 'Borlänge - Hedemora'], ['Väg 70', 'Hedemora - Avesta']] },
+      { till: 'Rättvik', delar: [['E 16', 'Borlänge - Djurås'], ['Väg 70', 'Rättvik - Djurås']] }
+    ] },
+    mora: { lan: 'dalarna', fran: 'Mora', strak: [
+      { till: 'Orsa', delar: [['E 45', 'Orsa - Mora']] },
+      { till: 'Rättvik', delar: [['Väg 70', 'Mora - Rättvik']] },
+      { till: 'Älvdalen', delar: [['Väg 70', 'Älvdalen - Mora']] },
+      { till: 'Malung', delar: [['E 45', 'Mora - Johannisholm'], ['E 45', 'Johannisholm - Malung']] },
+      { till: 'Falun', delar: [['Väg 70', 'Mora - Rättvik'], ['Väg 69', 'Rättvik - Falun']] }
+    ] },
+    hedemora: { lan: 'dalarna', fran: 'Hedemora', strak: [
+      { till: 'Avesta', delar: [['Väg 70', 'Hedemora - Avesta']] },
+      { till: 'Borlänge', delar: [['Väg 70', 'Borlänge - Hedemora']] },
+      { till: 'Falun', delar: [['Väg 69', 'Falun - Hedemora']] }
+    ] },
+    avesta: { lan: 'dalarna', fran: 'Avesta', strak: [
+      { till: 'Hedemora', delar: [['Väg 70', 'Hedemora - Avesta']] },
+      { till: 'Borlänge', delar: [['Väg 70', 'Hedemora - Avesta'], ['Väg 70', 'Borlänge - Hedemora']] },
+      { till: 'Storvik', delar: [['Väg 68', 'Storvik - Avesta']] }
+    ] },
+    ludvika: { lan: 'dalarna', fran: 'Ludvika', strak: [
+      { till: 'Borlänge', delar: [['Väg 50', 'Borlänge - Ludvika']] },
+      { till: 'Grängesberg', delar: [['Väg 50', 'Ludvika - Grängesberg']] },
+      { till: 'Fagersta', delar: [['Väg 66', 'Ludvika - Fagersta']] },
+      { till: 'Grangärde', delar: [['Väg 66', 'Grangärde - Ludvika']] }
+    ] },
+    fagersta: { lan: 'vastmanland', fran: 'Fagersta', strak: [
+      { till: 'Västerås', delar: [['Väg 66', 'Fagersta - Ramnäs'], ['Väg 66', 'Ramnäs - Västerås']] },
+      { till: 'Avesta', delar: [['Väg 68', 'Avesta - Fagersta']] },
+      { till: 'Riddarhyttan', delar: [['Väg 68', 'Fagersta - Riddarhyttan']] },
+      { till: 'Ramnäs', delar: [['Väg 66', 'Fagersta - Ramnäs']] }
+    ] },
+    arboga: { lan: 'vastmanland', fran: 'Arboga', strak: [
+      { till: 'Köping', delar: [['E 18', 'Arboga - Köping']] },
+      { till: 'Västerås', delar: [['E 18', 'Arboga - Köping'], ['E 18', 'Köping - Västerås']] },
+      { till: 'Lindesberg', delar: [['Väg 249', 'Lindesberg - Arboga']] }
+    ] },
+    koping: { lan: 'vastmanland', fran: 'Köping', strak: [
+      { till: 'Västerås', delar: [['E 18', 'Köping - Västerås']] },
+      { till: 'Arboga', delar: [['E 18', 'Arboga - Köping']] },
+      { till: 'Kungsör', delar: [['Väg 250', 'Köping - Kungsör']] },
+      { till: 'Kolsva', delar: [['Väg 250', 'Kolsva - Köping']] }
+    ] },
+    skovde: { lan: 'vastra-gotaland', fran: 'Skövde', strak: [
+      { till: 'Skara', delar: [['Väg 49', 'Skövde - Skara']] },
+      { till: 'Tibro', delar: [['Väg 49', 'Tibro - Skövde']] },
+      { till: 'Hjo', delar: [['Väg 194', 'Hjo - Skövde']] },
+      { till: 'Mariestad', delar: [['Väg 26', 'Timmersdala - Skövde'], ['Väg 26', 'Mariestad - Timmersdala']] },
+      { till: 'Falköping', delar: [['Väg 26', 'Skövde - Slättäng'], ['Väg 47', 'Falköping - Slättäng']] }
+    ] },
+    falkoping: { lan: 'vastra-gotaland', fran: 'Falköping', strak: [
+      { till: 'Skövde', delar: [['Väg 47', 'Falköping - Slättäng'], ['Väg 26', 'Skövde - Slättäng']] },
+      { till: 'Skara', delar: [['Väg 184', 'Skara - Falköping']] },
+      { till: 'Ulricehamn', delar: [['Väg 46', 'Falköping - Åsarp'], ['Väg 46', 'Åsarp - Ulricehamn']] }
+    ] },
+    sodertalje: { lan: 'stockholm', fran: 'Södertälje', strak: [
+      { till: 'Stockholm', delar: [['E 4', 'Stockholm - Södertälje']] },
+      { till: 'Vagnhärad', delar: [['E 4', 'Södertälje - Vagnhärad']] },
+      { till: 'Mariefred', delar: [['E 20', 'Södertälje - Mariefred']] },
+      { till: 'Vårsta', delar: [['Väg 225', 'Vårsta - Södertälje']] }
+    ] },
+    norrtalje: { lan: 'stockholm', fran: 'Norrtälje', strak: [
+      { till: 'Stockholm', delar: [['E 18', 'Rosenkälla - Norrtälje'], ['E 18', 'Järva krog - Rosenkälla']] },
+      { till: 'Kapellskär', delar: [['E 18', 'Norrtälje - Kapellskär']] },
+      { till: 'Hallstavik', delar: [['Väg 76', 'Hallstavik - Norrtälje']] }
+    ] },
+    nacka: { lan: 'stockholm', fran: 'Nacka', strak: [
+      { till: 'Stockholm', delar: [['Väg 222', 'Orminge - Stockholm']] },
+      { till: 'Stavsnäs', delar: [['Väg 222', 'Stavsnäs - Orminge']] }
+    ] },
+    taby: { lan: 'stockholm', fran: 'Täby', strak: [
+      { till: 'Stockholm', delar: [['E 18', 'Järva krog - Rosenkälla']] },
+      { till: 'Norrtälje', delar: [['E 18', 'Rosenkälla - Norrtälje']] },
+      { till: 'Häggvik', delar: [['Väg 265', 'Täby kyrkby - Häggvik']] },
+      { till: 'Vaxholm', delar: [['Väg 274', 'Vaxholm - Arninge']] }
+    ] },
+    osteraker: { lan: 'stockholm', fran: 'Österåker', strak: [
+      { till: 'Stockholm', delar: [['E 18', 'Järva krog - Rosenkälla']] },
+      { till: 'Norrtälje', delar: [['E 18', 'Rosenkälla - Norrtälje']] },
+      { till: 'Vaxholm', delar: [['Väg 274', 'Vaxholm - Arninge']] }
+    ] },
+    stockholm: { lan: 'stockholm', fran: 'Stockholm', strak: [
+      { till: 'Södertälje', delar: [['E 4', 'Stockholm - Södertälje']] },
+      { till: 'Arlanda', delar: [['E 4', 'Arlanda - Stockholm']] },
+      { till: 'Norrtälje', delar: [['E 18', 'Järva krog - Rosenkälla'], ['E 18', 'Rosenkälla - Norrtälje']] },
+      { till: 'Nynäshamn', delar: [['Väg 73', 'Västerhaninge - Gubbängens tpl'], ['Väg 73', 'Nynäshamn - Västerhaninge']] },
+      { till: 'Orminge', delar: [['Väg 222', 'Orminge - Stockholm']] }
     ] }
   };
   // Klickbara rader (Axel 10/11): bara med &klick=1, så rutor som redan ligger ute hos tidningar är oförändrade.
