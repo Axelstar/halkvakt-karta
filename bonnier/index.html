@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Förslag till Bonnier News (utkast, väglagsrutan i alla titlar)</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Förslaget till Bonnier News (utkast 17/12 2026). Samma upplägg som Gjensidige-sidan, i Bonnier News stil (läst ur bonniernews.se 17/12): vit grund, nästan svart text #1A1A1A, Georgia i rubrikerna, Inter i brödtexten, runda mörka knappar, varmgrå #F4F3F2, blå #4694C4 och rosa #C55995 som accenter. Halkvakts gula bara i rutan och triangeln.
+   Rutan är ruta.html med en ögonblicksbild av data/ från halkvakt.se 17/12 kl. 13.00. Fakta om plattformen: projektdokumentet marknad/tidningarnas-system.md. */
+:root{--mark:#FFFFFF;--panel:#F4F3F2;--upp:#EDEBE9;--kant:#DDDDDD;--linje:#DDDDDD;--gul:#2F6F99;--bla:#4694C4;--rosa:#C55995;--gron:#1FB25A;--text:#1A1A1A;--text2:#4A4A4A;--dampad:#6B6B6B;
+  --ljus:#F4F3F2;--ink:#1A1A1A;--ink2:#4A4A4A;--ljuskant:#DDDDDD;
+  --serif:Georgia,Times,"Times New Roman",serif;--sans:Inter,Arial,"Helvetica Neue",sans-serif;--mono:Inter,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--mark);color:var(--text);font:400 18px/1.6 var(--sans);overflow-x:clip}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+@media(min-width:1024px){.wrap{padding-inline:40px}}
+section{padding-block:96px}
+h1{font:400 clamp(42px,5.8vw,76px)/1.05 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font:400 clamp(32px,4vw,48px)/1.12 var(--serif);letter-spacing:-.005em;margin:0;text-wrap:balance;max-width:24ch}
+h3{font:600 21px/1.3 var(--sans);margin:0}
+.lead{font-size:clamp(17px,1.8vw,20px);line-height:1.5;color:var(--text2);max-width:60ch}
+.stack{display:grid;gap:22px;align-content:start}
+.tva{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.steg{font:500 15px var(--sans);color:var(--gul)}
+.not{font:400 13px/1.5 var(--mono);color:var(--dampad)}
+.ljus{background:var(--ljus);color:var(--ink)}.ljus .lead{color:var(--ink2)}.ljus .steg{color:var(--gul)}.ljus .not{color:#5D6A71}
+.reveal{transition:opacity .7s,transform .7s}
+html.js .reveal:not(.syns){opacity:0;transform:translateY(24px)}
+@media(max-width:900px){.tva{grid-template-columns:1fr;gap:32px}section{padding-block:64px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .reveal{opacity:1!important;transform:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--kant)}
+.bar .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lock{display:flex;align-items:center;gap:10px;font:600 13px var(--mono);letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.lock svg{width:20px;height:18px}.lock span{font:500 14px var(--sans);letter-spacing:0;color:var(--dampad)}
+.bar nav{display:flex;gap:20px;align-items:center}
+.bar nav a{font:500 14px var(--sans);color:var(--text2);text-decoration:none;white-space:nowrap}
+.bar nav a:hover{color:var(--text)}
+.bar nav a.cta{background:#222;color:#fff;border-radius:30px;padding:10px 20px;font-weight:700}
+@media(max-width:900px){.bar nav a:not(.cta),.lock span{display:none}}
+</style>
+<div class="bar"><div class="wrap">
+  <a class="lock" href="#start"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#FFC94A" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg>HALKVAKT <span>· Förslag till Bonnier News</span></a>
+  <nav><a href="#rutan">Rutan</a><a href="#godkannandet">Godkännandet</a><a href="#tekniken">Tekniken</a><a href="#villkor">Villkoren</a><a class="cta" href="#kontakt">Boka 30 minuter</a></nav>
+</div></div>
+
+<style>
+.hero{padding-block:72px 96px;position:relative;overflow:hidden;background:#1A1A1A;color:#fff;--text:#fff;--text2:rgba(255,255,255,.78);--linje:#444;--panel:#2A2A2A;--dampad:rgba(255,255,255,.6)}
+.hero .steg{color:#9CC8E4}
+.sambrand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sambrand .hv{display:flex;align-items:center;gap:9px;font:700 14px var(--sans);letter-spacing:.14em}
+.sambrand .x{font:300 26px var(--sans);opacity:.5}
+.sambrand img{height:38px;width:auto;filter:invert(1)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1 em{font-style:italic;color:#9CC8E4}
+.knappar{display:flex;flex-wrap:wrap;gap:10px}
+.knappar a{font:600 15px var(--sans);text-decoration:none;border:1px solid var(--linje);border-radius:999px;padding:10px 18px}
+.knappar a{border-radius:30px!important}.knappar a.f{background:#fff;color:#1A1A1A;border-color:#fff}
+.knappar a:hover{border-color:#fff}
+.demo{display:grid;gap:14px;justify-items:center}
+.titlar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.titlar button{font:500 13px var(--mono);letter-spacing:.08em;background:var(--panel);color:var(--text2);border:1px solid var(--linje);border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
+.titlar button[aria-pressed=true]{background:#fff;color:#1A1A1A;border-color:#fff}
+.demo iframe{display:block;width:100%;max-width:480px;height:560px;border:0;border-radius:14px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="start">
+  <div class="wrap">
+    <div class="stack">
+      <p class="sambrand"><span class="hv"><svg viewBox="3 3 94 83" width="22" height="20" aria-hidden="true"><path fill-rule="evenodd" fill="#FFC94A" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg>HALKVAKT</span><span class="x" aria-hidden="true">×</span><img src="assets/bonniernews.svg" alt="Bonnier News"></p>
+      <p class="steg">Förslag till Bonnier News · december 2026</p>
+      <h1>Väglaget live i era lokaltidningar.</h1>
+      <p class="lead">Halkvakts väglagsruta visar halkan i länet, på de stora vägarna och på pendlarvägarna från tidningens ort, och uppdaterar sig själv dygnet runt. Flera lokaltidningar har visat intresse, men rutan kan inte visas då er plattform bara tar inbäddningar från tjänster som Bonnier News har godkänt, och halkvakt.se finns inte bland dem än.</p>
+      <p class="lead">Vi har redan gjort en egen ruta till 30 av era lokaltidningar. Om halkvakt.se godkänns i ert iframe-block kan tidningarna lägga in den och ge sina läsare en tydlig bild av hur det ser ut på vägarna. Rutan är gratis.</p>
+      <div class="knappar"><a class="f" href="#godkannandet">Vad vi ber om</a><a href="#tekniken">Tekniken</a><a href="#villkor">Villkoren</a></div>
+    </div>
+    <div class="demo">
+      <div class="titlar" role="group" aria-label="Välj tidning">
+        <button type="button" aria-pressed="true" data-src="lan=varmland&strak=varmland&namn=NWT&lank=https://www.nwt.se/">NWT</button>
+        <button type="button" aria-pressed="false" data-src="lan=blekinge&strak=karlskrona&namn=BLT&lank=https://www.blt.se/">BLT</button>
+        <button type="button" aria-pressed="false" data-src="lan=vasternorrland&strak=sundsvall&namn=ST&lank=https://www.st.nu/">ST</button>
+        <button type="button" aria-pressed="false" data-src="lan=gavleborg&strak=gavle&namn=Gefle%20Dagblad&lank=https://www.gd.se/">Gefle Dagblad</button>
+      </div>
+      <iframe id="ruta" title="Väglagsrutan" src="ruta.html?lan=varmland&strak=varmland&namn=NWT&lank=https://www.nwt.se/&tema=ljus&klick=1&klass=1&sponsor=Er%20annons%C3%B6r&sponsorstil=band&sponsorfarg=0E3B5C&sponsortext=Plats%20f%C3%B6r%20en%20lokal%20annons%C3%B6r&sponsorknapp=L%C3%A4s%20mer" loading="lazy"></iframe>
+      <p class="not" style="text-align:center;max-width:44ch">Den riktiga rutan, med läget just nu. Byt tidning ovanför. Överst syns annonsytan, en plats som er annonsförsäljning kan sälja till en lokal annonsör (mer om den längre ner).</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.fakta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ljuskant)}
+.fakta3 div{padding:28px 24px 0 0;display:grid;gap:8px;align-content:start}
+.fakta3 b{font:400 clamp(44px,5.4vw,68px)/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.fakta3 span{color:var(--ink2);font-size:16px;line-height:1.5}
+@media(max-width:800px){.fakta3{grid-template-columns:1fr}}
+</style>
+<style>.nytta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.nytta div{background:#fff;padding:24px;display:grid;gap:8px;align-content:start;border-top:3px solid #1A1A1A}.nytta span{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gul)}.nytta p{margin:0;font-size:17px;line-height:1.5;color:var(--text)}@media(max-width:820px){.nytta{grid-template-columns:1fr}}
+.lista summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;font:500 16px var(--sans);background:#1A1A1A;color:#fff;border-radius:30px;padding:12px 22px;min-height:44px}.lista summary::-webkit-details-marker{display:none}.lista summary::after{content:"+";font-size:20px;line-height:1}.lista[open] summary::after{content:"\2212"}.lista[open] summary{margin-bottom:24px}.lista .dolj{display:none}.lista[open] .visa{display:none}.lista[open] .dolj{display:inline}</style>
+<section class="ljus" id="laget">
+  <div class="wrap stack" style="gap:44px">
+    <div class="tva reveal">
+      <div class="stack"><p class="steg">Varför rutan</p><h2>Era läsare ser hur vägarna är innan de åker</h2></div>
+      <div class="stack">
+        <p class="lead">Flera av era lokaltidningar har visat intresse för rutan. Läsaren får svar på vinterns vanligaste fråga på morgonen, om vägen är hal, utan att lämna tidningens sida.</p>
+        <p class="lead">I dag kan tidningarna inte lägga in den. Plattformen tar bara inbäddningar från tjänster som Bonnier News har godkänt, och halkvakt.se är inte en av dem än. Jämtlands Tidning, som inte ingår i Bonnier News, har haft rutan på startsidan sedan november.</p>
+      </div>
+    </div>
+    <div class="nytta reveal">
+      <div><span>För läsaren</span><p>Läget på vägarna i länet och på pendlarvägarna från orten, med halka, kyla och olyckor, uppdaterat dygnet runt.</p></div>
+      <div><span>För redaktionen</span><p>Ett levande inslag på startsidan och i halkartiklarna som sköter sig självt och inte kräver något arbete.</p></div>
+      <div><span>Morgonnotisen</span><p>Morgnar med halka kan redaktionen få nattens siffror för länet i ett mejl före kl. 07, med en färdig notis som är fri att använda.</p></div>
+      <div><span>För affären</span><p>Rutan kan också bli en annonsplats, till exempel med en lokal annonsör som sponsor av väglaget. Är det intressant, hör av er så hjälper vi till.</p></div>
+    </div>
+    <div class="fakta3 reveal">
+      <div><b>30</b><span>lokaltidningar på er plattform har redan en egen ruta, byggd för länet och orten</span></div>
+      <div><b>1</b><span>godkännande hos er räcker för alla 30 titlar</span></div>
+      <div><b>21</b><span>län som rutan täcker, så att en ny titel kan få sin på en dag</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.klara{background:#fff}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 40px;border-top:1px solid var(--kant)}
+.lgrp:first-child{grid-row:span 2}
+.lgrp{padding:18px 0;border-bottom:1px solid var(--kant);display:grid;gap:10px;align-content:start}
+.lgrp>span{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gul)}
+.lgrp div{display:flex;flex-wrap:wrap;gap:8px}
+.lgrp a{font:500 15px var(--sans);text-decoration:none;background:var(--panel);border-radius:30px;padding:7px 14px;color:var(--text)}
+.lgrp a:hover{background:#1A1A1A;color:#fff}
+.ettbeslut{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:#1A1A1A;color:#fff;padding:28px 32px}
+.ettbeslut b{font:400 clamp(56px,7vw,96px)/1 var(--serif);color:#9CC8E4}
+.ettbeslut p{font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);max-width:60ch}
+@media(max-width:1000px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lgrid{grid-template-columns:1fr}.ettbeslut{grid-template-columns:1fr;gap:12px}}
+</style>
+<section class="klara" id="klara">
+  <div class="wrap stack" style="gap:40px">
+    <div class="tva reveal">
+      <div class="stack"><p class="steg">Redan byggt</p><h2>En egen ruta för 30 lokaltidningar på er plattform, klar i dag</h2></div>
+      <div class="stack">
+        <p class="lead">Varje titel har sin egen ruta med rätt län, rätt vägar och pendlarstråken från tidningens ort, och 25 av dem har dessutom en egen sida som visar hur rutan ser ut hos just dem. Det enda som saknas är att plattformen släpper in dem.</p>
+        <p class="lead">Därför vänder vi oss till er. Ett godkännande i plattformen gör att alla 30 titlar kan använda rutan, och varje tidning väljer själv om och var den ska synas. Vill ni hellre lägga in den centralt hjälper vi gärna till med det.</p>
+      </div>
+    </div>
+    <details class="lista reveal"><summary><span class="visa">Visa alla 30 tidningar</span><span class="dolj">Dölj listan</span></summary>
+    <div class="lgrid"><div class="lgrp"><span>Bonnier News Local · 17</span><div><a href="https://halkvakt.se/st" target="_blank" rel="noopener">Sundsvalls Tidning</a><a href="https://halkvakt.se/allehanda" target="_blank" rel="noopener">Örnsköldsviks Allehanda</a><a href="https://halkvakt.se/angermanland" target="_blank" rel="noopener">Tidningen Ångermanland</a><a href="https://halkvakt.se/gd" target="_blank" rel="noopener">Gefle Dagblad</a><a href="https://halkvakt.se/arbetarbladet" target="_blank" rel="noopener">Arbetarbladet</a><a href="https://halkvakt.se/ruta/ht/" target="_blank" rel="noopener">Hudiksvalls Tidning</a><a href="https://halkvakt.se/ruta/ljusnan/" target="_blank" rel="noopener">Ljusnan</a><a href="https://halkvakt.se/ruta/soderhamnskuriren/" target="_blank" rel="noopener">Söderhamns-Kuriren</a><a href="https://halkvakt.se/ruta/ljusdalsposten/" target="_blank" rel="noopener">Ljusdals-Posten</a><a href="https://halkvakt.se/op" target="_blank" rel="noopener">Östersunds-Posten</a><a href="https://halkvakt.se/ltz" target="_blank" rel="noopener">Länstidningen Östersund</a><a href="https://halkvakt.se/harjedalen" target="_blank" rel="noopener">Tidningen Härjedalen</a><a href="https://halkvakt.se/dt" target="_blank" rel="noopener">Dalarnas Tidningar</a><a href="https://halkvakt.se/dalademokraten" target="_blank" rel="noopener">Dala-Demokraten</a><a href="https://halkvakt.se/vlt" target="_blank" rel="noopener">Vestmanlands Läns Tidning</a><a href="https://halkvakt.se/sala" target="_blank" rel="noopener">Sala Allehanda</a><a href="https://halkvakt.se/na" target="_blank" rel="noopener">Nerikes Allehanda</a></div></div><div class="lgrp"><span>Gota Media, delägt av Bonnier News Local · 11</span><div><a href="https://halkvakt.se/bt" target="_blank" rel="noopener">Borås Tidning</a><a href="https://halkvakt.se/ut" target="_blank" rel="noopener">Ulricehamns Tidning</a><a href="https://halkvakt.se/smp" target="_blank" rel="noopener">Smålandsposten</a><a href="https://halkvakt.se/barometern" target="_blank" rel="noopener">Barometern OT</a><a href="https://halkvakt.se/olandsbladet" target="_blank" rel="noopener">Ölandsbladet</a><a href="https://halkvakt.se/blt" target="_blank" rel="noopener">Blekinge Läns Tidning</a><a href="https://halkvakt.se/sydostran" target="_blank" rel="noopener">Sydöstran</a><a href="https://halkvakt.se/kristianstadsbladet" target="_blank" rel="noopener">Kristianstadsbladet</a><a href="https://halkvakt.se/ystadsallehanda" target="_blank" rel="noopener">Ystads Allehanda</a><a href="https://halkvakt.se/trelleborgsallehanda" target="_blank" rel="noopener">Trelleborgs Allehanda</a><a href="https://halkvakt.se/nsk" target="_blank" rel="noopener">Norra Skåne</a></div></div><div class="lgrp"><span>Värmland, på samma plattform · 2</span><div><a href="https://halkvakt.se/ruta/nwt/" target="_blank" rel="noopener">NWT</a><a href="https://halkvakt.se/vf" target="_blank" rel="noopener">Värmlands Folkblad</a></div></div></div>
+    <p class="not" style="margin-top:16px">Tryck på en tidning för att se dess sida på halkvakt.se, eller dess ruta där det inte finns någon sida. Alla 30 rutor är kontrollerade och visar läget i rätt län i dag. Fattas en titel bygger vi den samma dag.</p>
+    </details>
+  </div>
+</section>
+
+<style>
+.mont{background:#EBF0F2}
+.mval{display:flex;flex-wrap:wrap;gap:8px}
+.mval button{font:500 14px var(--sans);background:#fff;color:var(--text);border:1px solid var(--kant);border-radius:30px;padding:9px 16px;cursor:pointer;min-height:42px}
+.mval button[aria-pressed=true]{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.mbild{margin:0;display:grid;gap:12px}
+.mbild a{display:block}
+.mbild img{display:block;width:100%;height:auto;border-radius:14px;transition:opacity .25s}
+</style>
+<section class="mont" id="sa-ser-det-ut">
+  <div class="wrap stack" style="gap:32px">
+    <div class="tva reveal">
+      <div class="stack"><p class="steg">Så ser det ut hos tidningen</p><h2>På startsidan, på dator och i mobil</h2></div>
+      <p class="lead">Jämtlands Tidning har rutan i högerspalten på startsidan, där den har legat sedan november. För era titlar har vi lagt in rutan på deras riktiga startsidor i vår egen webbläsare och tagit bilder, på dator och i mobil. Välj en tidning.</p>
+    </div>
+    <div class="mval reveal" role="group" aria-label="Välj tidning"><button type="button" aria-pressed="true" data-m="jt" data-n="Jämtlands Tidning" data-live="1">Jämtlands Tidning, i bruk i dag (inte Bonnier)</button><button type="button" aria-pressed="false" data-m="nwt_live" data-n="NWT" data-dom="nwt.se">NWT</button><button type="button" aria-pressed="false" data-m="blt_live" data-n="BLT" data-dom="blt.se">BLT</button><button type="button" aria-pressed="false" data-m="st_live" data-n="ST" data-dom="st.nu">ST</button><button type="button" aria-pressed="false" data-m="gd_live" data-n="Gefle Dagblad" data-dom="gd.se">Gefle Dagblad</button><button type="button" aria-pressed="false" data-m="bt_live" data-n="Borås Tidning" data-dom="bt.se">Borås Tidning</button><button type="button" aria-pressed="false" data-m="smp_live" data-n="Smålandsposten" data-dom="smp.se">Smålandsposten</button><button type="button" aria-pressed="false" data-m="na_live" data-n="NA" data-dom="na.se">NA</button></div>
+    <figure class="mbild reveal"><a id="mlank" href="assets/montage/jt.webp" target="_blank" rel="noopener"><img id="mimg" src="assets/montage/jt.webp" width="1800" height="877" alt="Jämtlands Tidnings startsida med Halkvakts väglagsruta i högerspalten"></a>
+    <figcaption class="not" id="mtext">Skärmbild av jamtlandstidning.se den 17 december kl. 13.22. Rutan ligger i högerspalten på startsidan och visar väglaget i Jämtland. Jämtlands Tidning ingår inte i Bonnier News.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.jul{background:#1A1A1A;color:#fff;--text2:rgba(255,255,255,.78);--dampad:rgba(255,255,255,.6)}
+.jul .steg{color:#9CC8E4}
+.dagar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #444}
+.dagar div{padding:24px 20px 0 0;display:grid;gap:6px;align-content:start;position:relative}
+.dagar div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:#555}
+.dagar div.het::before{background:var(--rosa)}
+.dagar b{font:400 clamp(30px,3.6vw,44px)/1 var(--serif)}
+.dagar span{font-size:15px;line-height:1.45;color:rgba(255,255,255,.78)}
+.dagar div.het b{color:#F2B6D6}
+@media(max-width:800px){.dagar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+</style>
+<section class="jul" id="jul">
+  <div class="wrap stack" style="gap:44px">
+    <div class="tva reveal">
+      <div class="stack"><p class="steg">Varför nu</p><h2>Jultrafiken börjar om några dagar</h2></div>
+      <div class="stack">
+        <p class="lead">Enligt Transportstyrelsen är de stora resdagarna kring jul och nyår också de dagar då många trafikolyckor sker. Det är samtidigt vinterns mörkaste veckor, och vädret växlar runt noll.</p>
+        <p class="lead">Det är dagarna då era läsare frågar sig om vägen hem är hal. Rutorna är redan byggda. Godkänner ni halkvakt.se den här veckan kan tidningarna lägga in dem samma dag.</p>
+      </div>
+    </div>
+    <div class="dagar reveal">
+      <div class="het"><b>21–22 dec</b><span>De stora resdagarna inför jul</span></div>
+      <div><b>24–26 dec</b><span>Julhelgen, med resor till och från firandet</span></div>
+      <div class="het"><b>27 dec</b><span>Hemresor efter julhelgen</span></div>
+      <div class="het"><b>4–5 jan</b><span>Hemresor efter trettonhelgen</span></div>
+    </div>
+    <p class="not reveal">Källa: Transportstyrelsen, "Ta det lugnt i jul- och nyårstrafiken" (2024), som pekar ut 21 och 22 december, 27 december och 4 och 5 januari som stora resdagar med många olyckor.</p>
+  </div>
+</section>
+
+<style>
+.halkol{background:#fff;border-top:3px solid #1A1A1A;padding:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.halkol .tal{display:grid;gap:16px;align-content:start}
+.halkol .stor{font:400 clamp(80px,10vw,136px)/.9 var(--serif);letter-spacing:-.02em}
+.halkol .stor small{font-size:.4em}
+.halkol .tal p:last-child{font-size:18px;line-height:1.5;max-width:32ch}
+.halkol h3{font:400 clamp(26px,2.8vw,34px)/1.2 var(--serif);text-wrap:balance}
+.halkol .not{grid-column:1/-1;border-top:1px solid var(--kant);padding-top:20px}
+@media(max-width:900px){.halkol{grid-template-columns:1fr;padding:28px 24px}}
+.dat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.dat div{padding:20px 0;border-top:1px solid #D2D0CD;display:grid;gap:6px;align-content:start}
+.dat b{font:600 18px var(--sans);color:var(--ink)}.dat span{color:var(--ink2);font-size:16px;line-height:1.55}
+@media(max-width:800px){.dat{grid-template-columns:1fr}}
+</style>
+<section id="statistik" style="background:var(--panel)">
+  <div class="wrap stack" style="gap:44px">
+    <div class="tva reveal">
+      <div class="stack"><p class="steg">Data som håller</p><h2>Alla Trafikverkets väglagsrapporter, i hela landet</h2></div>
+      <div class="stack">
+      <p class="lead">Rutan läser alla väglagsrapporter från Trafikverket. Vi kompletterar även med data från väderstationer för att räkna ut vägbanornas temperatur. Halkvakt är fristående från Trafikverket, och vi granskar siffrorna med egna beräkningar innan de visas.</p>
+      <p class="lead">Redaktionerna kan också få länets siffror från oss, som underlag för egna artiklar om vintervägarna.</p>
+      </div>
+    </div>
+    <div class="dat reveal">
+      <div><b>Rutan påstår aldrig själv att det är halt</b><span>Den visar vad Trafikverket rapporterar och vad stationerna mäter.</span></div>
+      <div><b>Vakter mot trasiga givare</b><span>Mätvärden som är fysiskt omöjliga eller för gamla räknas inte.</span></div>
+      <div><b>Samma regel överallt</b><span>Rutan, länssidorna och appens röstvarning bygger på samma data och menar samma sak med halka.</span></div>
+      <div><b>Källa att ange</b><span>"Halkvakt / Trafikverkets öppna data", som en rad i rutans fot.</span></div>
+    </div>
+    <div class="halkol reveal">
+      <div class="tal"><p class="stor">74<small> %</small></p><p>av halkolyckorna hände på en plats där halka redan visades när olyckan började.</p></div>
+      <div class="stack">
+      <h3>Rutan visar halkan där olyckorna händer</h3>
+      <p class="lead">Vi har jämfört rutans data med olyckorna. Sedan 6 november har Trafikverket rapporterat 2 340 olyckor, och vi har tittat närmare på dem som hade koppling till halka.</p>
+      </div>
+      <p class="not">Källa: Trafikverkets olycksrapporter 6 november till 17 december 2026, jämförda med vad Halkvakt visade på samma plats när olyckan började. Vilka olyckor som hade koppling till halka bedömer vi själva.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.rutan3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kort{background:var(--panel);border:1px solid var(--kant);border-radius:12px;padding:28px;display:grid;gap:12px;align-content:start}
+.kort .nr{font:600 13px var(--mono);letter-spacing:.14em;color:var(--gul)}
+.kort p{color:var(--text2);font-size:16px;line-height:1.55}
+@media(max-width:900px){.rutan3{grid-template-columns:1fr}}
+</style>
+<section id="rutan">
+  <div class="wrap stack" style="gap:40px">
+    <div class="stack reveal">
+      <p class="steg">Rutan</p>
+      <h2>En ruta per titel, byggd för länet och orten</h2>
+      <p class="lead">Läsaren sveper mellan tre vyer. Rutan bär tidningens namn, och länken i foten går till tidningens egen sida.</p>
+    </div>
+    <div class="rutan3">
+      <article class="kort reveal"><span class="nr">LÄNET</span><h3>Läget i en blick</h3><p>Hur många av länets vägavsnitt som har ny halkrisk eller vinterväglag, hur många stationer som visar vägbana under noll, och var det är kallast just nu.</p></article>
+      <article class="kort reveal"><span class="nr">VÄGARNA</span><h3>De stora vägarna</h3><p>Sträcka för sträcka på E-vägarna och riksvägarna i länet, med Trafikverkets egna namn och sedan när det har varit halt.</p></article>
+      <article class="kort reveal"><span class="nr">PENDLING</span><h3>Från tidningens ort</h3><p>De stråk läsarna kör varje dag, till exempel Sundsvall till Härnösand eller Karlstad till Kristinehamn, med den del som är hal markerad.</p></article>
+    </div>
+    <p class="not reveal">Vill en redaktion ha mer kan rutan också visa händelser som olyckor och vägarbeten nära orten, och en karta över länet.</p>
+  </div>
+</section>
+
+<style>
+.ber{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ber .kort.f{background:#1A1A1A;border-color:#1A1A1A;color:#fff}.ber .kort.f p{color:rgba(255,255,255,.8)}.ber .kort.f .nr{color:#9CC8E4}
+@media(max-width:900px){.ber{grid-template-columns:1fr}}
+</style>
+<section class="ljus" id="godkannandet" style="background:#fff">
+  <div class="wrap stack" style="gap:40px">
+    <div class="stack reveal">
+      <p class="steg">Det vi ber om</p>
+      <h2>Godkänn halkvakt.se i ert iframe-block</h2>
+      <p class="lead">Samma sorts godkännande som Datawrapper har. Det öppnar rutan för alla titlar på plattformen på en gång. Varje titel väljer sedan själv var rutan syns. Vill ni lägga in den centralt, till exempel på trafiksidan eller i vädermallen, hjälper vi gärna till.</p>
+    </div>
+    <div class="ber">
+      <div class="kort f reveal"><span class="nr">ER DEL</span><h3>Ett beslut och en adress</h3><p>Lägg till halkvakt.se bland de tjänster iframe-blocket tar emot. Säg vem på er sida som äger frågan, så tar vi den tekniska granskningen direkt med dem.</p></div>
+      <div class="kort reveal" style="background:var(--ljus);border-color:var(--ljuskant)"><span class="nr" style="color:var(--gul)">VÅR DEL</span><h3 style="color:var(--ink)">Allt annat</h3><p style="color:var(--ink2)">En ruta per titel med rätt län och stråk, anpassad till ert block. Drift dygnet runt, support till redaktionerna och en rad i foten med källan.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#tekniken{background:#fff}
+.tk-hu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.floden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px}
+.floden>div{position:relative;padding:28px 28px 30px;background:var(--panel);display:grid;gap:12px;align-content:start}
+.floden>div+div{border-left:1px solid #fff}
+.floden>div:not(:last-child)::after{content:"";position:absolute;right:-13px;top:38px;width:24px;height:24px;background:#fff;border-radius:50%;z-index:1;box-shadow:0 0 0 1px var(--kant)}
+.floden>div:not(:last-child)::before{content:"→";position:absolute;right:-8px;top:38px;z-index:2;font:600 15px/24px var(--sans);color:var(--text)}
+.floden .vem{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gul)}
+.floden h3{font:400 26px/1.2 var(--serif)}
+.floden p{color:var(--text2);font-size:16px;line-height:1.55}
+.kod{background:#1A1A1A;color:#E8E8E8;border-radius:8px;padding:14px 16px;font:500 14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.kod em{font-style:normal;color:#9CC8E4}
+.ingen{display:flex;align-items:center;gap:12px;background:#fff;border-radius:8px;padding:12px 14px;font-size:15px;color:var(--text)}
+.ingen b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1A1A1A;color:#fff;font:700 14px var(--sans);flex:none}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--kant);margin-top:8px}
+.spec div{padding:26px 24px 0 0;display:grid;gap:6px;align-content:start}
+.spec b{font:400 clamp(36px,4vw,52px)/1 var(--serif);color:var(--text)}
+.spec span{font:600 14px var(--sans);color:var(--text)}
+.spec small{font-size:15px;line-height:1.5;color:var(--text2)}
+.aterstar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;border:1px solid var(--kant);border-radius:8px;padding:20px 24px;margin-top:8px}
+.aterstar .etk{background:var(--rosa);color:#fff;font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:30px;padding:6px 12px;white-space:nowrap}
+.aterstar p{color:var(--text2);font-size:16px;line-height:1.55}.aterstar p b{color:var(--text)}
+@media(max-width:900px){.tk-hu{grid-template-columns:1fr;gap:20px}.floden{grid-template-columns:1fr}.floden>div+div{border-left:0;border-top:1px solid #fff}.floden>div::after,.floden>div::before{display:none}.spec{grid-template-columns:repeat(2,minmax(0,1fr))}.aterstar{grid-template-columns:1fr;gap:12px}}
+</style>
+<section id="tekniken">
+  <div class="wrap stack" style="gap:40px">
+    <div class="tk-hu reveal">
+      <div class="stack"><p class="steg">Tekniken</p><h2>Från godkännande till ruta på sajten, utan en rad kod hos er</h2></div>
+      <p class="lead">Rutan läses in i ert befintliga iframe-block, precis som Datawrapper. Så här går det till, och det här behöver era utvecklare veta.</p>
+    </div>
+    <div class="floden">
+      <div class="reveal"><span class="vem">1 · Ni, en gång</span><h3>Godkänn domänen</h3><p>halkvakt.se läggs till bland de tjänster som iframe-blocket tar emot.</p><div class="kod">halkvakt.se</div></div>
+      <div class="reveal"><span class="vem">2 · Redaktören</span><h3>Klistrar in en adress</h3><p>I artikeln, livebloggen eller på startsidan. Varje titel har sin egen adress, med rätt län och stråk.</p><div class="kod">halkvakt.se/ruta/<em>st</em>/</div></div>
+      <div class="reveal"><span class="vem">3 · Läsaren</span><h3>Ser rutan direkt</h3><p>Den laddas utan samtyckesfråga, eftersom den inte samlar in något om läsaren.</p><div class="ingen"><b>0</b>kakor, spårare och tredje parter</div></div>
+    </div>
+    <div class="spec reveal">
+      <div><b>Ingen</b><span>Samtyckesfråga</span><small>Ingen IP, inget användar-id. Typsnitten kommer också från halkvakt.se. Ingen leverantör behövs i er samtyckeshantering.</small></div>
+      <div><b>10 kB</b><span>Storlek</span><small>Ungefär så stor är sidan, plus två små datafiler. Den laddas lika snabbt som en bild.</small></div>
+      <div><b>5 min</b><span>Uppdatering</span><small>Rutan hämtar läget på nytt var femte minut och när läsaren går tillbaka till fliken. Datan uppdateras var 30:e minut.</small></div>
+      <div><b>Ljus/mörk</b><span>Mörkt läge</span><small>Parametern tema går att koppla till blockets eget val för mörkt läge.</small></div>
+    </div>
+    <div class="aterstar reveal"><span class="etk">Bygger vi nu</span><p><b>Rätt höjd av sig själv.</b> I dag har rutan en fast höjd på 440 pixlar. Innan er tekniska granskning lägger vi till att rutan själv talar om för blocket hur hög den är, på det sätt som ert iframe-block redan förstår. Då blir den aldrig avklippt och får inget tomrum under sig, på dator eller i mobil, och redaktören behöver inte ställa in någon höjd.</p></div>
+    <p class="not reveal">Går något fel hos oss visar rutan det i klartext i stället för gamla siffror. Driften övervakas automatiskt dygnet runt. Frågor från era utvecklare: hej@halkvakt.se</p>
+  </div>
+</section>
+
+<style>
+.sponsor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.fragat{background:#fff;border-left:4px solid var(--rosa);padding:18px 22px;display:grid;gap:6px}
+.fragat b{font:600 17px var(--sans);color:var(--ink)}
+.fragat p{color:var(--ink2);font-size:16px;line-height:1.55}
+.sponsrad{background:#fff;color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:12px;max-width:480px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.sponsrad .h{display:flex;justify-content:space-between;font:600 17px var(--sans)}.sponsrad .h span{font:500 12px var(--mono);color:#5D6A71}
+.sponsrad .p{font:500 13px var(--sans);color:#3E4A50}.sponsrad .p b{color:var(--ink)}
+.sponsrad .r{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #E6EAEC;font-size:15px}
+.sponsrad .r i{font-style:normal;font-weight:600;color:#8A5A00}.sponsrad .r i.ok{color:#167F41}
+.sponsrad small{font:400 11px var(--mono);color:#5D6A71}
+@media(max-width:900px){.sponsor{grid-template-columns:1fr}}
+</style>
+<section class="ljus" id="sponsor">
+  <div class="wrap sponsor">
+    <div class="stack reveal">
+      <p class="steg">En annonsplats som er försäljning äger</p>
+      <h2>Rutan kan bära en lokal annonsör, liten eller stor</h2>
+      <p class="lead">Överst i rutan finns plats för en annonsör med vinterärende: däckverkstaden, bilhandlaren eller bärgaren i länet. Vi är öppna för att utveckla detta till er, flagga vid intresse.</p>
+      <p class="lead">Den finns i två storlekar. <b>Raden</b> är en diskret rad med annonsörens namn. <b>Annonsytan</b> har annonsörens färg, en egen rad text och en knapp som leder till annonsören. Båda är märkta som annons, hålls skilda från väglaget och påverkar aldrig uppgifterna. Rutan räknar visningar och klick utan kakor, och siffrorna kan ni visa annonsören.</p>
+      <div class="fragat"><b>Frågan har redan kommit</b><p>Några tidningar har frågat om rutan kan vara sponsrad. Är det intressant för er hör ni av er, så hjälper vi till att sätta upp det, från annonsörens namn och länk till siffrorna ni behöver för att sälja platsen.</p></div>
+    </div>
+    <div class="reveal" style="display:grid;justify-items:center;gap:14px">
+      <div class="mval" role="group" aria-label="Välj storlek på annonsen" id="sval"><button type="button" aria-pressed="false" data-s="rad">Raden</button><button type="button" aria-pressed="true" data-s="band">Annonsytan</button></div>
+      <iframe id="sruta" title="Väglagsrutan med annonsör" style="width:100%;max-width:400px;height:560px;border:0;border-radius:14px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.12)" loading="lazy" src="ruta.html?lan=vasternorrland&strak=sundsvall&namn=ST&lank=https://www.st.nu/&tema=ljus&klick=1&klass=1&sponsor=D%C3%A4ckcenter%20Sundsvall&sponsorstil=band&sponsorfarg=0E3B5C&sponsortext=Vinterd%C3%A4ck%20p%C3%A5%20plats%20samma%20dag&sponsorknapp=Boka%20tid"></iframe>
+      <p class="not" style="text-align:center;max-width:400px">Den riktiga rutan med läget i dag. Annonsören är ett påhittat exempel. Annonsytan är ny: den finns i rutan i det här förslaget, och vi slår på den hos en titel när ni vill ha den.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<style>
+.pris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pris div{padding:28px;background:var(--panel);border:0;border-radius:0;display:grid;gap:10px}
+.pris b{font:400 clamp(38px,4.6vw,56px)/1 var(--serif);color:var(--gul);letter-spacing:-.03em}
+.pris p{color:var(--text2);font-size:16px}
+@media(max-width:900px){.pris{grid-template-columns:1fr}}
+</style>
+<section id="villkor">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack reveal"><p class="steg">Villkoren</p><h2>Gratis för titlarna, och ni bestämmer</h2></div>
+    <div class="pris">
+      <div class="reveal"><b>0 kr</b><p>Rutan är gratis för alla titlar. Inget avtal behövs för att prova, och vi lägger aldrig in egen reklam i rutan.</p></div>
+      <div class="reveal"><b>1 rad</b><p>Det enda vi ber om är källan i rutans fot: "Halkvakt / Trafikverkets öppna data".</p></div>
+      <div class="reveal"><b>Er plats</b><p>Varje redaktion väljer var och när rutan syns och tar bort den när den vill. Hör av er vid intresse att lägga in annonsplats på rutan.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steg3 div{background:#fff;border:1px solid var(--ljuskant);padding:26px;display:grid;gap:8px}
+.steg3 b{font:700 14px var(--mono);letter-spacing:.1em;color:var(--gul)}
+.steg3 span{color:var(--ink2);font-size:16px;line-height:1.5}
+.adr{font:400 clamp(30px,4vw,48px)/1.15 var(--serif);color:#9CC8E4;user-select:all;overflow-wrap:anywhere}
+@media(max-width:900px){.steg3{grid-template-columns:1fr}}
+footer{padding-block:40px 64px;border-top:1px solid var(--kant);color:var(--dampad);font-size:14px}
+</style>
+<section class="ljus" id="nasta">
+  <div class="wrap stack" style="gap:36px">
+    <div class="stack reveal"><p class="steg">Nästa steg</p><h2>Tre steg till rutan hos era tidningar</h2></div>
+    <div class="steg3">
+      <div class="reveal"><b>1 · SAMTAL</b><span>30 minuter med den som äger inbäddningarna hos er. Vi visar rutan och svarar på frågor.</span></div>
+      <div class="reveal"><b>2 · GRANSKNING</b><span>Er tekniska sida granskar halkvakt.se mot era krav. Vi anpassar det som behövs.</span></div>
+      <div class="reveal"><b>3 · ALLA TITLAR</b><span>Rutan blir tillgänglig för alla 30 titlar. Tidningarna lägger in den när de vill, och vi hjälper gärna till så att den kan vara på plats före jultrafiken.</span></div>
+    </div>
+  </div>
+</section>
+<section id="kontakt" style="background:#1A1A1A;color:#fff;--text:#fff;--text2:rgba(255,255,255,.78);--dampad:rgba(255,255,255,.6)">
+  <div class="wrap tva">
+    <div class="stack reveal"><p class="steg">Kontakt</p><h2>Vem hos er äger frågan?</h2><p class="lead">Är det produkt, redaktionell utveckling eller annonsförsäljningen? Säg till, så tar vi det därifrån.</p></div>
+    <div class="stack reveal">
+      <p class="adr">hej@halkvakt.se</p>
+      <p class="not">Axel Lagerlöf, Bengt Lagerlöf och Malin Ek, Halkvakt, Malmö</p>
+      <p class="not"><a href="https://halkvakt.se/?r=bonnier">halkvakt.se</a> · <a href="https://www.jamtlandstidning.se/">Rutan hos Jämtlands Tidning</a></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Halkvakt · halkvakt.se · Data: Trafikverket. Fristående från myndigheterna. Bonnier News namn och logotyp, och tidningarnas namn, tillhör sina ägare och visas här bara som skiss av ett förslag.</div></footer>
+
+<script>
+{
+  const f=document.getElementById('ruta');
+  document.querySelectorAll('.titlar button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.titlar button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    f.src='ruta.html?'+b.dataset.src+'&tema=ljus&klick=1&klass=1&sponsor=Er%20annons%C3%B6r&sponsorstil=band&sponsorfarg=0E3B5C&sponsortext=Plats%20f%C3%B6r%20en%20lokal%20annons%C3%B6r&sponsorknapp=L%C3%A4s%20mer';
+  }));
+  document.querySelectorAll('.mval button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.mval button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const im=document.getElementById('mimg'),u='assets/montage/'+b.dataset.m+'.webp';
+    im.src=u;document.getElementById('mlank').href=u;
+    const mt=document.getElementById('mtext');
+    if(b.dataset.dom){im.alt='Montage: '+b.dataset.dom+' med '+b.dataset.n+':s väglagsruta i högerspalten på dator och överst i mobilen';mt.textContent='Montage: skärmbilder av '+b.dataset.dom+' den 17 december, med rutan inlagd i vår egen webbläsare för att visa hur den skulle se ut. Rutan finns inte på '+b.dataset.dom+' i dag. Tidningens artiklar är suddade. Tryck på bilden för full storlek.'}
+    else if(b.dataset.live){im.alt='Jämtlands Tidnings startsida med Halkvakts väglagsruta i högerspalten';mt.textContent='Skärmbild av jamtlandstidning.se den 17 december kl. 13.22. Rutan ligger i högerspalten på startsidan och visar väglaget i Jämtland. Jämtlands Tidning ingår inte i Bonnier News.'}
+  }));
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('syns');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}):null;
+  document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('syns'));
+}
+</script>
+<script>
+(function(){var g=document.getElementById('sval'),f=document.getElementById('sruta');if(!g||!f)return;
+var bas='ruta.html?lan=vasternorrland&strak=sundsvall&namn=ST&lank=https://www.st.nu/&tema=ljus&klick=1&klass=1&sponsor=D%C3%A4ckcenter%20Sundsvall';
+var band='&sponsorstil=band&sponsorfarg=0E3B5C&sponsortext=Vinterd%C3%A4ck%20p%C3%A5%20plats%20samma%20dag&sponsorknapp=Boka%20tid';
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(g.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});f.src=bas+(b.dataset.s==='band'?band:'');});})();
+</script>
+</body>
+</html>

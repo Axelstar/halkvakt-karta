@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Väglaget just nu, Halkvakt</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  /* Rutan med flikar (DECISIONS #612): länet, länets stora vägar och pendlarstråken i en iframe. Man sveper mellan vyerna
+     som bland bilderna i ett inlägg, eller trycker på flikarna. Samma ram och samma tal som widget.html och vagar.html. */
+  :root { --panel: #0F1518; --kant: #1E282D; --skilje: #253036; --text: #E9EFF2; --text2: #A9B5BB; --dampad: #8FA0A9;
+    --gul: #FFC94A; --gul-yta: rgba(255, 201, 74, .14); --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  :root { color-scheme: dark; }
+  html[data-tema="ljus"] { color-scheme: light; --panel: #FFFFFF; --kant: #DCE2E5; --skilje: #E6EBED; --text: #111719; --text2: #48555B; --dampad: #6A7880; --gul-tal: #9A6500; --gul-yta: #FFF4D6; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; }
+  body { color: var(--text); font: 400 15px/1.5 var(--sans); }
+  .kort { display: flex; flex-direction: column; height: 100%; background: var(--panel); border: 1px solid var(--kant); border-radius: 16px; overflow: hidden; }
+  .topp { padding: 14px 18px 0; display: grid; gap: 10px; }
+  .etikett { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dampad); margin: 0; }
+  .etikett svg { width: 14px; height: auto; flex: none; }
+  .etikett b { color: var(--text); font-weight: 600; }
+  /* Flikarna ritas som knappar (Axel 17/10: syns det att man kan trycka?), och foten pekar på nästa vy. */
+  .flikar { display: flex; gap: 4px; padding: 4px; background: var(--skilje); border-radius: 999px; width: max-content; max-width: 100%; }
+  .flikar button { appearance: none; background: none; border: 0; border-radius: 999px; padding: 6px 14px;
+    font: 600 12px var(--sans); letter-spacing: .02em; color: var(--text2); cursor: pointer; white-space: nowrap; }
+  .flikar button:hover { color: var(--text); }
+  .flikar button[aria-selected="true"] { color: #111719; background: var(--gul); }
+  .flikar button:focus-visible { outline: 2px solid var(--gul); outline-offset: 2px; }
+  .nasta { appearance: none; background: none; border: 1px solid var(--kant); border-radius: 999px; padding: 4px 10px; cursor: pointer;
+    font: 600 11px var(--mono); letter-spacing: .06em; color: var(--text); white-space: nowrap; }
+  .nasta:hover { border-color: var(--gul); }
+  .sponsor { margin: -4px 0 0; font: 500 12px var(--sans); color: var(--text2); }
+  .sponsor b { color: var(--text); font-weight: 600; }
+  .sband { display:flex; align-items:center; gap:12px; margin:-2px 0 2px; padding:10px 14px; border-radius:10px; background:var(--sbg,#0E3B5C); color:#fff; text-decoration:none; font-family:var(--sans) }
+  .sband .sl { display:grid; gap:1px; min-width:0; flex:1 }
+  .sband small { font:600 10px var(--sans); letter-spacing:.12em; text-transform:uppercase; opacity:.72 }
+  .sband strong { font:700 16px/1.2 var(--sans) }
+  .sband span.st { font:500 13px/1.3 var(--sans); opacity:.9 }
+  .sband .sp { flex:none; font:600 13px var(--sans); background:rgba(255,255,255,.16); border-radius:30px; padding:7px 12px; white-space:nowrap }
+  .sponsor a { color: inherit; text-decoration: none; }
+  .fot .teknik a { color: var(--dampad); border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: none; text-decoration: underline; }
+  .hoger { display: flex; align-items: center; gap: 10px; }
+  .spar { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .spar::-webkit-scrollbar { display: none; }
+  .vy { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow-y: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; }
+  h1 { margin: 0; font: 600 19px/1.2 var(--sans); letter-spacing: -.01em; }
+  p { margin: 0; color: var(--text2); }
+  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--skilje); }
+  li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 3px 12px; padding: 8px 0; border-bottom: 1px solid var(--skilje); align-items: baseline; }
+  .vag { font: 600 13px var(--mono); white-space: normal; }
+  /* Länet som samma radlista som Vägarna och Pendling (Axel 23/10: talrutorna i bredd såg ut som en annan ruta). */
+  .lan-lista li { grid-template-columns: 92px minmax(0, 1fr); }
+  .lage { font: 600 14px var(--sans); min-width: 0; }
+  .lage.halt { color: var(--gul-tal, var(--gul)); }
+  .sub { grid-column: 2; font: 400 12px var(--sans); color: var(--text2); }
+  .strackor { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+  .strackor span { font: 600 12px var(--sans); color: var(--text); background: var(--gul-yta); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  /* Trafikverkets klassning per sträcka, bara med &klass=1 (PT 16/11). */
+  .klassning { grid-column: 2; display: grid; gap: 3px; font: 400 12px/1.35 var(--sans); color: var(--text2); }
+  .klassning b { font-weight: 600; color: var(--text); background: var(--gul-yta); border-radius: 4px; padding: 0 5px; margin-right: 5px; white-space: nowrap; }
+  /* Ny halkrisk och vinterväglag (Halkvakt DECISIONS #897), standard sedan Bengts och Axels godkännande 18/11: gult står bara på
+     det nya. En sträcka med vinterväglag har neutral bricka, och Trafikverkets egna uppgifter står på en egen rad under sträckan. */
+  .lan-lista.ny li { grid-template-columns: 104px minmax(0, 1fr); }
+  .klassning b.staende { background: var(--skilje); }
+  .klassning small { display: block; font: inherit; color: var(--dampad); }
+  .fot { padding: 10px 18px 12px; border-top: 1px solid var(--skilje); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .fot a { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--skilje); padding-bottom: 2px; }
+  .fot a:hover { border-color: var(--gul); }
+  .fot span { font: 400 11px var(--mono); color: var(--dampad); letter-spacing: .04em; }
+  .prickar { display: flex; gap: 5px; }
+  .prickar i { width: 6px; height: 6px; border-radius: 50%; background: var(--skilje); }
+  .prickar i.pa { background: var(--gul); }
+  @media (prefers-reduced-motion: reduce) { .spar { scroll-behavior: auto; } }
+  /* Klickbara rader (Axel 10/11), bara med &klick=1: raden öppnar vägen, orten eller länet på halkvakt.se i ny flik. */
+  li > a.rad { display: contents; color: inherit; text-decoration: none; }
+  li.klick { position: relative; isolation: isolate; cursor: pointer; padding-right: 22px; }
+  li.klick::before { content: ""; position: absolute; inset: 2px -10px; border-radius: 8px; background: var(--skilje); opacity: 0; transition: opacity .15s; z-index: -1; }
+  li.klick::after { content: "›"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font: 600 18px var(--sans); color: var(--dampad); transition: transform .15s, color .15s; }
+  li.klick:hover::before { opacity: 1; }
+  li.klick:hover::after { color: var(--text); transform: translate(3px, -50%); }
+  li.klick:focus-within::before { opacity: 1; outline: 2px solid var(--gul); }
+  /* Kartfliken (Axel och Bengt 14/11), bara med &karta=1: länet som en stillbild, de hala sträckorna gula som på halkvakt.se/karta.html.
+     Ingen karta att dra i: i en ruta på 480 × 440 fångar en dragbar karta sidans skroll på mobilen. Ett tryck öppnar den riktiga kartan. */
+  :root { --k-yta: #141C20; --k-grans: #5E6C74; --k-vag: #43525A; --k-halt: #FFC94A; --k-halt-kant: #0F1518; --k-prognos: #FF8F6B; }
+  html[data-tema="ljus"] { --k-yta: #F1F4F5; --k-grans: #9AA7AE; --k-vag: #B4C0C6; --k-halt: #FFC233; --k-halt-kant: #8A5A00; --k-prognos: #E0562B; }
+  .vy.kartvy { display: flex; flex-direction: column; gap: 8px; overflow: hidden; padding: 12px 18px 10px; }
+  .kartvy h1 { font-size: 15px; }
+  .karta { position: relative; flex: 1; min-height: 0; display: block; color: inherit; text-decoration: none; border-radius: 10px; }
+  .karta:focus-visible { outline: 2px solid var(--gul); outline-offset: 2px; }
+  .karta svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .karta .lansyta { fill: var(--k-yta); stroke: var(--k-grans); stroke-width: 1.2; stroke-dasharray: .1 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .karta .vagnat { fill: none; stroke: var(--k-vag); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .karta .halt-kant { fill: none; stroke: var(--k-halt-kant); stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; }
+  .karta .halt { fill: none; stroke: var(--k-halt); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .karta .prognos { fill: none; stroke: var(--k-prognos); stroke-width: 3; stroke-dasharray: 5 3.5; }
+  .karta .ort circle { fill: var(--text); stroke: var(--k-yta); stroke-width: 1.5; }
+  .karta .ort text { font: 600 11px var(--sans); fill: var(--text); stroke: var(--k-yta); stroke-width: 3.5; stroke-linejoin: round; paint-order: stroke; }
+  .kartfot { display: flex; justify-content: space-between; align-items: center; gap: 6px 12px; flex-wrap: wrap; }
+  .oppna { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--kant); text-decoration: none; margin-left: auto;
+    font: 600 11px var(--mono); letter-spacing: .06em; color: var(--text); white-space: nowrap; transition: border-color .15s; }
+  .oppna:hover, .karta:hover ~ .kartfot .oppna { border-color: var(--gul); }
+  .oppna:focus-visible { outline: 2px solid var(--gul); outline-offset: 2px; }
+  /* Smal ruta (mobilen): fyra flikar ska rymmas på en rad, och kartan får rubrikens plats. Rubriken läses fortfarande upp. */
+  @media (max-width: 400px) {
+    .flikar.fyra button { padding: 6px 10px; }
+    .kartvy h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .karta .vantar { position: absolute; inset: 0; display: grid; place-items: center; font: 400 13px var(--sans); color: var(--text2); background: var(--k-yta); border-radius: 10px; }
+  .forklaring { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font: 500 12px var(--sans); color: var(--text2); }
+  .forklaring span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .forklaring i { width: 18px; height: 4px; border-radius: 2px; background: var(--k-vag); flex: none; }
+  .forklaring i.h { background: var(--k-halt); box-shadow: 0 0 0 1px var(--k-halt-kant); }
+  .forklaring i.p { background: repeating-linear-gradient(90deg, var(--k-prognos) 0 5px, transparent 5px 8px); }
+  .forklaring b { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="kort">
+  <div class="topp">
+    <p class="etikett"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#FFC94A" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg><b id="namn">Halkvakt</b><span id="tid">Hämtar läget</span></p>
+    <p class="sponsor" id="sponsor" hidden></p>
+    <div class="flikar" role="tablist" id="flikar">
+      <button role="tab" id="f-lan" aria-controls="v-lan" aria-selected="true">Länet</button>
+      <button role="tab" id="f-vagar" aria-controls="v-vagar" aria-selected="false">Vägarna</button>
+      <button role="tab" id="f-pendling" aria-controls="v-pendling" aria-selected="false">Pendling</button>
+      <button role="tab" id="f-hand" aria-controls="v-hand" aria-selected="false" hidden>Händelser</button>
+      <button role="tab" id="f-karta" aria-controls="v-karta" aria-selected="false" hidden>Karta</button>
+    </div>
+  </div>
+  <div class="spar" id="spar">
+    <section class="vy" role="tabpanel" id="v-lan" aria-labelledby="f-lan">
+      <h1 id="lan-rubrik">Väglaget just nu</h1>
+      <ul class="lan-lista">
+        <li><span class="vag">Halka</span><span class="lage" id="t-halt">–</span></li>
+        <li><span class="vag">Under noll</span><span class="lage" id="t-kalla">–</span></li>
+        <li><span class="vag">Kallast</span><span class="lage" id="t-kallast">–</span></li>
+        <li><span class="vag">Olyckor</span><span class="lage" id="t-olyckor">–</span></li>
+      </ul>
+      <p id="lan-text">Läget hämtas från Trafikverkets öppna data.</p>
+    </section>
+    <section class="vy" role="tabpanel" id="v-vagar" aria-labelledby="f-vagar">
+      <h1 id="vagar-rubrik">De stora vägarna just nu</h1>
+      <ul id="vagar-lista"></ul>
+      <p id="vagar-text"></p>
+    </section>
+    <section class="vy" role="tabpanel" id="v-pendling" aria-labelledby="f-pendling">
+      <h1 id="pendling-rubrik">Pendlarvägarna just nu</h1>
+      <ul id="pendling-lista"></ul>
+      <p id="pendling-text"></p>
+    </section>
+    <section class="vy" role="tabpanel" id="v-hand" aria-labelledby="f-hand">
+      <h1 id="hand-rubrik">Händelser på vägarna just nu</h1>
+      <ul id="hand-lista"></ul>
+      <p id="hand-text">Händelserna hämtas.</p>
+    </section>
+    <section class="vy kartvy" role="tabpanel" id="v-karta" aria-labelledby="f-karta">
+      <h1 id="karta-rubrik">Halkan på kartan just nu</h1>
+      <a class="karta" id="karta-lank" href="https://halkvakt.se/karta.html" target="_blank" rel="noopener"><span class="vantar" id="karta-vantar">Kartan hämtas</span></a>
+      <div class="kartfot"><p class="forklaring" id="karta-forklaring"></p><a class="oppna" id="karta-oppna" href="https://halkvakt.se/karta.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">Öppna kartan ›</a></div>
+    </section>
+  </div>
+  <div class="fot"><a id="lank" href="https://halkvakt.se/lan/" target="_blank" rel="noopener">Läget i alla län</a><span class="hoger"><span class="prickar" id="prickar" aria-hidden="true"></span><button class="nasta" id="nasta" type="button"></button></span><span id="kalla">Källa: Halkvakt / Trafikverkets öppna data</span></div>
+</div>
+<script>
+(function () {
+  var BAS = 'https://halkvakt.se/';
+  var q = new URLSearchParams(location.search);
+  // Tidningar som bäddat in ruta.html direkt med den gamla iframe-koden: deras önskemål läggs på här, eftersom vi inte
+  // kan ändra koden hos dem. Gäller bara när parametern saknas i adressen. Jämtlands Tidning (chefredaktören 10/11):
+  // ingen överrubrik, klickbara rader (Axel). Pendlarfliken väntar tills han gett förslag.
+  var TIDNING = { 'Jämtlands Tidning': { klick: '1', rubrik: '0' } };
+  var egna = TIDNING[q.get('namn')]; if (egna) Object.keys(egna).forEach(function (k) { if (!q.has(k)) q.set(k, egna[k]); });
+  var lanSlug = q.get('lan') || 'varmland';
+  var tema = q.get('tema');
+  // Tidningens egen ruta (Axel 17/10): &namn= ersätter Halkvakt i rubriken, &lank= och &lanktext= styr länken i foten (bara https),
+  // &sponsor= och &sponsorlank= ger raden "Presenteras av". Halkvakt står kvar som teknik i foten. Allt skrivs som text, aldrig som HTML.
+  var egetNamn = (q.get('namn') || '').slice(0, 40), egenLank = q.get('lank') || '', sponsor = (q.get('sponsor') || '').slice(0, 60);
+  var sakerLank = function (u) { try { var x = new URL(u); return x.protocol === 'https:' ? x.href : ''; } catch (e) { return ''; } };
+  egenLank = sakerLank(egenLank);
+  if (tema === 'auto') tema = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'ljus' : 'mork';
+  if (tema === 'ljus') document.documentElement.setAttribute('data-tema', 'ljus');
+
+  // Pendlarstråken: Trafikverkets egna sträckor, med namnen så som de står i väglagsrapporten (samma som vagar.html).
+  var STRAK = {
+    varmland: { fran: 'Karlstad', strak: [
+      { till: 'Kristinehamn', delar: [['E 18', 'Karlstad - Kristinehamn']] },
+      { till: 'Arvika', delar: [['Väg 61', 'Kil - Karlstad'], ['Väg 61', 'Högboda - Kil'], ['Väg 61', 'Arvika - Högboda']] },
+      { till: 'Säffle', delar: [['E 18', 'Grums - Karlstad'], ['E 18', 'Segmon - Grums'], ['E 45', 'Segmon - Säffle']] },
+      { till: 'Sunne och Torsby', delar: [['E 18', 'Grums - Karlstad'], ['E 45', 'Fagerås - Grums'], ['E 45', 'Sunne - Fagerås'], ['E 45', 'Torsby - Sunne']] },
+      { till: 'Filipstad', delar: [['Väg 63', 'Molkom - Karlstad'], ['Väg 63', 'Filipstad - Molkom']] },
+      { till: 'Årjäng', delar: [['E 18', 'Grums - Karlstad'], ['E 18', 'Segmon - Grums'], ['E 18', 'Långserud - Segmon'], ['E 18', 'Årjäng - Långserud']] }
+    ] },
+    // Hälsingland (Axel 19/10, förslaget till HT, Ljusnan, Söderhamns-Kuriren och Ljusdals-Posten): stråk mellan orterna, inte från en stad.
+    // Väljs med &strak=halsingland; gäller bara när &lan=gavleborg.
+    halsingland: { lan: 'gavleborg', rubrik: 'Stråken i Hälsingland just nu', strak: [
+      { fran: 'Hudiksvall', till: 'Söderhamn', delar: [['E 4', 'Hudiksvall - Enånger'], ['E 4', 'Enånger - Söderhamn']] },
+      { fran: 'Söderhamn', till: 'Gävle', delar: [['E 4', 'Söderhamn - Axmartavlan'], ['E 4', 'Axmartavlan - Gävle']] },
+      { fran: 'Söderhamn', till: 'Bollnäs', delar: [['Väg 50', 'Söderhamn - Bollnäs']] },
+      { fran: 'Bollnäs', till: 'Ljusdal', delar: [['Väg 83', 'Undersvik - Bollnäs'], ['Väg 83', 'Ljusdal - Undersvik']] },
+      { fran: 'Hudiksvall', till: 'Ljusdal', delar: [['Väg 84', 'Delsbo - Hudiksvall'], ['Väg 84', 'Ljusdal - Delsbo']] },
+      { fran: 'Bollnäs', till: 'Alfta', delar: [['Väg 50', 'Bollnäs - Alfta']] }
+    ] },
+    // Ljusnan (Axel 19/10): Bollnäs och Ovanåker, stråken från Bollnäs. &strak=ljusnan, bara med &lan=gavleborg.
+    ljusnan: { lan: 'gavleborg', fran: 'Bollnäs', strak: [
+      { till: 'Söderhamn', delar: [['Väg 50', 'Söderhamn - Bollnäs']] },
+      { till: 'Alfta och Edsbyn', delar: [['Väg 50', 'Bollnäs - Alfta'], ['Väg 50', 'Alfta - Lamborn']] },
+      { till: 'Ljusdal', delar: [['Väg 83', 'Undersvik - Bollnäs'], ['Väg 83', 'Ljusdal - Undersvik']] },
+      { till: 'Tönnebro och E4', delar: [['Väg 83', 'Bollnäs - Tönnebro']] }
+    ] },
+    // Söderhamns-Kuriren och Ljusdals-Posten (Axel 19/10): stråken från den egna orten. &strak=soderhamn / &strak=ljusdal.
+    soderhamn: { lan: 'gavleborg', fran: 'Söderhamn', strak: [
+      { till: 'Hudiksvall', delar: [['E 4', 'Enånger - Söderhamn'], ['E 4', 'Hudiksvall - Enånger']] },
+      { till: 'Gävle', delar: [['E 4', 'Söderhamn - Axmartavlan'], ['E 4', 'Axmartavlan - Gävle']] },
+      { till: 'Bollnäs', delar: [['Väg 50', 'Söderhamn - Bollnäs']] }
+    ] },
+    ljusdal: { lan: 'gavleborg', fran: 'Ljusdal', strak: [
+      { till: 'Bollnäs', delar: [['Väg 83', 'Ljusdal - Undersvik'], ['Väg 83', 'Undersvik - Bollnäs']] },
+      { till: 'Hudiksvall', delar: [['Väg 84', 'Ljusdal - Delsbo'], ['Väg 84', 'Delsbo - Hudiksvall']] },
+      { till: 'Kårböle', delar: [['Väg 84', 'Korskrogen - Ljusdal'], ['Väg 84', 'Kårböle - Korskrogen']] },
+      { till: 'Ramsjö', delar: [['Väg 83', 'Tallåsen - Ljusdal'], ['Väg 83', 'Ramsjö - Tallåsen']] }
+    ] },
+    // Tidningssidorna (Axel 19/10): stråken från varje tidnings huvudort. &strak=<nyckel>, bara med rätt &lan=.
+    vasteras: { lan: 'vastmanland', fran: 'Västerås', strak: [
+      { till: 'Köping', delar: [['E 18', 'Köping - Västerås']] },
+      { till: 'Arboga', delar: [['E 18', 'Köping - Västerås'], ['E 18', 'Arboga - Köping']] },
+      { till: 'Sala', delar: [['Väg 56', 'Sala - Västerås']] },
+      { till: 'Fagersta', delar: [['Väg 66', 'Ramnäs - Västerås'], ['Väg 66', 'Fagersta - Ramnäs']] },
+      { till: 'Enköping', delar: [['E 18', 'Västerås - Enköping']] }
+    ] },
+    sala: { lan: 'vastmanland', fran: 'Sala', strak: [
+      { till: 'Västerås', delar: [['Väg 56', 'Sala - Västerås']] },
+      { till: 'Avesta', delar: [['Väg 70', 'Avesta - Sala']] },
+      { till: 'Fjärdhundra', delar: [['Väg 70', 'Sala - Fjärdhundra']] },
+      { till: 'Norberg', delar: [['Väg 256', 'Salbohed - Sala (Kolbäcksbro)'], ['Väg 256', 'Norberg - Salbohed']] }
+    ] },
+    orebro: { lan: 'orebro', fran: 'Örebro', strak: [
+      { till: 'Lindesberg', delar: [['Väg 50', 'Lindesberg - Örebro']] },
+      { till: 'Laxå', delar: [['E 20', 'Örebro - Laxå']] },
+      { till: 'Karlskoga', delar: [['E 18', 'Lekhyttan - Trafikplats Adolfsberg']] },
+      { till: 'Arboga', delar: [['E 18', 'Trafikplats Adolfsberg - Länsgräns Västmanland/Örebro län']] },
+      { till: 'Odensbacken', delar: [['Väg 207', 'Odensbacken - Örebro']] }
+    ] },
+    falun: { lan: 'dalarna', fran: 'Falun', strak: [
+      { till: 'Borlänge', delar: [['E 16', 'Falun - Borlänge']] },
+      { till: 'Rättvik', delar: [['Väg 69', 'Rättvik - Falun']] },
+      { till: 'Hedemora', delar: [['Väg 69', 'Falun - Hedemora']] },
+      { till: 'Hofors', delar: [['E 16', 'Hofors - Falun']] },
+      { till: 'Enviken', delar: [['Väg 50', 'Enviken - Falun']] }
+    ] },
+    gavle: { lan: 'gavleborg', fran: 'Gävle', strak: [
+      { till: 'Söderhamn', delar: [['E 4', 'Axmartavlan - Gävle'], ['E 4', 'Söderhamn - Axmartavlan']] },
+      { till: 'Sandviken och Hofors', delar: [['E 16', 'Gävle - Hofors']] },
+      { till: 'Skutskär', delar: [['Väg 76', 'Gävle - Skutskär']] },
+      { till: 'Gysinge', delar: [['Väg 56', 'Valbo - Gysinge']] },
+      { till: 'Hyttön', delar: [['E 4', 'Gävle - Hyttön']] }
+    ] },
+    eskilstuna: { lan: 'sodermanland', fran: 'Eskilstuna', strak: [
+      { till: 'Strängnäs', delar: [['E 20', 'Strängnäs - Eskilstuna']] },
+      { till: 'Kungsör', delar: [['E 20', 'Eskilstuna - Kungsör']] },
+      { till: 'Malmköping', delar: [['Väg 53', 'Eskilstuna - Malmköping']] },
+      { till: 'Kvicksund', delar: [['Väg 56', 'Kvicksund - Eskilstuna']] },
+      { till: 'Katrineholm', delar: [['Väg 230', 'Eskilstuna - Stora Sundby'], ['Väg 56', 'Stora Sundby - Katrineholm']] }
+    ] },
+    nykoping: { lan: 'sodermanland', fran: 'Nyköping', strak: [
+      { till: 'Kolmården', delar: [['E 4', 'Nyköping - Kolmården']] },
+      { till: 'Vagnhärad', delar: [['E 4', 'Vagnhärad - Nyköping']] },
+      { till: 'Oxelösund', delar: [['Väg 53', 'Nyköping - Oxelösund']] },
+      { till: 'Katrineholm', delar: [['Väg 52', 'Nyköping - Bettna'], ['Väg 52', 'Bettna - Katrineholm']] },
+      { till: 'Malmköping', delar: [['Väg 53', 'Malmköping - Nyköping']] }
+    ] },
+    uppsala: { lan: 'uppsala', fran: 'Uppsala', strak: [
+      { till: 'Enköping', delar: [['Väg 55', 'Uppsala - Enköping']] },
+      { till: 'Knivsta', delar: [['E 4', 'Uppsala - Knivsta']] },
+      { till: 'Björklinge', delar: [['E 4', 'Björklinge - Uppsala']] },
+      { till: 'Östhammar', delar: [['Väg 288', 'Gimo - Uppsala'], ['Väg 288', 'Östhammar - Gimo']] },
+      { till: 'Sala', delar: [['Väg 72', 'Uppsala - Vittinge'], ['Väg 72', 'Vittinge - Sala']] }
+    ] },
+    enkoping: { lan: 'uppsala', fran: 'Enköping', strak: [
+      { till: 'Uppsala', delar: [['Väg 55', 'Uppsala - Enköping']] },
+      { till: 'Bålsta', delar: [['E 18', 'Enköping - Bålsta']] },
+      { till: 'Fjärdhundra', delar: [['Väg 70', 'Fjärdhundra - Enköping']] },
+      { till: 'Hjulstabron', delar: [['Väg 55', 'Enköping - Hjulstabron']] }
+    ] },
+    lulea: { lan: 'norrbotten', fran: 'Luleå', strak: [
+      { till: 'Boden', delar: [['Väg 97', 'Boden - Luleå']] },
+      { till: 'Piteå', delar: [['E 4', 'Luleå - Rosvik'], ['E 4', 'Rosvik - Piteå']] },
+      { till: 'Kalix', delar: [['E 4', 'Töre - Luleå'], ['E 4', 'Kalix - Töre']] }
+    ] },
+    pitea: { lan: 'norrbotten', fran: 'Piteå', strak: [
+      { till: 'Luleå', delar: [['E 4', 'Rosvik - Piteå'], ['E 4', 'Luleå - Rosvik']] },
+      { till: 'Jävre', delar: [['E 4', 'Piteå - Jävre']] },
+      { till: 'Älvsbyn', delar: [['Väg 374', 'Älvsbyn - Piteå']] }
+    ] },
+    haparanda: { lan: 'norrbotten', fran: 'Haparanda', strak: [
+      { till: 'Kalix', delar: [['E 4', 'Haparanda - Kalix']] },
+      { till: 'Övertorneå', delar: [['Väg 99', 'Hedenäset - Haparanda'], ['Väg 99', 'Övertorneå - Hedenäset']] },
+      { till: 'Pajala', delar: [['Väg 99', 'Hedenäset - Haparanda'], ['Väg 99', 'Övertorneå - Hedenäset'], ['Väg 99', 'Pello - Övertorneå'], ['Väg 99', 'Pajala - Pello']] },
+      { till: 'Luleå', delar: [['E 4', 'Haparanda - Kalix'], ['E 4', 'Kalix - Töre'], ['E 4', 'Töre - Luleå']] }
+    ] },
+    umea: { lan: 'vasterbotten', fran: 'Umeå', strak: [
+      { till: 'Vännäs', delar: [['E 12', 'Vännäs - Umeå']] },
+      { till: 'Holmsund', delar: [['E 12', 'Umeå - Holmsund']] },
+      { till: 'Skellefteå', delar: [['E 4', 'Lövånger - Umeå'], ['E 4', 'Skellefteå - Lövånger']] },
+      { till: 'Husum', delar: [['E 4', 'Umeå - Husum']] },
+      { till: 'Vindeln', delar: [['Väg 363', 'Långviksvallen - Umeå'], ['Väg 363', 'Vindeln - Långviksvallen']] }
+    ] },
+    skelleftea: { lan: 'vasterbotten', fran: 'Skellefteå', strak: [
+      { till: 'Umeå', delar: [['E 4', 'Skellefteå - Lövånger'], ['E 4', 'Lövånger - Umeå']] },
+      { till: 'Jävre', delar: [['E 4', 'Jävre - Skellefteå']] },
+      { till: 'Boliden', delar: [['Väg 95', 'Boliden - Skellefteå']] },
+      { till: 'Burträsk', delar: [['Väg 364', 'Skellefteå - Burträsk']] },
+      { till: 'Skelleftehamn', delar: [['Väg 372', 'Skelleftehamn - Skellefteå']] }
+    ] },
+    ostersund: { lan: 'jamtland', fran: 'Östersund', strak: [
+      { till: 'Krokom', delar: [['E 14', 'Krokom - Brunflo']] },
+      { till: 'Järpen', delar: [['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom']] },
+      { till: 'Bräcke', delar: [['E 14', 'Brunflo - Bräcke']] },
+      { till: 'Hallviken', delar: [['E 45', 'Hallviken - Östersund']] },
+      { till: 'Åsarna', delar: [['E 45', 'Brunflo - Åsarna']] },
+      { till: 'Stugun', delar: [['Väg 87', 'Östersund - Stugun']] }
+    ] },
+    // 4/12: Trafikverket flyttade 3/12 biten Sveg–Älvros, där E 45 och väg 84 går ihop, till väg 84 Sveg - Kårböle;
+    // E 45 norrut börjar nu i Älvros (Ytterhogdal - Älvros).
+    sveg: { lan: 'jamtland', fran: 'Sveg', strak: [
+      { till: 'Hede', delar: [['Väg 84', 'Hede - Sveg']] },
+      { till: 'Ytterhogdal', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros']] },
+      { till: 'Kårböle', delar: [['Väg 84', 'Sveg - Kårböle']] },
+      { till: 'Åsarna', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros'], ['E 45', 'Åsarna - Ytterhogdal']] }
+    ] },
+    // Åre (Axel 22/11, förslaget till Åre Destination): vägarna till Åre för den som ska resa dit, inte pendlarstråk från en ort.
+    // &strak=are, bara med &lan=jamtland. flik: flikens namn i stället för Pendling. forst: rutan öppnar på stråken om inget &flik= anges.
+    // Bara sträckorna i Jämtland: E14 från Sundsvall börjar därför i Bräcke, E45 söderifrån i Sveg och norrifrån i Dorotea.
+    are: { lan: 'jamtland', fran: 'Åre', flik: 'Till Åre', forst: true, rubrik: 'Vägarna till Åre just nu', mitt: [13.081, 63.399], strak: [
+      { fran: 'Östersund', till: 'Åre', delar: [['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
+      { fran: 'Bräcke', till: 'Åre', delar: [['E 14', 'Brunflo - Bräcke'], ['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
+      { fran: 'Sveg', till: 'Åre', delar: [['Väg 84', 'Sveg - Kårböle'], ['E 45', 'Ytterhogdal - Älvros'], ['E 45', 'Åsarna - Ytterhogdal'], ['E 45', 'Brunflo - Åsarna'], ['E 14', 'Krokom - Brunflo'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
+      { fran: 'Dorotea', till: 'Åre', delar: [['E 45', 'Dorotea - Hallviken'], ['E 45', 'Hallviken - Östersund'], ['E 14', 'Järpen - Krokom'], ['E 14', 'Gevsjön - Järpen']] },
+      { fran: 'Storlien', till: 'Åre', delar: [['E 14', 'Storlien Norska gränsen - Gevsjön'], ['E 14', 'Gevsjön - Järpen']] }
+    ] },
+    sundsvall: { lan: 'vasternorrland', fran: 'Sundsvall', strak: [
+      { till: 'Härnösand', delar: [['E 4', 'Härnösand - Sundsvall']] },
+      { till: 'Gnarp', delar: [['E 4', 'Sundsvall Trafikplats Skönsmon - Gnarp']] },
+      { till: 'Ånge', delar: [['E 14', 'Matfors - Sundsvall'], ['E 14', 'Stöde - Matfors'], ['E 14', 'Ånge - Stöde']] },
+      { till: 'Indal', delar: [['Väg 86', 'Indal - Sundsvall']] }
+    ] },
+    ornskoldsvik: { lan: 'vasternorrland', fran: 'Örnsköldsvik', strak: [
+      { till: 'Husum', delar: [['E 4', 'Husum - Örnsköldsvik']] },
+      { till: 'Härnösand', delar: [['E 4', 'Örnsköldsvik - Docksta'], ['E 4', 'Docksta - Gallsäter'], ['E 4', 'Gallsäter - Härnösand']] },
+      { till: 'Sollefteå', delar: [['Väg 335', 'Örnsköldsvik - Grillom'], ['Väg 335', 'Grillom - Sollefteå']] }
+    ] },
+    harnosand: { lan: 'vasternorrland', fran: 'Härnösand', strak: [
+      { till: 'Sundsvall', delar: [['E 4', 'Härnösand - Sundsvall']] },
+      { till: 'Gallsäter', delar: [['E 4', 'Gallsäter - Härnösand']] },
+      { till: 'Örnsköldsvik', delar: [['E 4', 'Gallsäter - Härnösand'], ['E 4', 'Docksta - Gallsäter'], ['E 4', 'Örnsköldsvik - Docksta']] }
+    ] },
+    // Gota Medias titlar (Axel 25/10, förslaget om bilvädret bredvid vädersidorna): stråken från varje tidnings huvudort.
+    // &strak=<nyckel>, bara med rätt &lan=. Kalmar är också standard för Kalmar län, som Karlstad för Värmland.
+    kalmar: { lan: 'kalmar', fran: 'Kalmar', strak: [
+      { till: 'Oskarshamn', delar: [['E 22', 'Ålem - Kalmar'], ['E 22', 'Oskarshamn - Ålem']] },
+      { till: 'Nybro', delar: [['Väg 25', 'Kalmar - Nybro']] },
+      { till: 'Brömsebro', delar: [['E 22', 'Kalmar - Brömsebro']] },
+      { till: 'Färjestaden', delar: [['Väg 137', 'Färjestaden - Kalmar / Ölandsbron']] },
+      { till: 'Högsby', delar: [['E 22', 'Ålem - Kalmar'], ['Väg 34', 'Högsby - Ålem']] }
+    ] },
+    borgholm: { lan: 'kalmar', fran: 'Borgholm', strak: [
+      { till: 'Kalmar', delar: [['Väg 136', 'Borgholm - Färjestaden'], ['Väg 137', 'Färjestaden - Kalmar / Ölandsbron']] },
+      { till: 'Mörbylånga', delar: [['Väg 136', 'Borgholm - Färjestaden'], ['Väg 136', 'Färjestaden - Mörbylånga']] },
+      { till: 'Löttorp', delar: [['Väg 136', 'Löttorp - Borgholm']] }
+    ] },
+    vaxjo: { lan: 'kronoberg', fran: 'Växjö', strak: [
+      { till: 'Alvesta', delar: [['Väg 25', 'Växjö - Alvesta']] },
+      { till: 'Ljungby', delar: [['Väg 25', 'Växjö - Alvesta'], ['Väg 25', 'Alvesta - Ljungby']] },
+      { till: 'Lammhult', delar: [['Väg 30', 'Lammhult - Växjö']] },
+      { till: 'Eriksmåla', delar: [['Väg 25', 'Eriksmåla - Växjö']] },
+      { till: 'Eneryda', delar: [['Väg 23', 'Växjö Trafikplats Helgevärma - Eneryda']] },
+      { till: 'Djuramåla', delar: [['Väg 27', 'Växjö Fagrabäcksrondellen - Ingelstad'], ['Väg 27', 'Ingelstad - Djuramåla']] }
+    ] },
+    karlskrona: { lan: 'blekinge', fran: 'Karlskrona', strak: [
+      { till: 'Ronneby', delar: [['E 22', 'Karlskrona - Ronneby']] },
+      { till: 'Karlshamn', delar: [['E 22', 'Karlskrona - Ronneby'], ['E 22', 'Ronneby - Karlshamn']] },
+      { till: 'Brömsebro', delar: [['E 22', 'Brömsebro - Karlskrona']] },
+      { till: 'Vissefjärda', delar: [['Väg 28', 'Vissefjärda - Karlskrona']] }
+    ] },
+    karlshamn: { lan: 'blekinge', fran: 'Karlshamn', strak: [
+      { till: 'Ronneby', delar: [['E 22', 'Ronneby - Karlshamn']] },
+      { till: 'Karlskrona', delar: [['E 22', 'Ronneby - Karlshamn'], ['E 22', 'Karlskrona - Ronneby']] },
+      { till: 'Bromölla', delar: [['E 22', 'Karlshamn - Bromölla']] },
+      { till: 'Tingsryd', delar: [['Väg 29', 'Tingsryd - Karlshamn']] },
+      { till: 'Olofström', delar: [['Väg 126', 'Fridafors - Karlshamn'], ['Väg 116', 'Fridafors - Olofström']] }
+    ] },
+    kristianstad: { lan: 'skane', fran: 'Kristianstad', strak: [
+      { till: 'Hässleholm', delar: [['Väg 21', 'Kristianstad - Hässleholm']] },
+      { till: 'Bromölla', delar: [['E 22', 'Bromölla - Kristianstad']] },
+      { till: 'Hörby', delar: [['E 22', 'Kristianstad - Tollarp'], ['E 22', 'Tollarp - Hörby']] },
+      { till: 'Broby', delar: [['Väg 19', 'Broby - Kristianstad']] }
+    ] },
+    ystad: { lan: 'skane', fran: 'Ystad', strak: [
+      { till: 'Malmö', delar: [['E 65', 'Ystad Ringvägen - Svedala'], ['E 65', 'Svedala - Malmö']] },
+      { till: 'Simrishamn', delar: [['Väg 9', 'Simrishamn - Ystad']] },
+      { till: 'Tomelilla', delar: [['Väg 19', 'Tomelilla - Ystad']] },
+      { till: 'Sjöbo', delar: [['Väg 13', 'Sjöbo - Ystad']] },
+      { till: 'Trelleborg', delar: [['Väg 9', 'Ystad - Trelleborg']] }
+    ] },
+    trelleborg: { lan: 'skane', fran: 'Trelleborg', strak: [
+      { till: 'Malmö', delar: [['E 6', 'Malmö Trafikplats Petersborg - Trelleborg']] },
+      { till: 'Svedala', delar: [['Väg 108', 'Svedala - Trelleborg']] },
+      { till: 'Ystad', delar: [['Väg 9', 'Ystad - Trelleborg']] }
+    ] },
+    hassleholm: { lan: 'skane', fran: 'Hässleholm', strak: [
+      { till: 'Kristianstad', delar: [['Väg 21', 'Kristianstad - Hässleholm']] },
+      { till: 'Osby', delar: [['Väg 23', 'Osby - Hässleholm']] },
+      { till: 'Höör', delar: [['Väg 23', 'Hässleholm - Höör']] },
+      { till: 'Perstorp', delar: [['Väg 21', 'Hässleholm - Perstorp']] },
+      { till: 'Örkelljunga', delar: [['Väg 24', 'Hässleholm - Örkelljunga']] },
+      { till: 'Markaryd', delar: [['Väg 117', 'Markaryd - Hässleholm']] }
+    ] },
+    boras: { lan: 'vastra-gotaland', fran: 'Borås', strak: [
+      { till: 'Göteborg', delar: [['Väg 40', 'Borås - Bollebygd'], ['Väg 40', 'Bollebygd - Landvetter'], ['Väg 40', 'Landvetter - Kallebäcksmotet Göteborg']] },
+      { till: 'Ulricehamn', delar: [['Väg 40', 'Getared - Borås'], ['Väg 40', 'Ulricehamn - Getared']] },
+      { till: 'Kinna', delar: [['Väg 41', 'Borås - Kinna']] },
+      { till: 'Vårgårda', delar: [['Väg 42', 'Tämta - Borås'], ['Väg 42', 'Vårgårda - Tämta']] },
+      { till: 'Kila', delar: [['Väg 27', 'Borås - Kila']] }
+    ] },
+    ulricehamn: { lan: 'vastra-gotaland', fran: 'Ulricehamn', strak: [
+      { till: 'Borås', delar: [['Väg 40', 'Ulricehamn - Getared'], ['Väg 40', 'Getared - Borås']] },
+      { till: 'Bottnaryd', delar: [['Väg 40', 'Bottnaryd - Ulricehamn']] },
+      { till: 'Falköping', delar: [['Väg 46', 'Åsarp - Ulricehamn'], ['Väg 46', 'Falköping - Åsarp']] },
+      { till: 'Limmared', delar: [['Väg 157', 'Ulricehamn - Gällstad'], ['Väg 157', 'Gällstad - Limmared']] }
+    ] },
+    // Filipstads Tidning (Axel 15/12, svar från Jeanette): bara deras tre vägar, 26, 62 och 246. Rutan öppnar på stråken.
+    // &strak=filipstad, bara med &lan=varmland. Väg 26 norr om Tyfors (Dalarna) syns inte, rutan läser ett län.
+    filipstad: { lan: 'varmland', fran: 'Filipstad', flik: 'Våra vägar', forst: true, rubrik: 'Väg 26, 62 och 246 just nu', mitt: [14.168, 59.713], strak: [
+      { fran: 'Filipstad', till: 'Kristinehamn', delar: [['Väg 26', 'Filipstad - Storfors'], ['Väg 26', 'Storfors - Kristinehamn']] },
+      { fran: 'Filipstad', till: 'Storfors', delar: [['Väg 26', 'Filipstad - Storfors']] },
+      { fran: 'Filipstad', till: 'Hagfors', delar: [['Väg 246', 'Geijersholm - Filipstad'], ['Väg 246', 'Uddeholm - Geijersholm']] },
+      { fran: 'Filipstad', till: 'Tyfors', delar: [['Väg 26', 'Tyfors - Filipstad']] },
+      { fran: 'Hagfors', till: 'Karlstad', delar: [['Väg 62', 'Fastnäs - Olsätter'], ['Väg 62', 'Olsätter - Ilandamotet Karlstad']] }
+    ] },
+    // Lysekilsposten (Axel 19/11): stråken från Lysekil.
+    lysekil: { lan: 'vastra-gotaland', fran: 'Lysekil', mitt: [11.435, 58.275], strak: [
+      { till: 'Uddevalla', delar: [['Väg 161', 'Uddevalla - Lysekil']] },
+      { till: 'Munkedal', delar: [['Väg 162', 'Gläborg - Lysekil'], ['E 6', 'Munkedal - Uddevalla']] },
+      { till: 'Kungshamn', delar: [['Väg 162', 'Gläborg - Lysekil'], ['Väg 171', 'Kungshamn - Hallinden']] },
+      { till: 'Tanumshede', delar: [['Väg 162', 'Gläborg - Lysekil'], ['E 6', 'Rabbalshede - Munkedal'], ['E 6', 'Tanumshede - Rabbalshede']] },
+      { till: 'Stenungsund', delar: [['Väg 161', 'Uddevalla - Lysekil'], ['E 6', 'Uddevalla - Ljungskile'], ['E 6', 'Ljungskile - Jörlanda']] }
+    ] },
+    // Alekuriren (Axel 19/11): stråken från Älvängen. Datan har bara E 45 genom Ale, därför tre mål.
+    alvangen: { lan: 'vastra-gotaland', fran: 'Älvängen', mitt: [12.118, 57.958], strak: [
+      { till: 'Göteborg', delar: [['E 45', 'Lödöse - Lärjemotet Göteborg'], ['E 45', 'Lärjemotet Göteborg - Gullbergsmotet Göteborg']] },
+      { till: 'Lilla Edet', delar: [['E 45', 'Lödöse - Lärjemotet Göteborg'], ['E 45', 'Lilla Edet - Lödöse']] },
+      { till: 'Trollhättan', delar: [['E 45', 'Lödöse - Lärjemotet Göteborg'], ['E 45', 'Lilla Edet - Lödöse'], ['E 45', 'Trolhättan - Lilla Edet']] }
+    ] },
+    // Lidköpingsnytt.nu (Axel 19/11): stråken från Lidköping.
+    lidkoping: { lan: 'vastra-gotaland', fran: 'Lidköping', mitt: [13.157, 58.505], strak: [
+      { till: 'Skara', delar: [['Väg 49', 'Skara - Lidköping']] },
+      { till: 'Götene', delar: [['Väg 44', 'Götene - Lidköping']] },
+      { till: 'Grästorp', delar: [['Väg 44', 'Lidköping - Grästorp']] },
+      { till: 'Trollhättan', delar: [['Väg 44', 'Lidköping - Grästorp'], ['Väg 44', 'Grästorp - Trollhättan']] },
+      { till: 'Vara', delar: [['Väg 187', 'Lidköping - Long'], ['Väg 187', 'Long - Vara']] },
+      { till: 'Skövde', delar: [['Väg 49', 'Skara - Lidköping'], ['Väg 49', 'Skövde - Skara']] }
+    ] },
+    // Skillingaryd.nu (Axel 19/11): stråken från Skillingaryd.
+    skillingaryd: { lan: 'jonkoping', fran: 'Skillingaryd', mitt: [14.093, 57.431], strak: [
+      { till: 'Värnamo', delar: [['E 4', 'Skillingaryd - Värnamo']] },
+      { till: 'Jönköping', delar: [['E 4', 'Stigamo - Skillingaryd'], ['E 4', 'Jönköping - Stigamo']] },
+      { till: 'Hillerstorp', delar: [['Väg 152', 'Skillingaryd - Hillerstorp']] },
+      { till: 'Gnosjö', delar: [['Väg 152', 'Skillingaryd - Hillerstorp'], ['Väg 151', 'Hestra - Hillerstorp']] },
+      { till: 'Vrigstad', delar: [['E 4', 'Stigamo - Skillingaryd'], ['Väg 30', 'Stigamo - Vrigstad']] }
+    ] }
+  };
+  // Klickbara rader (Axel 10/11): bara med &klick=1, så rutor som redan ligger ute hos tidningar är oförändrade.
+  var KLICK = q.get('klick') === '1';
+  // Trafikverkets egna ord (PT:s sajtchef 16/11: "enligt er halkvarning ... men Trafikverket visade ingen varning"): bara med &klass=1,
+  // så rutor som redan ligger ute hos tidningar är oförändrade. Rutan säger då "halka eller vinterväglag", som länssidorna,
+  // och skriver Trafikverkets klassning under varje sträcka (text och info ur strackor.json, samma rad som på länssidan).
+  var KLASS = q.get('klass') === '1';
+  var HALKA = KLASS ? 'Halka eller vinterväglag' : 'Halka', halka = HALKA.toLowerCase();
+  var ingenKort = KLASS ? 'varken halka eller vinterväglag' : 'ingen halka', ingen = ingenKort + (KLASS ? ' rapporterat' : ' rapporterad'), INGEN = ingen.charAt(0).toUpperCase() + ingen.slice(1);
+  // Ny halkrisk och vinterväglag (Halkvakt DECISIONS #897, kort #668 steg R7): standard hos alla tidningar sedan Bengt och Axel
+  // godkände förhandsvisningen 18/11; &ny=0 visar raden Halka som förut. Ny halkrisk = sträckan har blivit hal det senaste dygnet; vinterväglag
+  // = den har varit hal längre än så. Vad som är nytt avgörs på servern (ny, ny_sedan och vinter_vecka i lan.json, sedan och ny i
+  // strackor.json). Saknas uppgifterna där, som när tiden inte gick att läsa, visar rutan raden Halka som förut.
+  var NY = q.get('ny') !== '0';
+  var ORTER = ["ale", "alingsas", "almhult", "alvdalen", "alvesta", "alvkarleby", "alvsbyn", "amal", "aneby", "ange", "angelholm", "arboga", "are", "arjang", "arjeplog", "arvidsjaur", "arvika", "asele", "askersund", "astorp", "atvidaberg", "avesta", "bastad", "bengtsfors", "berg", "bjurholm", "bjuv", "boden", "bollebygd", "bollnas", "boras", "borgholm", "borlange", "botkyrka", "boxholm", "bracke", "bromolla", "burlov", "dals-ed", "danderyd", "degerfors", "dorotea", "eda", "ekero", "eksjo", "emmaboda", "enkoping", "eskilstuna", "eslov", "essunga", "fagersta", "falkenberg", "falkoping", "falun", "fargelanda", "filipstad", "finspang", "flen", "forshaga", "gagnef", "gallivare", "gavle", "gislaved", "gnesta", "gnosjo", "goteborg", "gotene", "grastorp", "grums", "gullspang", "habo", "habo-balsta", "hagfors", "hallefors", "hallsberg", "hallstahammar", "halmstad", "hammaro", "haninge", "haparanda", "harjedalen", "harnosand", "harryda", "hassleholm", "heby", "hedemora", "helsingborg", "herrljunga", "hjo", "hofors", "hoganas", "hogsby", "hoor", "horby", "huddinge", "hudiksvall", "hultsfred", "hylte", "jarfalla", "jokkmokk", "jonkoping", "kalix", "kalmar", "karlsborg", "karlshamn", "karlskoga", "karlskrona", "karlstad", "katrineholm", "kavlinge", "kil", "kinda", "kiruna", "klippan", "knivsta", "koping", "kramfors", "kristianstad", "kristinehamn", "krokom", "kumla", "kungalv", "kungsbacka", "kungsor", "laholm", "landskrona", "laxa", "lekeberg", "leksand", "lerum", "lessebo", "lidingo", "lidkoping", "lilla-edet", "lindesberg", "linkoping", "ljungby", "ljusdal", "ljusnarsberg", "lomma", "ludvika", "lulea", "lund", "lycksele", "lysekil", "mala", "malmo", "malung-salen", "mariestad", "mark", "markaryd", "mellerud", "mjolby", "molndal", "monsteras", "mora", "morbylanga", "motala", "mullsjo", "munkedal", "munkfors", "nacka", "nassjo", "nora", "norberg", "nordanstig", "nordmaling", "norrkoping", "norrtalje", "norsjo", "nybro", "nykoping", "nykvarn", "nynashamn", "ockelbo", "ockero", "odeshog", "olofstrom", "orebro", "orkelljunga", "ornskoldsvik", "orsa", "orust", "osby", "oskarshamn", "osteraker", "ostersund", "osthammar", "ostra-goinge", "ovanaker", "overkalix", "overtornea", "oxelosund", "pajala", "partille", "perstorp", "pitea", "ragunda", "rattvik", "robertsfors", "ronneby", "saffle", "sala", "salem", "salen", "sandviken", "sater", "savsjo", "sigtuna", "simrishamn", "sjobo", "skara", "skelleftea", "skinnskatteberg", "skovde", "skurup", "smedjebacken", "soderhamn", "soderkoping", "sodertalje", "solleftea", "sollentuna", "solna", "solvesborg", "sorsele", "sotenas", "staffanstorp", "stenungsund", "stockholm", "storfors", "storuman", "strangnas", "stromstad", "stromsund", "sundbyberg", "sundsvall", "sunne", "surahammar", "svalov", "svedala", "svenljunga", "taby", "tanum", "tibro", "tidaholm", "tierp", "timra", "tingsryd", "tjorn", "tomelilla", "toreboda", "torsas", "torsby", "tranas", "tranemo", "trelleborg", "trollhattan", "trosa", "tyreso", "uddevalla", "ulricehamn", "umea", "upplands-bro", "upplands-vasby", "uppsala", "uppvidinge", "vadstena", "vaggeryd", "valdemarsvik", "vallentuna", "vanersborg", "vannas", "vansbro", "vara", "varberg", "vargarda", "varmdo", "varnamo", "vasteras", "vastervik", "vaxholm", "vaxjo", "vellinge", "vetlanda", "vilhelmina", "vimmerby", "vindeln", "vingaker", "visby", "ydre", "ystad"];
+  var VAGSIDOR = ["e18", "e20", "e22", "e4", "e6", "rv40"];
+  var slugga = function (t) { return t.toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  function klickbar(li, url, etikett) {
+    if (!KLICK || !url) return li;
+    var a = document.createElement('a'); a.className = 'rad'; a.href = url + (url.indexOf('?') < 0 ? '?' : '&') + 'utm_source=ruta&utm_medium=' + encodeURIComponent(q.get('namn') || 'halkvakt');
+    a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', etikett + ' på halkvakt.se');
+    while (li.firstChild) a.appendChild(li.firstChild);
+    li.appendChild(a); li.classList.add('klick');
+    li.addEventListener('click', function (e) { if (e.target.closest('a')) return; a.click(); });
+    return li;
+  }
+  var strakNyckel = q.get('strak') || lanSlug, PEND = STRAK[strakNyckel];
+  if (PEND && (PEND.lan || strakNyckel) !== lanSlug) PEND = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var minus = function (n) { return n.toFixed(1).replace('.', ',').replace('-', '−'); };
+  var tid = function (iso) { try { return new Date(iso).toLocaleTimeString('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  // När något hände, i svensk tid som rutans Uppdaterad: "kl. 15:21" i dag, "i går kl. 22:10" i går, annars "6 november".
+  // Med baraDag sägs dagen utan klockslag ("i går"), för sträckor som varit hala länge.
+  var dagen = function (d) { return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' }); };
+  function nar(iso, baraDag) {
+    var d = new Date(iso), nu = new Date();
+    if (!iso || isNaN(d)) return '';
+    if (dagen(d) === dagen(nu)) return baraDag ? 'i dag' : 'kl. ' + tid(iso);
+    if (dagen(d) === dagen(new Date(nu.getTime() - 86400000))) return baraDag ? 'i går' : 'i går kl. ' + tid(iso);
+    return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long' });
+  }
+  // Vägbeteckningen (Halkvakt kort #660, Bengt 15/11): E4 och väg 40, med stor bokstav bara först (forst). Tar Trafikverkets alla
+  // former ("E 4", "E4", "E 4.25", "Väg 40", "40", "Rv40", "riksväg 40", "Götaälvbron väg 570"); ett gatunamn står som det står.
+  // Nycklarna i STRAK jämförs mot datan med Trafikverkets egen form ("E 18") och ändras inte; bara det som visas går hit.
+  function vagNamn(v, forst) {
+    var s = String(v == null ? '' : v).trim(), m = /^E\s*(\d+)(?:\.\d+)?(?![\d.])/i.exec(s);
+    if (m) return 'E' + m[1];
+    m = /^(?:(?:riks|läns)?väg|rv|lv)?\s*(\d+)(?:\.\d+)?$/i.exec(s) || /(?:^|\s)väg\s+(\d+)(?!\d)/i.exec(s);
+    return m ? (forst ? 'Väg ' : 'väg ') + m[1] : s;
+  }
+  var kortVag = function (v) { return vagNamn(v, true).replace(' ', '\u00a0'); };
+  // Vägsidans adress: e4, e18 … och rv40 (adresserna ligger kvar, kort #660); andra vägar har ingen egen sida.
+  var vagSida = function (v) { var m = /^(?:E(\d+)|Väg (\d+))$/.exec(vagNamn(v, true)); return !m ? '' : m[1] ? 'e' + m[1] : 'rv' + m[2]; };
+  var plats = function (p) { return String(p || '').replace(/^\.\d+\s+/, '').replace(/ - /g, '–'); };
+  var stor = function (v) { var m = /^(E|Väg)\s*(\d+)/.exec(v.vag); return m && (m[1] === 'E' || Number(m[2]) < 100); };
+  // Samma väg en gång (kort #660): Trafikverket skriver ibland både "E 18" och "E18" i samma län. Bara listan slås ihop;
+  // pendlingens hitta() läser datan som den står.
+  var enGang = function (vagar) {
+    var ut = [], per = {};
+    vagar.forEach(function (v) {
+      var k = vagNamn(v.vag, true), x = per[k];
+      if (!x) { x = per[k] = { vag: v.vag, strackor: [], kallast: null }; ut.push(x); }
+      x.strackor = x.strackor.concat(v.strackor);
+      if (v.kallast && (!x.kallast || v.kallast.yta < x.kallast.yta)) x.kallast = v.kallast;
+    });
+    return ut;
+  };
+  var strackOrd = function (n) { return n === 1 ? ' sträcka' : ' sträckor'; };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function chips(lista, ny) {
+    // Ny halkrisk och vinterväglag (#897): varje hal sträcka på en egen rad, de nya först. Brickan är gul bara på en ny sträcka.
+    // Raden säger Trafikverkets klassning och sedan när; under den står deras varning, orsak och åtgärd, ordagrant, där de finns.
+    if (ny) {
+      var n = el('div', 'klassning');
+      lista.slice().sort(function (a, b) { return (b.ny ? 1 : 0) - (a.ny ? 1 : 0); }).forEach(function (s) {
+        var r = el('span');
+        r.appendChild(el('b', s.ny ? '' : 'staende', plats(s.plats)));
+        var ord = [s.text].concat(s.info || []).filter(Boolean).join(', ');
+        var sedan = s.ny ? 'Ny sedan ' + nar(s.ny_sedan || s.sedan) : s.sedan ? 'Hal sedan ' + (s.sedan_kand === false ? 'minst ' : '') + nar(s.sedan, true) : '';
+        r.appendChild(document.createTextNode([ord, sedan].filter(Boolean).join(' · ')));
+        var trv = (s.varning || []).concat((s.orsak || []).length ? ['Orsak: ' + s.orsak.join(', ')] : [], s.atgard || []);
+        if (trv.length) r.appendChild(el('small', '', 'Trafikverket: ' + trv.join('. ') + '.'));
+        n.appendChild(r);
+      });
+      return n;
+    }
+    if (KLASS) {
+      var k = el('div', 'klassning');
+      lista.forEach(function (s) { var r = el('span'); r.appendChild(el('b', '', plats(s.plats))); r.appendChild(document.createTextNode([s.text].concat(s.info || []).filter(Boolean).join(', '))); k.appendChild(r); });
+      return k;
+    }
+    var d = el('div', 'strackor'); lista.forEach(function (s) { d.appendChild(el('span', '', plats(s.plats))); }); return d;
+  }
+
+  // Flikarna och svepet: spåret rullar i sidled med snäpp, flikarna och prickarna följer.
+  var vyer = ['lan', 'vagar', 'pendling'];
+  if (!PEND) { $('f-pendling').hidden = true; $('v-pendling').remove(); vyer.pop(); }
+  if (PEND && PEND.flik) $('f-pendling').textContent = PEND.flik;   // stråk som inte är pendling (Åre 22/11): fliken heter som stråken
+  // Händelsefliken (Axel 19/11): vägarbeten, avstängningar, olyckor och hinder nära tidningens ort. Bara med &hand=1, så rutor som
+  // redan ligger ute hos tidningar är oförändrade. Mitten är stråkets ort (mitt i STRAK) eller &mitt=lon,lat,Ort; utan mitt gäller länet.
+  var HAND = q.get('hand') === '1';
+  var mittP = (q.get('mitt') || '').split(',');
+  var MITT = mittP.length >= 3 && mittP[0] && mittP[1] && isFinite(+mittP[0]) && isFinite(+mittP[1]) ? { lon: +mittP[0], lat: +mittP[1], namn: mittP.slice(2).join(',') }
+    : PEND && PEND.mitt ? { lon: PEND.mitt[0], lat: PEND.mitt[1], namn: PEND.fran } : null;
+  if (HAND) { $('f-hand').hidden = false; vyer.push('hand'); if (vyer.length > 3) $('flikar').classList.add('fyra'); } else { $('f-hand').remove(); $('v-hand').remove(); }
+  // Kartfliken (Axel och Bengt 14/11): bara med &karta=1, sist bland flikarna, så rutor som redan ligger ute hos tidningar är oförändrade.
+  var KARTA = q.get('karta') === '1';
+  if (KARTA) { $('f-karta').hidden = false; vyer.push('karta'); if (vyer.length > 3) $('flikar').classList.add('fyra'); } else { $('f-karta').remove(); $('v-karta').remove(); }
+  var spar = $('spar'), prickar = $('prickar');
+  vyer.forEach(function () { prickar.appendChild(el('i')); });
+  function markera(i) {
+    vyer.forEach(function (v, k) { $('f-' + v).setAttribute('aria-selected', k === i ? 'true' : 'false'); $('f-' + v).tabIndex = k === i ? 0 : -1; });
+    [].forEach.call(prickar.children, function (p, k) { p.className = k === i ? 'pa' : ''; });
+    var n = (i + 1) % vyer.length;
+    $('nasta').textContent = (n ? '' : '← ') + $('f-' + vyer[n]).textContent + (n ? ' →' : '');
+    $('nasta').onclick = function () { ga(n); };
+    if (vyer[i] === 'karta') hamtaKarta();
+    if (vyer[i] === 'hand') hamtaHand();
+  }
+  // Rulla till vyns egen kant, inte i × bredden: vid zoom och bråkdelsbredder hamnade Pendling några pixlar fel (Axel 23/10).
+  function ga(i, mjukt) { var v = $('v-' + vyer[i]); spar.scrollTo({ left: v ? v.offsetLeft - spar.offsetLeft : i * spar.clientWidth, behavior: mjukt === false ? 'instant' : 'smooth' }); markera(i); }
+  vyer.forEach(function (v, k) { $('f-' + v).addEventListener('click', function () { ga(k); }); });
+  $('flikar').addEventListener('keydown', function (e) {
+    var i = vyer.indexOf(document.activeElement.id.slice(2));
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); i = (i + (e.key === 'ArrowRight' ? 1 : vyer.length - 1)) % vyer.length; ga(i); $('f-' + vyer[i]).focus(); }
+  });
+  var rull;
+  spar.addEventListener('scroll', function () { clearTimeout(rull); rull = setTimeout(function () { markera(Math.round(spar.scrollLeft / spar.clientWidth)); }, 60); });
+  var start = vyer.indexOf(q.get('flik') || (PEND && PEND.forst ? 'pendling' : '')); if (start < 0) start = 0;
+  requestAnimationFrame(function () { ga(start, false); });
+  addEventListener('load', function () { ga(start, false); });
+  addEventListener('resize', function () { ga(Math.round(spar.scrollLeft / spar.clientWidth), false); });
+
+  if (egetNamn) {
+    $('namn').textContent = egetNamn + ' · Väglaget'; document.querySelector('.etikett svg').style.display = 'none';
+    if (q.get('rubrik') === '0') $('namn').hidden = true;   // &rubrik=0: utan överrubriken med tidningens namn, Uppdaterad står kvar (Jämtlands Tidning 10/11)
+    var k = $('kalla'); k.textContent = 'Data: Trafikverket · Teknik: '; k.className = 'teknik';
+    var h = document.createElement('a'); h.href = 'https://halkvakt.se/'; h.target = '_blank'; h.rel = 'noopener'; h.textContent = 'Halkvakt'; k.appendChild(h);
+  }
+  if (sponsor && q.get('sponsorstil') === 'band') {
+    // &sponsorstil=band: en tydligare annonsyta med färg (&sponsorfarg=hex utan #), rad (&sponsortext=) och knapp (&sponsorknapp=). Allt som text.
+    var bl = sakerLank(q.get('sponsorlank') || ''), band = document.createElement(bl ? 'a' : 'div'); band.className = 'sband';
+    if (bl) { band.href = bl; band.target = '_blank'; band.rel = 'noopener sponsored'; }
+    var fg = (q.get('sponsorfarg') || '').replace(/[^0-9a-fA-F]/g, ''); if (fg.length === 6) band.style.setProperty('--sbg', '#' + fg);
+    var lt = document.createElement('div'); lt.className = 'sl';
+    var e1 = document.createElement('small'); e1.textContent = 'Annons · Presenteras av'; lt.appendChild(e1);
+    var e2 = document.createElement('strong'); e2.textContent = sponsor; lt.appendChild(e2);
+    var stx = (q.get('sponsortext') || '').slice(0, 80); if (stx) { var e3 = document.createElement('span'); e3.className = 'st'; e3.textContent = stx; lt.appendChild(e3); }
+    band.appendChild(lt);
+    var kn = (q.get('sponsorknapp') || '').slice(0, 24); if (kn) { var e4 = document.createElement('span'); e4.className = 'sp'; e4.textContent = kn + ' →'; band.appendChild(e4); }
+    var spl = $('sponsor'); spl.parentNode.replaceChild(band, spl);
+  } else if (sponsor) {
+    var sp = $('sponsor'); sp.hidden = false; sp.appendChild(document.createTextNode('Presenteras av '));
+    var sl = sakerLank(q.get('sponsorlank') || ''), sn = document.createElement(sl ? 'a' : 'b');
+    if (sl) { sn.href = sl; sn.target = '_blank'; sn.rel = 'noopener sponsored'; sn.style.fontWeight = '600'; sn.style.color = 'var(--text)'; }
+    sn.textContent = sponsor; sp.appendChild(sn);
+  }
+
+  function visaLan(d) {
+    var l = d.lan.filter(function (x) { return x.slug === lanSlug; })[0];
+    if (!l) return;
+    $('lan-rubrik').textContent = 'Väglaget i ' + l.kort + ' just nu';
+    LANKORT = l.kort; if (H.d) ritaHand();
+    var rad = function (id, text, varm) { $(id).textContent = text; $(id).className = 'lage' + (varm ? ' halt' : ''); };
+    // Ny halkrisk och vinterväglag (#897): raden Halka blir två, gult står bara på det nya, och Under noll och Kallast är neutrala.
+    // Gäller bara när lan.json bär talet ny; annars ritas raden Halka som förut.
+    var nyData = NY && typeof l.ny === 'number', lista = document.querySelector('.lan-lista'), rv = $('r-vinter');
+    if (nyData && !rv) {
+      rv = el('li'); rv.id = 'r-vinter'; rv.appendChild(el('span', 'vag', 'Vinterväglag'));
+      var tv = el('span', 'lage', '–'); tv.id = 't-vinter'; rv.appendChild(tv);
+      lista.insertBefore(rv, lista.children[1]);
+    }
+    if (rv) rv.hidden = !nyData;
+    lista.classList.toggle('ny', nyData);
+    lista.querySelector('.vag').textContent = nyData ? 'Ny halkrisk' : KLASS ? 'Väglag' : 'Halka';
+    var vinter = nyData ? l.halt - l.ny : 0, stationer = function (n) { return n + (n === 1 ? ' vägväderstation visar' : ' vägväderstationer visar') + ' vägbana under noll.'; };
+    if (nyData) {
+      rad('t-halt', l.ny ? 'På ' + l.ny + ' vägavsnitt' + (l.ny_sedan ? ' sedan ' + nar(l.ny_sedan) : '') : 'Ingen det senaste dygnet', l.ny);
+      rad('t-vinter', vinter ? 'På ' + vinter + ' av ' + l.vagavsnitt + ' vägavsnitt' + (l.vinter_vecka * 2 > vinter ? ', de flesta sedan över en vecka' : l.vinter_vecka ? ', ' + l.vinter_vecka + ' sedan över en vecka' : '') : 'Inget just nu', false);
+    } else rad('t-halt', l.halt ? HALKA + ' på ' + l.halt + ' av ' + l.vagavsnitt + ' vägavsnitt' : INGEN, l.halt);
+    rad('t-kalla', l.kalla ? l.kalla + (l.kalla === 1 ? ' vägväderstation' : ' vägväderstationer') : 'Ingen vägväderstation', !nyData && l.kalla);
+    rad('t-kallast', l.kallast ? minus(l.kallast.yta) + ' °C vid ' + l.kallast.namn : 'Alla stationer över noll', !nyData && l.kallast && l.kallast.yta < 0);
+    rad('t-olyckor', l.olyckor ? l.olyckor + (l.olyckor === 1 ? ' olycka eller hinder pågår' : ' olyckor eller hinder pågår') : 'Inga pågående', false);
+    var t = nyData ? (l.ny ? 'Ny halkrisk: ' + l.ny + ' av länets ' + l.vagavsnitt + ' vägavsnitt har blivit hala det senaste dygnet.' + (vinter ? ' Vinterväglag: ' + vinter + ' har varit hala längre än så.' : '')
+        : vinter ? 'Ingen ny halkrisk det senaste dygnet. Vinterväglag: ' + vinter + ' av länets ' + l.vagavsnitt + ' vägavsnitt har varit hala längre än ett dygn.'
+        : l.kalla ? 'Ingen halkrisk rapporterad, men ' + stationer(l.kalla) : 'Ingen halkrisk rapporterad och ingen vägväderstation under noll just nu.')
+      : l.halt ? l.halt + ' av länets ' + l.vagavsnitt + ' vägavsnitt har ' + halka + ' i Trafikverkets rapport.'
+      : l.kalla ? INGEN + ', men ' + l.kalla + (l.kalla === 1 ? ' vägväderstation visar' : ' vägväderstationer visar') + ' vägbana under noll.'
+      : INGEN + ' och ingen vägväderstation under noll just nu.';
+    if (l.olyckor) t += ' ' + l.olyckor + (l.olyckor === 1 ? ' olycka eller hinder pågår.' : ' olyckor eller hinder pågår.');
+    $('lan-text').textContent = t;
+    if (KLICK && !visaLan.klar) { visaLan.klar = true; [].forEach.call(document.querySelectorAll('.lan-lista li'), function (li) { klickbar(li, BAS + 'lan/' + l.slug + '/', 'Läget i ' + l.kort); }); }
+    $('lank').href = BAS + 'lan/' + l.slug + '/'; $('lank').textContent = 'Läget i ' + l.kort + ' på halkvakt.se';
+    if (egenLank) { $('lank').href = egenLank; $('lank').target = '_top'; $('lank').textContent = (q.get('lanktext') || 'Mer om trafiken').slice(0, 40); }
+    else { $('lank').target = '_blank'; }   // halkvakt.se i ny flik: läsaren ska aldrig lämna tidningens artikel för oss
+    $('tid').textContent = 'Uppdaterad ' + tid(d.generated_at);
+    K.lan = l;
+  }
+
+  function visaVagar(d) {
+    var l = d.lan.filter(function (x) { return x.slug === lanSlug; })[0];
+    if (!l) return;
+    $('vagar-rubrik').textContent = l.kort + 's stora vägar just nu';
+    // Ny halkrisk och vinterväglag (#897): gäller när strackor.json bär tiden på länets hala sträckor. Utan den ritas listan som förut.
+    var hala = [].concat.apply([], l.vagar.map(function (v) { return v.strackor; })).filter(function (s) { return s.halt; });
+    var nyData = NY && (!hala.length || hala.some(function (s) { return !!s.sedan; }));
+    // Vad en väg eller ett stråk säger: det nya först och i gult, vinterväglag neutralt. `liten` = mitt i en mening (stråken).
+    var nyText = function (halt, alla, liten) {
+      var nya = halt.filter(function (s) { return s.ny; }).length, vint = halt.length - nya, av = ' av ' + alla + strackOrd(alla);
+      var t = nya && vint ? 'Ny halkrisk på ' + nya + ', vinterväglag på ' + vint + av : nya ? 'Ny halkrisk på ' + nya + av : vint ? 'Vinterväglag på ' + vint + av : 'Ingen halkrisk rapporterad';
+      return { nya: nya, vint: vint, text: liten ? t.charAt(0).toLowerCase() + t.slice(1) : t };
+    };
+    var nySumma = function (nNy, nVint, av, var_) {
+      return nNy ? 'Trafikverket rapporterar ny halkrisk på ' + nNy + ' ' + av + '.' + (nVint ? ' Vinterväglag på ' + nVint + '.' : '')
+        : nVint ? 'Ingen ny halkrisk det senaste dygnet. Vinterväglag på ' + nVint + ' ' + av + '.'
+        : 'Trafikverket rapporterar ingen halkrisk ' + var_ + ' just nu.';
+    };
+    var lista = $('vagar-lista'), n = 0, nHalt = 0, nNy = 0, nVint = 0; lista.textContent = '';
+    enGang(l.vagar).filter(stor).forEach(function (v) {
+      var halt = v.strackor.filter(function (s) { return s.halt; }); n++; if (halt.length) nHalt++;
+      var nt = nyData ? nyText(halt, v.strackor.length) : null; if (nt) { if (nt.nya) nNy++; if (nt.vint) nVint++; }
+      var li = el('li');
+      li.appendChild(el('span', 'vag', kortVag(v.vag)));
+      li.appendChild(nt ? el('span', 'lage' + (nt.nya ? ' halt' : ''), nt.text)
+        : el('span', 'lage' + (halt.length ? ' halt' : ''), halt.length ? HALKA + ' på ' + halt.length + ' av ' + v.strackor.length + strackOrd(v.strackor.length) : INGEN));
+      if (v.kallast) li.appendChild(el('span', 'sub', 'Kallast vid vägen: ' + minus(v.kallast.yta) + ' °C vid ' + v.kallast.namn));
+      if (halt.length) li.appendChild(chips(halt, nyData));
+      var vs = vagSida(v.vag);
+      klickbar(li, BAS + (VAGSIDOR.indexOf(vs) >= 0 ? 'vag/' + vs + '/' : 'lan/' + l.slug + '/'), kortVag(v.vag) + ' i ' + l.kort);
+      lista.appendChild(li);
+    });
+    $('vagar-text').textContent = nyData ? nySumma(nNy, nVint, 'av länets ' + n + ' stora vägar', 'på länets stora vägar')
+      : nHalt ? 'Trafikverket rapporterar ' + halka + ' på ' + nHalt + ' av länets ' + n + ' stora vägar.' : 'Trafikverket rapporterar ' + ingenKort + ' på länets stora vägar just nu.';
+
+    var p = PEND;
+    if (!p) return;
+    $('pendling-rubrik').textContent = p.rubrik || 'Pendlarvägarna från ' + p.fran + ' just nu';
+    var hitta = function (vag, plats) { var x = l.vagar.filter(function (y) { return y.vag === vag; })[0]; return x ? x.strackor.filter(function (s) { return s.plats === plats; })[0] : null; };
+    var pl = $('pendling-lista'), m = 0, mHalt = 0, mNy = 0, mVint = 0; pl.textContent = '';
+    p.strak.forEach(function (s) {
+      var delar = s.delar.map(function (x) { return hitta(x[0], x[1]); }).filter(Boolean);
+      if (!delar.length) return;
+      var halt = delar.filter(function (x) { return x.halt; }); m++; if (halt.length) mHalt++;
+      var nt = nyData ? nyText(halt, delar.length, true) : null; if (nt) { if (nt.nya) mNy++; if (nt.vint) mVint++; }
+      var vagar = []; s.delar.forEach(function (x) { var k = vagNamn(x[0]); if (vagar.indexOf(k) < 0) vagar.push(k); });
+      var li = el('li');
+      // Flera vägar (Väg 136/väg 137, E18/väg 61) bryts efter snedstrecket, aldrig inne i ett vägnamn, så de ryms i kolumnen.
+      // Stor bokstav bara på den första (kort #660).
+      li.appendChild(el('span', 'vag', vagar.map(function (x, i) { return (i ? x : x.charAt(0).toUpperCase() + x.slice(1)).replace(' ', '\u00a0'); }).join('/\u200b')));
+      li.appendChild(nt ? el('span', 'lage' + (nt.nya ? ' halt' : ''), (s.fran || p.fran) + '–' + s.till + ': ' + nt.text)
+        : el('span', 'lage' + (halt.length ? ' halt' : ''), (s.fran || p.fran) + '–' + s.till + ': ' + (halt.length ? halka + ' på ' + halt.length + ' av ' + delar.length + strackOrd(delar.length) : ingen)));
+      if (halt.length) li.appendChild(chips(halt, nyData));
+      var mal = [s.till, s.fran || p.fran].map(slugga).filter(function (o) { return ORTER.indexOf(o) >= 0; })[0];
+      klickbar(li, BAS + (mal ? 'ort/' + mal + '/' : 'lan/' + l.slug + '/'), (s.fran || p.fran) + '–' + s.till);
+      pl.appendChild(li);
+    });
+    $('pendling-text').textContent = nyData ? nySumma(mNy, mVint, 'av ' + m + ' stråk', 'på stråken')
+      : mHalt ? 'Trafikverket rapporterar ' + halka + ' på ' + mHalt + ' av ' + m + ' stråk.' : 'Trafikverket rapporterar ' + ingenKort + ' på stråken just nu.';
+  }
+
+  // Händelserna (Axel 19/11): vägarbeten, hinder och omledningar ur data/handelser.json, som verktyg/handelser.py skriver en gång i
+  // timmen ur appens rapportfil (samma urval och sammanslagning som appens Favoriter, Halkvakt DECISIONS #617), och olyckorna ur
+  // data/olyckor.geojson, som skrivs var tionde minut. Allt hämtas från halkvakt.se, som resten av rutan. Händelsefilen gäller hela
+  // landet och hämtas därför först när fliken visas, som kartan. Texten är Trafikverkets egen.
+  var HAND_KM = 30, HAND_RADER = 5, HAND_GAMMAL_MIN = 150;
+  // Trafikverkets SeverityCode är 1, 2, 4 och 5 i praktiken; 3 har aldrig förekommit (Halkvakt CLAUDE.md).
+  var PAVERKAN = { 5: 'Mycket stor påverkan', 4: 'Stor påverkan', 2: 'Liten påverkan', 1: 'Ingen påverkan' };
+  var H = { d: null, olyckor: null, lan: null, hamtad: 0, pagar: false }, LANKORT = '';
+  function hamtaHand(tvinga) {
+    if (!HAND || H.pagar || (!tvinga && H.d && Date.now() - H.hamtad < 5 * 60 * 1000)) return;
+    H.pagar = true;
+    var json = function (u, tom) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { if (tom === undefined) throw e; return tom; }); };
+    Promise.all([json('data/handelser.json'), json('data/olyckor.geojson', { features: [] }), MITT || H.lan ? null : json('assets/lan.geojson')])
+      .then(function (r) { H.d = r[0]; H.olyckor = r[1]; if (r[2]) H.lan = r[2]; H.hamtad = Date.now(); H.pagar = false; ritaHand(); })
+      .catch(function () { H.pagar = false; if (!H.d) $('hand-text').textContent = 'Händelserna kunde inte hämtas. Se läget på halkvakt.se.'; });
+  }
+  function ritaHand() {
+    var d = H.d, lista = $('hand-lista'); if (!d || !d.poster || !lista) return;
+    var nu = Date.now(), var_ = MITT ? 'inom ' + HAND_KM + ' km från ' + MITT.namn : 'i ' + (LANKORT || 'länet');
+    $('hand-rubrik').textContent = 'Händelser ' + (MITT ? 'runt ' + MITT.namn : 'i ' + (LANKORT || 'länet')) + ' just nu';
+    lista.textContent = '';
+    // En fil som inte skrivits på två timmar visas inte som läget just nu.
+    if (!(nu - Date.parse(d.generated_at) < HAND_GAMMAL_MIN * 60000)) { $('hand-text').textContent = 'Händelserna kunde inte uppdateras. Se läget på halkvakt.se.'; return; }
+    var km = function (p) { var r = Math.PI / 180, x = (p[0] - MITT.lon) * r * Math.cos((p[1] + MITT.lat) / 2 * r), y = (p[1] - MITT.lat) * r; return Math.sqrt(x * x + y * y) * 6371; };
+    var omr = !MITT && H.lan ? H.lan.features.filter(function (f) { return f.properties.slug === lanSlug; })[0] : null;
+    var ringar = omr ? (omr.geometry.type === 'MultiPolygon' ? [].concat.apply([], omr.geometry.coordinates) : omr.geometry.coordinates) : [];
+    var ilan = function (p) { var inne = false; ringar.forEach(function (r) { for (var i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) inne = !inne; }); return inne; };
+    var farsk = function (x, dygn) { return x.start && nu - Date.parse(x.start) < dygn * 86400000; };
+    // Överst det som stoppar trafiken nu: olyckor, färska hinder, sedan avstängningar och mycket stor påverkan, sedan veckans nya
+    // arbeten. Nio av tio vägarbeten varar över en månad (Halkvakt DECISIONS #420), så de långa står sist.
+    var rang = function (x) { return x.slag === 'olycka' ? 0 : x.slag === 'hinder' && farsk(x, 2) ? 1 : x.sev === 5 || x.rubrik === 'Avstängning' ? 2 : farsk(x, 7) ? 3 : 4; };
+    var sedda = {}, idag = new Date(nu).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+    // Rapportfilen kortar Trafikverkets text till 100 tecken; en kortad text får tre punkter.
+    var text = function (x) { var t = x.t || x.rubrik; return t.length >= 100 ? t.replace(/[\s,.]+\S*$/, '') + ' …' : t; };
+    // Olyckorna i samma form som händelsefilens poster. Bara Sveriges: filen bär Finlands också, för kartan.
+    var olyckor = ((H.olyckor || {}).features || []).filter(function (f) { return f.properties.land === 'SE' && f.geometry && f.geometry.type === 'Point'; })
+      .map(function (f) { var e = f.properties; return { slag: 'olycka', rubrik: e.typ || 'Olycka', t: e.msg, p: f.geometry.coordinates, vag: e.road, start: e.start, allvar: e.allvar }; });
+    var alla = olyckor.concat(d.poster).filter(function (x) {
+      if (!x.p || !(MITT ? km(x.p) <= HAND_KM : ilan(x.p))) return false;
+      if (x.slut && x.slut !== 'tv' && x.slut < idag) return false;   // slutade i går eller tidigare; filen bär dagen, inte klockslaget
+      // Samma händelse en gång: samma väg, samma text och samma plats på en kilometer när. Olyckan står före sin avstängning.
+      var k = [x.vag, x.t || x.rubrik, x.p[0].toFixed(2), x.p[1].toFixed(2)].join('|'); if (sedda[k]) return false; sedda[k] = 1; return true;
+    }).sort(function (a, b) { return rang(a) - rang(b) || (b.sev || 0) - (a.sev || 0) || (Date.parse(b.start) || 0) - (Date.parse(a.start) || 0); });
+    var datum = function (iso) {
+      var t = new Date(iso); if (!iso || isNaN(t)) return '';
+      if (iso.length > 10 && nu - t < 2 * 86400000) return nar(iso);
+      return t.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long' }) + (t.getFullYear() !== new Date(nu).getFullYear() ? ' ' + t.getFullYear() : '');
+    };
+    alla.slice(0, HAND_RADER).forEach(function (x) {
+      var li = el('li'), varm = rang(x) < 3, k = el('div', 'klassning'), r = el('span');
+      li.appendChild(el('span', 'vag', x.vag ? kortVag(x.vag) : ''));
+      li.appendChild(el('span', 'lage' + (varm ? ' halt' : ''), text(x)));
+      r.appendChild(el('b', varm ? '' : 'staende', x.rubrik));
+      r.appendChild(document.createTextNode([x.allvar || PAVERKAN[x.sev], x.korfalt ? (x.korfalt === 1 ? 'ett körfält avstängt' : x.korfalt + ' körfält avstängda') : '', x.grans ? x.grans + ' km/h' : ''].filter(Boolean).join(', ')));
+      var tider = [x.start ? 'sedan ' + datum(x.start) : '', x.slut === 'tv' ? 'tills vidare' : x.slut ? 'till ' + datum(x.slut) : ''].filter(Boolean).join(', ');
+      if (tider) r.appendChild(el('small', '', 'Trafikverket: ' + tider + '.'));
+      k.appendChild(r); li.appendChild(k);
+      klickbar(li, BAS + 'lan/' + lanSlug + '/', x.t || x.rubrik);
+      lista.appendChild(li);
+    });
+    var n = alla.length;
+    $('hand-text').textContent = !n ? 'Trafikverket rapporterar inga olyckor, hinder eller vägarbeten ' + var_ + ' just nu.'
+      : 'Trafikverket rapporterar ' + n + (n === 1 ? ' händelse ' : ' händelser ') + var_ + '.' + (n > HAND_RADER ? ' Olyckor, avstängningar och nya arbeten visas först.' : '');
+  }
+
+  // Kartan hämtas först när fliken visas: väglagets geometri för hela landet är tung, och de flesta läsare stannar på första fliken.
+  var K = { lan: null, d: null, hamtad: 0, pagar: false };
+  function hamtaKarta(tvinga) {
+    if (!KARTA || K.pagar || (!tvinga && K.d && Date.now() - K.hamtad < 5 * 60 * 1000)) return;
+    K.pagar = true;
+    var json = function (u, tom) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { if (tom === undefined) throw e; return tom; }); };
+    var inga = { features: [] };
+    Promise.all([json('assets/lan.geojson'), json('data/vaglag.geojson'), json('data/kandidat.geojson', inga), json('data/meta.json', null), json('assets/ruta-orter.json', {})])
+      .then(function (r) { K.d = { lan: r[0], vaglag: r[1], kandidat: r[2], meta: r[3], orter: r[4] }; K.hamtad = Date.now(); K.pagar = false; ritaKarta(); })
+      .catch(function () { K.pagar = false; if (!K.d) $('karta-vantar').textContent = 'Kartan kunde inte hämtas. Öppna den på halkvakt.se.'; });
+  }
+  var SVG = 'http://www.w3.org/2000/svg';
+  function sv(tag, attr, text) { var e = document.createElementNS(SVG, tag); for (var k in attr) e.setAttribute(k, attr[k]); if (text != null) e.textContent = text; return e; }
+  function ritaKarta() {
+    var d = K.d, lank = $('karta-lank'); if (!d || !lank) return;
+    var omr = d.lan.features.filter(function (f) { return f.properties.slug === lanSlug; })[0]; if (!omr) return;
+    var kod = omr.properties.kod, w = lank.clientWidth, h = lank.clientHeight; if (!w || !h) return;
+    var ringar = omr.geometry.type === 'MultiPolygon' ? [].concat.apply([], omr.geometry.coordinates) : omr.geometry.coordinates;
+    var x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+    ringar.forEach(function (r) { r.forEach(function (c) { if (c[0] < x0) x0 = c[0]; if (c[0] > x1) x1 = c[0]; if (c[1] < y0) y0 = c[1]; if (c[1] > y1) y1 = c[1]; }); });
+    // Rak projektion med longituden hoptryckt efter länets mittbredd: räcker för ett län, och norr är uppåt.
+    var kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), bw = (x1 - x0) * kx, bh = y1 - y0, marg = 8;
+    var s = Math.min((w - 2 * marg) / bw, (h - 2 * marg) / bh), ox = (w - bw * s) / 2, oy = (h - bh * s) / 2;
+    var P = function (c) { return [(c[0] - x0) * kx * s + ox, (y1 - c[1]) * s + oy]; };
+    var bana = function (linjer, slut) { return linjer.map(function (l) { return 'M' + l.map(function (c) { var p = P(c); return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + (slut ? 'Z' : ''); }).join(''); };
+    var linjer = function (f) { return f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates]; };
+    var svg = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img' });
+    svg.appendChild(sv('path', { 'class': 'lansyta', d: bana(ringar, true), 'fill-rule': 'evenodd' }));
+    var egna = d.vaglag.features.filter(function (f) { return f.properties.lan === kod && f.geometry; }), iLanet = {};
+    egna.forEach(function (f) { iLanet[f.properties.segment_id] = true; });
+    var hala = egna.filter(function (f) { return f.properties.code > 1; });   // samma regel som kartan: allt utom Normalt är gult
+    var samla = function (lista) { return [].concat.apply([], lista.map(linjer)); };
+    svg.appendChild(sv('path', { 'class': 'vagnat', d: bana(samla(egna)) }));
+    // Prognos (DECISIONS #819): visas av sig själv, streckad, och tom när brytaren är av (#578). Modellerat, inte uppmätt.
+    var prognos = d.meta && d.meta.kandidat && d.meta.kandidat.pa === false ? [] : d.kandidat.features.filter(function (f) { return iLanet[f.properties.segment_id] && f.geometry; });
+    if (hala.length) { svg.appendChild(sv('path', { 'class': 'halt-kant', d: bana(samla(hala)) })); svg.appendChild(sv('path', { 'class': 'halt', d: bana(samla(hala)) })); }
+    if (prognos.length) svg.appendChild(sv('path', { 'class': 'prognos', d: bana(samla(prognos)) }));
+    // Orterna: störst först, och en ort hoppas över om namnet skulle hamna på ett annat eller utanför bilden.
+    var tagna = [];
+    (d.orter[lanSlug] || []).forEach(function (o) {
+      var p = P([o[1], o[2]]), bredd = o[0].length * 6.4 + 4, vanster = p[0] + 7 + bredd > w - 2;
+      var ruta = { x: vanster ? p[0] - 7 - bredd : p[0] - 4, y: p[1] - 9, w: bredd + 11, h: 18 };
+      if (ruta.x < 0 || ruta.y < 0 || ruta.y + ruta.h > h) return;
+      if (tagna.some(function (t) { return ruta.x < t.x + t.w && t.x < ruta.x + ruta.w && ruta.y < t.y + t.h && t.y < ruta.y + ruta.h; })) return;
+      tagna.push(ruta);
+      var g = sv('g', { 'class': 'ort' });
+      g.appendChild(sv('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3 }));
+      g.appendChild(sv('text', { x: (p[0] + (vanster ? -7 : 7)).toFixed(1), y: (p[1] + 4).toFixed(1), 'text-anchor': vanster ? 'end' : 'start' }, o[0]));
+      svg.appendChild(g);
+    });
+    var l = K.lan, kort = l ? l.kort : omr.properties.namn;
+    var summa = hala.length ? 'Halka på ' + hala.length + ' av ' + egna.length + ' vägavsnitt' : 'Ingen halka rapporterad';
+    svg.appendChild(sv('title', {}, 'Karta över ' + kort + '. ' + summa + '.'));
+    var gammal = lank.querySelector('svg'); if (gammal) gammal.remove();
+    var v = $('karta-vantar'); if (v) v.remove();
+    lank.insertBefore(svg, lank.firstChild);
+    $('karta-rubrik').textContent = 'Halkan i ' + kort + ' på kartan just nu';
+    lank.href = BAS + 'karta.html?lan=' + lanSlug + '&utm_source=ruta&utm_medium=' + encodeURIComponent(q.get('namn') || 'halkvakt');
+    $('karta-oppna').href = lank.href;
+    lank.setAttribute('aria-label', 'Öppna kartan över ' + kort + ' på halkvakt.se. ' + summa + '.');
+    var f = $('karta-forklaring'); f.textContent = '';
+    var post = function (cls, fet, text) { var sp = el('span'); sp.appendChild(el('i', cls)); if (fet) sp.appendChild(el('b', '', fet)); if (text) sp.appendChild(document.createTextNode(text)); f.appendChild(sp); };
+    if (hala.length) post('h', 'Halka', ' på ' + hala.length + ' av ' + egna.length + ' vägavsnitt');
+    else post('', 'Ingen halka rapporterad', ' på länets ' + egna.length + ' vägavsnitt');
+    if (prognos.length) post('p', '', 'Prognos ur data från MET Norway');   // CC BY 4.0: källan där prognosen syns (DECISIONS #898)
+  }
+  if (KARTA) addEventListener('resize', function () { clearTimeout(ritaKarta.t); ritaKarta.t = setTimeout(ritaKarta, 120); });
+
+  var visat = false;
+  function hamta() {
+    var json = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    json('data/lan.json').then(function (d) { visat = true; visaLan(d); }).catch(function () {
+      if (visat) return; $('tid').textContent = 'Läget kunde inte hämtas'; $('lan-text').textContent = 'Se läget direkt på halkvakt.se. Uppdateras var 30:e minut.';
+    });
+    json('data/strackor.json').then(visaVagar).catch(function () {});
+    if (K.d) hamtaKarta(true);   // kartan följer samma takt som listorna när den väl har visats
+    if (H.d) hamtaHand(true);
+  }
+  hamta();
+  setInterval(function () { if (!document.hidden) hamta(); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) hamta(); });
+})();
+</script>
+</body>
+</html>
