@@ -186,7 +186,7 @@ html.gsap .in{opacity:0}
       <div class="hopp in" data-in><a class="f" href="#tre">Se hur vi kan samarbeta</a><a href="#egen-app">Egen app</a><a href="#annonser">Annonser</a><a href="#utskick">Utskick</a></div>
     </div>
     <div class="telplats">
-      <div class="tel in" data-in id="hero-tel"><div class="skarm kartskarm" style="--s:.74">
+      <div class="tel in" data-in id="hero-tel"><div class="skarm kartskarm">
         <svg class="kartbild" viewBox="0 0 390 844" aria-hidden="true">
           <rect width="390" height="844" fill="#E8EDE4"/>
           <path d="M0 0 H110 C 90 180, 140 400, 66 600 C 36 680, 28 760, 40 844 H0 Z" fill="#C9DFEE"/>
@@ -546,6 +546,7 @@ html:not(.gsap) .turkort{opacity:1}
 .sajt .in2{padding:26px 28px;display:grid;gap:18px}
 .sajt .nav{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--mono);letter-spacing:.12em}
 .sajt .nav span{display:flex;gap:9px;align-items:center}
+@media(max-width:600px){.sajt .nav span+span{display:none}.sajt .in2{padding:20px 18px}}
 .sajt .nav small{font:500 13px var(--sans);letter-spacing:0;color:#A9B5BB}
 .sajt h4{margin:0;font:600 clamp(26px,3vw,38px)/1.05 var(--sans);letter-spacing:-.025em}
 .sajt p{color:#A9B5BB;font-size:15px;line-height:1.5}
@@ -799,8 +800,9 @@ footer{padding-block:40px 64px;background:var(--navy);color:rgba(255,255,255,.55
     gsap.fromTo('#fara',{scale:0,transformOrigin:'236px 300px'},{scale:1,duration:.5,ease:'power3.out',delay:2.3});
     gsap.timeline({delay:2.8}).fromTo('#hero-banner',{y:-150,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out'}).fromTo('#hero-stapel',{scaleX:1},{scaleX:0,duration:8,ease:'none'},'<.3');
 
-    gsap.set('.reveal',{opacity:0,y:28});
-    ScrollTrigger.batch('.reveal',{start:'top 88%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08,overwrite:true})});
+    const smal=matchMedia('(max-width:900px)').matches;
+    if(!smal){gsap.set('.reveal',{opacity:0,y:28});
+    ScrollTrigger.batch('.reveal',{start:'top 88%',once:true,onEnter:els=>gsap.to(els,{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08,overwrite:true})});}
 
     const lager=tt.querySelectorAll('.skarm'),steg=document.querySelectorAll('.tursteg');let akt=-1;
     const hemN=document.getElementById('hem-notis'),gulS=document.getElementById('gul-stapel');
@@ -809,8 +811,9 @@ footer{padding-block:40px 64px;background:var(--navy);color:rgba(255,255,255,.55
       if(i===0)gsap.fromTo(hemN,{y:-140,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',delay:.4});
       if(i===4)gsap.fromTo(gulS,{scaleX:1},{scaleX:0,duration:8,ease:'none'});
       steg.forEach((el,j)=>el.classList.toggle('aktiv',j===i));};
-    steg.forEach((st,i)=>ScrollTrigger.create({trigger:st,start:'top 60%',end:'bottom 60%',onEnter:()=>ga(i),onEnterBack:()=>ga(i)}));
-    ga(0);
+    if(!smal){steg.forEach((st,i)=>ScrollTrigger.create({trigger:st,start:'top 60%',end:'bottom 60%',onEnter:()=>ga(i),onEnterBack:()=>ga(i)}));ga(0);}
+    else{ga(0);const tips=document.querySelector('.turtel .not');if(tips)tips.textContent='Skärmarna byts av sig själva';
+      let tid=null;ScrollTrigger.create({trigger:tt,start:'top 90%',end:'bottom 10%',onToggle:e=>{clearInterval(tid);if(e.isActive)tid=setInterval(()=>ga((akt+1)%lager.length),3200)}});}
 
     ScrollTrigger.create({trigger:'#tidsl',start:'top 80%',once:true,onEnter:()=>gsap.to('#tidsl .linje',{scaleX:1,duration:1.6,ease:'power2.inOut'})});
     gsap.utils.toArray('.klass .spar i').forEach(el=>{gsap.from(el,{scaleX:0,duration:1.2,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
