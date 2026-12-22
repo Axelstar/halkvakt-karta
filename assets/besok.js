@@ -165,3 +165,40 @@
     }
   } catch (e) {}
 })();
+
+/* Nyheten om viltsidorna (Halkvakt kort #687): en ruta som besökaren stänger för att komma vidare, på alla sidor med sajtens meny
+   (Bengt 21/12 2026), oavsett var besökaren kommer in. Den är borta 14 dagar efter publiceringen.
+   Undantag: viltsidorna själva, och integritet, ansvar, support och 404. Förslagssidorna till tidningar och verkstäder har ingen
+   sådan meny, och en sida som visas inbäddad i en annan får aldrig rutan.
+   Sajten sparar ingenting i webbläsaren (integritetspolicyn), så rutan kan inte minnas att den är stängd. Den visas därför bara när
+   besökaren kommer in utifrån, aldrig vid klick inom sajten, omladdning eller bakåt. */
+(function () {
+  try {
+    var BORTA = Date.parse("2027-01-05T00:00:00");   // besökarens egen midnatt
+    if (!(Date.now() < BORTA) || window.top !== window || !window.HTMLDialogElement) return;
+    if (!document.querySelector("header.topp") || /^\/(vilt\/|(integritet|ansvar|support)\.html)/.test(location.pathname) || /^Sidan finns inte/.test(document.title)) return;
+    if (document.referrer && new URL(document.referrer).hostname === location.hostname) return;
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type !== "navigate") return;
+    var st = document.createElement("style"), sans = "var(--sans,inherit)", mono = "var(--mono,monospace)";
+    st.textContent = ".hvnytt{box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;margin:auto;padding:26px 24px 24px;border-radius:20px;" +
+      "background:#10171A;color:#E9EFF2;border:1px solid #FFC94A;box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:" + sans + "}" +
+      ".hvnytt:focus{outline:none}.hvnytt::backdrop{background:rgba(4,7,9,.8)}.hvnytt .e{font:500 12px " + mono + ";letter-spacing:.14em;text-transform:uppercase;color:#FFC94A;margin:0 40px 12px 0}" +
+      ".hvnytt h2{font-family:inherit;font-size:26px;line-height:1.18;letter-spacing:-.02em;font-weight:600;margin:0 0 10px;color:#E9EFF2;text-wrap:balance}.hvnytt p.t{font-size:16px;line-height:1.5;color:#B7C4CB;margin:0 0 20px}" +
+      ".hvnytt .k{display:grid;gap:10px}.hvnytt .k a,.hvnytt .k button{font:600 16px/1.2 " + sans + ";border-radius:28px;padding:15px 20px;text-align:center;text-decoration:none;cursor:pointer}" +
+      ".hvnytt .k a{background:#FFC94A;color:#080B0D}.hvnytt .k button{background:none;color:#E9EFF2;border:1px solid #3A474E}" +
+      ".hvnytt .x{position:absolute;top:10px;right:10px;width:44px;height:44px;background:none;border:0;color:#B7C4CB;font-size:28px;line-height:1;cursor:pointer}" +
+      ".hvnytt a:focus-visible,.hvnytt button:focus-visible{outline:2px solid #FFC94A;outline-offset:3px}";
+    var d = document.createElement("dialog");
+    d.className = "hvnytt"; d.setAttribute("aria-labelledby", "hvnytt-r"); d.tabIndex = -1;
+    d.innerHTML = '<button type="button" class="x" aria-label="Stäng">×</button><p class="e">Nytt på Halkvakt</p>' +
+      '<h2 id="hvnytt-r">När och var sker viltolyckorna där du kör?</h2>' +
+      '<p class="t">Varje kommun har fått en egen sida med timmarna då det sker flest viltolyckor, en karta över vägarna och vad du gör om du kör på ett djur.</p>' +
+      '<div class="k"><a href="/vilt/?r=nytt-ruta">Se viltolyckorna</a><button type="button">Fortsätt till sidan</button></div>';
+    document.head.appendChild(st); document.body.appendChild(d);
+    // Länken stänger också: annars ligger rutan kvar öppen när besökaren går bakåt.
+    [].forEach.call(d.querySelectorAll("a,button"), function (b) { b.addEventListener("click", function () { d.close(); }); });
+    d.addEventListener("close", function () { d.remove(); st.remove(); });
+    d.showModal(); d.focus();
+  } catch (e) {}
+})();

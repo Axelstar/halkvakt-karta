@@ -38,7 +38,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gul); outline-o
 .meny a:hover, .meny a[aria-current="page"] { color: var(--text); }
 /* Mobil och smal skärm: menyn blir en andra rad i toppen, svepbar om länkarna inte får plats.
    Samma markup på alla sidor (även läns- och vägsidorna), så det här räcker för hela sajten. */
-@media (max-width: 860px) {
+@media (max-width: 1120px) {
   .topp .wrap { flex-wrap: wrap; min-height: 0; padding-top: calc(10px + env(safe-area-inset-top, 0px)); row-gap: 4px; }
   .meny { order: 3; flex: 1 0 100%; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 10px;
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
