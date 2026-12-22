@@ -4,7 +4,10 @@
 
    28/10: klick på App Store- och Play-länkar räknas som "appklick".
    18/11 (Halkvakt DECISIONS #900, dataskyddet): skriptet läser och skriver ingenting i besökarens webbläsare. Markeringen
-   för våra egna enheter (?oss=1) är borttagen, så våra egna besök räknas med. */
+   för våra egna enheter (?oss=1) är borttagen, så våra egna besök räknas med.
+   22/12 (Halkvakt DECISIONS #1174, Bengt: våra besök ska inte räknas): en visning av /oss.html (adminen laddar den dold när någon
+   har loggat in) och varje visning i Claude-appens webbläsare skickas märkt som vår, och databasen märker då samma dagsbesökares
+   alla visningar det dygnet (sql/210). Inget läses eller skrivs i webbläsaren. */
 (function () {
   try {
     if (location.hostname !== "halkvakt.se" || navigator.webdriver) return;
@@ -24,6 +27,7 @@
       }
     }
     var bas = { p: location.pathname, r: ref, k: kod, m: mobil };
+    if (location.pathname === "/oss.html" || /\bClaude\//.test(navigator.userAgent)) bas.o = 1;
     skicka(bas);
 
     // Klick till App Store eller Play (även länkar som läggs in senare på sidan).
