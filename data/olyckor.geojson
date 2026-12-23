@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[15.081882069,56.828647391]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka med flera fordon mellan Hovmantorp och Växjö. ","allvar":"Stor påverkan","road":"Väg 25","start":"2026-12-23T09:04:00.000Z"}}]}
