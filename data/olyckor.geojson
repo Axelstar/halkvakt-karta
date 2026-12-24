@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[11.896057557,57.910297233]},"properties":{"land":"SE","typ":"Olycka","msg":"Viltolycka med personbil. ","allvar":"Liten påverkan","road":"E6","start":"2026-12-24T06:19:57.000Z"}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.122630472,57.557461644]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka.","allvar":null,"road":"Väg 154","start":"2026-12-24T06:56:06.000Z"}}]}
