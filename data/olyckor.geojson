@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.190686082,58.655725377]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil mellan trafikplats Åby och Björnsnäs.","allvar":"Stor påverkan","road":"E4","start":"2026-12-25T12:56:00.000Z"}}]}
