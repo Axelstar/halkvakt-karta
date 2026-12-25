@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.178194067,61.165177492]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka med buss och personbil i höjd med Lindvallen. Vägen avstängd under räddningsarbetet.","allvar":"Mycket stor påverkan","road":"Väg 1050","start":"2026-12-25T09:16:00.000Z"}}]}
