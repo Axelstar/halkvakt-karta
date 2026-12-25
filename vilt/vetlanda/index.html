@@ -86,7 +86,7 @@ svg.karta g.vecka rect{fill:#E8590C;fill-opacity:.85;stroke:#fff;stroke-width:1}
 .idag-ruta{background:var(--upp);border:1px solid var(--kant);border-radius:14px;padding:12px 14px;display:grid;gap:2px;align-content:start}
 .idag-ruta span{font-size:14px;color:var(--text2)}.idag-ruta b{font:600 24px/1.25 var(--mono);color:var(--text);white-space:nowrap}
 .idag-ruta em{font:600 12px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gul)}.idag-ruta.nu{border-color:var(--gul)}
-.dok .idag p{font-size:16px;margin:0 0 10px}.dok .idag .idag-not{font-size:14px;color:var(--dampad);margin:0}
+.dok .idag p{font-size:16px;margin:0 0 10px}.dok .idag .idag-morker{color:var(--text)}.dok .idag .idag-not{font-size:14px;color:var(--dampad);margin:0}
 .tim{display:flex;align-items:flex-end;gap:2px;height:84px;margin-top:4px}.tim i{flex:1;min-width:0;background:var(--s1);border-radius:3px 3px 0 0}.tim i.inne{background:var(--s4)}
 .timaxel{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--dampad);margin-top:4px}
 .dok .idag .figtext,.dok #nu .figtext{font-size:13px;margin:6px 0 12px}.dok p.kalla{font-size:14px;color:var(--text2);margin-top:8px}
@@ -133,10 +133,11 @@ body{background:#fff}.idag{border-color:var(--kant)}.topp,.fot,.ladda,.hamta,.si
 <div class="idag-ruta" id="idag-kvall"><span>Efter solnedgången</span><b id="idag-k"></b><em hidden>Pågår nu</em></div>
 </div>
 <p id="idag-andel">Viltolyckor sker oftast runt soluppgången och de första timmarna efter solnedgången.</p>
+<p class="idag-morker">Risken är hög hela tiden det är mörkt, också mitt i natten. Räknat per bil är den i landet ungefär sju gånger så hög som i dagsljus.</p>
 <div id="idag-fig" hidden><div class="tim" id="idag-staplar" role="img" aria-label="Olyckor per timme på dygnet den här månaden, 2021–2025."></div>
 <div class="timaxel" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
 <p class="figtext" id="idag-figtext"></p></div>
-<p class="idag-not">Tiderna följer solen, flyttar sig varje dag och är ungefärliga. Räknat per bil är risken i landet störst på natten, kl. 22–06, när få kör.</p>
+<p class="idag-not">Tiderna följer solen, flyttar sig varje dag och är ungefärliga.</p>
 </section>
 <script>
 window.HV_VILT={"lat":57.367,"lon":15.16,"M":[[1,3,4,4,6,9,14,16,11,4,0,3,1,1,1,3,24,24,15,7,9,6,7,4],[1,4,1,2,3,6,16,10,5,0,1,1,2,3,2,1,3,17,23,7,8,8,1,5],[4,2,0,5,0,3,20,2,1,0,1,0,1,1,2,2,3,6,18,9,6,11,2,3],[8,3,2,1,3,15,6,8,3,4,0,0,2,2,2,0,1,4,3,8,17,22,10,7],[10,6,3,8,14,7,5,6,5,3,5,7,2,3,4,2,3,2,2,0,8,31,27,11],[7,4,9,10,3,7,9,9,5,3,6,3,2,3,2,2,1,5,1,4,5,7,19,16],[8,2,2,2,7,7,2,1,1,2,4,2,2,3,1,0,1,1,4,1,1,13,27,12],[4,3,3,3,1,7,12,7,3,3,2,1,2,6,2,1,1,3,2,2,11,16,12,3],[5,2,1,3,3,14,21,8,2,2,0,0,1,0,1,2,1,1,5,17,24,16,11,3],[9,10,2,1,2,14,27,29,9,3,5,0,0,6,1,2,6,15,24,19,13,7,12,3],[6,5,1,6,1,9,23,20,4,1,1,2,1,4,0,4,30,29,12,19,11,9,10,5],[5,9,2,5,2,8,9,17,13,5,1,0,3,3,3,8,32,20,13,14,12,10,9,3]],"E":[1,1,1,1,1,1,1,1,1,1,1,1],"lan":"Jönköpings län","ar":"2021–2025"};
@@ -279,7 +280,7 @@ Klockslaget är det som står i anmälan.</p></div>
 <li>En olycka räknas en gång, även när flera djur var inblandade.</li>
 <li>Kommunen är den som olycksplatsen ligger i. Kommunernas gränser är förenklade här, så en olycka nära en gräns kan vara räknad till grannkommunen.</li>
 <li>Kartan och sträckorna gäller bara statliga vägar, och åren 2020–2024. Vägar kortare än 250 meter färgas inte.</li>
-<li>Antalet olyckor säger var och när de har skett. Det säger inte hur stor risken är för den som kör, eftersom trafikmängden inte är inräknad.</li>
+<li>Antalet olyckor säger var och när de har skett, inte hur stor risken är för den som kör. Risken i mörker är räknad för sig, för hela landet: olyckorna 2021–2025 på statliga vägar, delade med Trafikverkets uppgifter om trafiken på samma vägar. Med mörker menas här att solen är nere. Talet gäller hela året. I december är skillnaden mindre, ungefär fem gånger.</li>
 <li>Uppgifterna är hämtade till och med 21 december 2026.</li>
 </ul>
 <p>Uppgifterna om olyckorna har hämtats från Nationella viltolycksrådet, <a href="https://www.viltolycka.se">www.viltolycka.se</a>.
