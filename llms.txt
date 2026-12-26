@@ -11,6 +11,12 @@
 - [En väg](https://halkvakt.se/vag/e18/): E4, E6, E18, E20, E22 och väg 40 sträcka för sträcka
 - [Livekartan](https://halkvakt.se/karta.html)
 
+## Viltolyckor
+
+- [Viltolyckor i Sverige](https://halkvakt.se/vilt/): antalet per år, när på året och dygnet de sker, vilka djur, och en karta över alla kommuner. Källa: Nationella viltolycksrådet
+- [En kommun](https://halkvakt.se/vilt/norrtalje/): antal, dagens timmar, karta och sträckorna med flest olyckor; byt `norrtalje` mot kommunens namn utan prickar
+- [Så gör du vid en viltolycka](https://halkvakt.se/vilt/olycka/): varna, ring 112, märk ut platsen
+
 ## Data som JSON
 
 - [lan.json](https://halkvakt.se/data/lan.json): per län och väg; `halt` = vägavsnitt med halka av `vagavsnitt`, `kalla` = stationer med vägbana ≤ 0 °C, `kallast`, `olyckor`, `generated_at` i UTC
