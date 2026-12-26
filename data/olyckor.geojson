@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.565862127,59.052556725]},"properties":{"land":"SE","typ":"Olycka","msg":"","allvar":null,"road":"Väg 672","start":"2026-12-26T22:57:25.000Z"}}]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[16.565862127,59.052556725]},"properties":{"land":"SE","typ":"Olycka","msg":"Räddningstjänst på plats. ","allvar":"Liten påverkan","road":"Väg 672","start":"2026-12-26T22:57:25.000Z"}}]}
