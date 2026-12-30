@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[12.328397819,57.917578774]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka - singel. Räddningstjänst på väg.","allvar":"Liten påverkan","road":"Väg 1968","start":"2026-12-30T21:16:07.000Z"}}]}
