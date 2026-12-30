@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.209565355,55.473571117]},"properties":{"land":"SE","typ":"Olycka","msg":"Vägen avstängd i båda riktningar. Trafikolycka i höjd med Minnesberg. Södergående beräknas släppas på inom  kort. Norrgående oklar prognos","allvar":"Mycket stor påverkan","road":"Väg 108","start":"2026-12-30T22:09:00.000Z"}}]}
