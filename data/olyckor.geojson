@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.064859654,55.906550204]},"properties":{"land":"SE","typ":"Olycka","msg":"Trafikolycka med flera fordon i höjd med Svalöv. ","allvar":"Stor påverkan","road":"Väg 1208","start":"2026-12-31T18:44:00.000Z"}}]}
