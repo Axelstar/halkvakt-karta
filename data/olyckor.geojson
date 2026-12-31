@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[11.247844716,59.061330512]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka personbil i höjd med Lidhult. Räddningstjänst på väg fram.","allvar":"Stor påverkan","road":"E6","start":"2026-12-31T08:51:48.000Z"}}]}
