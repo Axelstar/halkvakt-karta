@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.717727538,56.177057909]},"properties":{"land":"SE","typ":"Olycka","msg":"Vägen avstängd. Singelolycka med personbil mellan Finja och Vankiva. Vägen beräknas öppna kl 12:20.","allvar":"Mycket stor påverkan","road":"Väg 21","start":"2026-12-31T10:34:00.000Z"}}]}
