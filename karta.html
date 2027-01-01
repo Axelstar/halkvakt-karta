@@ -27,10 +27,23 @@
   .topp { position: fixed; left: 0; right: 0; top: 0; }
   .topp .wrap { max-width: none; }
   .rad { position: fixed; z-index: 15; left: 0; right: 0; top: var(--topph, 72px); padding: 12px clamp(16px, 4vw, 60px);
-    pointer-events: none; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+    pointer-events: none; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .status { pointer-events: auto; background: rgba(15, 21, 24, .96); border: 1px solid var(--kant); border-radius: 16px; padding: 12px 16px;
     width: 100%; max-width: 560px; display: grid; gap: 6px; }
   .status [hidden] { display: none !important; }
+  /* Ortssökningen (1/1 2027, Bengt): ovanför panelen, samma bredd. Inte i inbäddat läge, där hela raden är dold. */
+  .kartsok { pointer-events: auto; position: relative; z-index: 2; width: 100%; max-width: 560px; }
+  .kartsok form { display: flex; align-items: center; gap: 10px; background: rgba(15, 21, 24, .96); border: 2px solid var(--gul); border-radius: 999px; padding: 0 5px 0 16px; }
+  .kartsok form:focus-within { box-shadow: 0 0 0 3px rgba(255, 201, 74, .25); }
+  .kartsok svg { width: 20px; height: 20px; flex: none; color: var(--gul); }
+  .kartsok input { flex: 1; min-width: 0; height: 46px; background: transparent; border: 0; outline: none; color: var(--text); font: 400 17px var(--sans); }
+  .kartsok button { flex: none; min-height: 36px; border: 0; border-radius: 18px; padding: 0 16px; background: var(--gul); color: var(--mark); font: 600 15px var(--sans); cursor: pointer; }
+  .kartsok ul { position: absolute; left: 0; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px 0; max-height: 50vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--kant); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
+  .kartsok li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 18px; font-size: 16px; cursor: pointer; }
+  .kartsok li:hover, .kartsok li[aria-selected="true"] { background: var(--upp); }
+  .kartsok li small { color: var(--dampad); font-size: 14px; text-align: right; }
+  .kartsok li.tom { color: var(--text2); font-size: 15px; cursor: default; background: none; }
   .status .topprad { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .status .topprad .etikett { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .status { grid-template-columns: minmax(0, 1fr); }
@@ -167,7 +180,8 @@
   html.inbaddad .appdel, html.inbaddad .appknapp, html.inbaddad .ark { display: none !important; }
   .ortnal { display: flex; align-items: center; gap: 7px; pointer-events: none; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase;
     color: var(--text); text-shadow: 0 0 4px #080B0D, 0 0 8px #080B0D; }
-  .ortnal i { width: 12px; height: 12px; border-radius: 50%; background: #E9EFF2; box-shadow: 0 0 0 2px #080B0D; }
+  .ortnal.sokt { max-width: 44vw; line-height: 1.25; }
+  .ortnal i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E9EFF2; box-shadow: 0 0 0 2px #080B0D; }
 </style>
 </head>
 <body>
@@ -188,6 +202,14 @@
   </div>
 </header>
 <div class="rad">
+  <div class="kartsok">
+    <form id="ortsok" role="search" action="karta.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="ort" type="search" autocomplete="off" placeholder="Sök ort på kartan" aria-label="Sök ort på kartan" role="combobox" aria-expanded="false" aria-controls="ortlista" aria-autocomplete="list">
+      <button type="submit">Visa</button>
+    </form>
+    <ul id="ortlista" role="listbox" aria-label="Orter" hidden></ul>
+  </div>
   <div class="status" role="status">
     <div class="topprad">
       <p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="tid">Uppdaterad 12:00</span></p>
@@ -273,6 +295,46 @@ function appDel() {
 }
 const PUNKT = (() => { const q = new URLSearchParams(location.search), p = (q.get('punkt') || '').split(',').map(Number);
   return p.length === 2 && p.every(Number.isFinite) ? { lon: p[0], lat: p[1], namn: (q.get('namn') || '').slice(0, 40) } : null; })();
+// Ortssökningen (1/1 2027): alla orter ur assets/orter-sok.json (verktyg/ortsok.py), hämtad först när rutan används. Allt sker i
+// webbläsaren. ?ort=lon,lat,namn kommer från startsidans sökruta. Väljs en ort innan kartan är klar visas den när den är det.
+let valdOrt = (() => { const m = /^([\d.]+),([\d.]+),(.{1,60})$/.exec(new URLSearchParams(location.search).get('ort') || '');
+  return m ? { lon: +m[1], lat: +m[2], namn: m[3] } : null; })();
+let visaOrt = o => { valdOrt = o; };
+{
+  const q = $('#ort'), ul = $('#ortlista'), norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  let orter = [], hamtning = null, hamtat = false, traffar = [], vald = 0;
+  const ladda = () => hamtning ??= fetch('assets/orter-sok.json').then(r => r.json()).then(d => {
+    orter = [...d.sidor.map(([, namn, alias, lon, lat]) => ({ namn: alias || namn, vid: alias ? namn : '', egen: true, lon, lat, n: norm(namn), na: norm(alias) })),
+      ...d.orter.split('\n').map(rad => { const [namn, p, sida, kommun] = rad.split('|'), [lon, lat] = p.split(',').map(Number);
+        return { namn, vid: d.sidor[kommun || sida][1], egen: false, lon, lat, n: norm(namn), na: '' }; })];
+  }).catch(() => {}).then(() => { hamtat = true; if (document.activeElement === q) visa(); });
+  const stang = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+  const visa = () => {
+    const n = norm(q.value), lika = x => x.n === n || x.na === n, borjar = x => x.n.startsWith(n) || x.na.startsWith(n);
+    if (!n) { traffar = []; stang(); return; }
+    // Listan är redan ordnad, störst först, och sorteringen är stabil.
+    traffar = orter.filter(x => borjar(x) || (x.n + ' ' + x.na).split(/[\s–-]+/).some(w => w.startsWith(n)))
+      .sort((a, b) => (b.egen && lika(b)) - (a.egen && lika(a)) || (b.egen && borjar(b)) - (a.egen && borjar(a)) || lika(b) - lika(a) || borjar(b) - borjar(a)).filter((x, i) => i < 7 || lika(x));
+    vald = 0; ul.innerHTML = traffar.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}">${esc(x.namn)}<small>${esc(x.vid)}</small></li>`).join('')
+      || `<li class="tom">${hamtat ? `Hittar inte ”${esc(q.value.trim())}”. Prova en ort i närheten.` : 'Söker …'}</li>`;
+    ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+  };
+  const ta = o => { q.value = o.namn; stang(); q.blur(); visaOrt(o); };
+  if (valdOrt) q.value = valdOrt.namn;
+  q.addEventListener('focus', ladda);
+  q.addEventListener('input', () => { ladda(); visa(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape') stang();
+    if (!traffar.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault(); vald = (vald + (e.key === 'ArrowDown' ? 1 : traffar.length - 1)) % traffar.length;
+    ul.querySelectorAll('li').forEach((li, i) => { li.setAttribute('aria-selected', String(i === vald)); if (i === vald) li.scrollIntoView({ block: 'nearest' }); });
+  });
+  ul.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) ta(traffar[li.dataset.i]); });
+  $('#ortsok').addEventListener('submit', e => { e.preventDefault();
+    if (!ul.hidden && traffar[vald]) { ta(traffar[vald]); return; }
+    ladda().then(() => { visa(); if (traffar.length) ta(traffar[0]); }); });
+  document.addEventListener('click', e => { if (!e.target.closest('.kartsok')) stang(); });
+}
 // Inbäddad i en sida som skrollar: ett finger skrollar sidan, två fingrar (eller Ctrl/⌘ och hjulet) flyttar kartan.
 const map = new maplibregl.Map({
   container: 'map', style: 'https://tiles.openfreemap.org/styles/dark',
@@ -455,8 +517,18 @@ map.on('load', async () => {
     el.innerHTML = '<i></i>'; el.title = PUNKT.namn;
     new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat([PUNKT.lon, PUNKT.lat]).addTo(map);
   }
+  // Den sökta orten: hela landet tänds, kartan flyttar sig till orten på den fria ytan, och punkten är vit som storstädernas.
+  let ortMark = null;
+  visaOrt = o => {
+    if (lanVal) { $('#lanval').value = ''; visaLan(null, false); }
+    const fri = kanter(), el = document.createElement('div'); el.className = 'ortnal sokt'; el.innerHTML = '<i></i>'; el.append(o.namn);
+    if (ortMark) ortMark.remove();
+    ortMark = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat([o.lon, o.lat]).addTo(map);
+    map.easeTo({ center: [o.lon, o.lat], zoom: 9.2, offset: [(fri.left - fri.right) / 2, (fri.top - fri.bottom) / 2] });
+  };
+  if (valdOrt) visaOrt(valdOrt);
   document.documentElement.classList.add('klar');
-  const panelHojd = () => document.documentElement.style.setProperty('--panelhojd', Math.round(document.querySelector('.status').getBoundingClientRect().height + 8) + 'px');
+  const panelHojd = () => document.documentElement.style.setProperty('--panelhojd', Math.round(document.querySelector('.status').getBoundingClientRect().bottom - document.querySelector('.topp').getBoundingClientRect().bottom - 4) + 'px');
   panelHojd(); new ResizeObserver(panelHojd).observe(document.querySelector('.status'));
   // ⓘ börjar stängd så att källorna inte täcker kartan; ett tryck öppnar dem.
   const attrib = document.querySelector('.maplibregl-ctrl-attrib');

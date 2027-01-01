@@ -234,16 +234,18 @@
 .hero.sok .jatte { max-width: 15ch; margin-inline: auto; }
 .hero.sok .nu-mening { margin: 22px auto 0; max-width: 62ch; font-size: clamp(17px, 1.5vw, 20px); font-weight: 400; line-height: 1.5; color: var(--text2); letter-spacing: 0; }
 .sokruta { position: relative; max-width: 760px; margin: 30px auto 0; text-align: left; }
-.sokruta form { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid #34424A; border-radius: 999px; padding: 8px 8px 8px 24px; }
-.sokruta form:focus-within { border-color: var(--gul); }
-.sokruta svg.lupp { width: 22px; height: 22px; flex: none; color: var(--dampad); }
+.sokruta form { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 2px solid var(--gul); border-radius: 999px; padding: 8px 8px 8px 24px; }
+.sokruta form:focus-within { box-shadow: 0 0 0 4px rgba(255,201,74,.25); }
+.sokrubrik { display: block; margin: 0 0 12px; text-align: center; font-size: 20px; font-weight: 600; }
+.sokruta svg.lupp { width: 22px; height: 22px; flex: none; color: var(--gul); }
 .sokruta input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: 400 19px var(--sans); height: 52px; outline: none; }
 .sokruta button { flex: none; min-height: 52px; border: 0; border-radius: 28px; padding: 0 26px; background: var(--gul); color: var(--mark); font: 600 17px var(--sans); cursor: pointer; }
-.forslag { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; list-style: none; margin: 0; padding: 6px 0; background: var(--panel); border: 1px solid var(--kant); border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+.forslag { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; list-style: none; margin: 0; padding: 6px 0; background: var(--panel); border: 1px solid var(--kant); border-radius: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.6); max-height: 380px; overflow-y: auto; }
 .forslag[hidden] { display: none; }
 .forslag a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; color: var(--text); text-decoration: none; font-size: 17px; }
 .forslag a:hover, .forslag a[aria-selected="true"] { background: var(--upp); }
-.forslag i { font: 500 11px var(--mono); font-style: normal; letter-spacing: .14em; color: var(--dampad); text-transform: uppercase; }
+.forslag small { flex: 1; color: var(--dampad); font-size: 14px; }
+.forslag i { text-align: right; font: 500 11px var(--mono); font-style: normal; letter-spacing: .14em; color: var(--dampad); text-transform: uppercase; }
 .forslag .tom { padding: 12px 24px; color: var(--text2); font-size: 15px; }
 .snabb { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 18px; }
 .snabb a { text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--kant); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 500; }
@@ -454,17 +456,17 @@
     <div class="wrap">
       <p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="h-tid">Just nu · fredag 1 jan · 12:00</span></p>
       <h1 class="jatte">Är det halt där du ska köra?</h1>
-      <p class="nu-mening" id="l-mening">Fredag 1 januari kl. 12:00 rapporterar Trafikverket halka eller vinterväglag på 400 vägavsnitt i 16 län. Vägbanan är under noll vid 347 av 797 stationer, kallast −11,0 °C vid Leipojärvi.</p>
       <div class="sokruta">
+        <label for="q" class="sokrubrik">Sök din ort</label>
         <form action="sok/" method="get" role="search" id="sok">
           <svg class="lupp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <label for="q" class="dold">Ort, län eller väg</label>
-          <input id="q" name="q" type="search" autocomplete="off" placeholder="Ort, län eller väg, till exempel Umeå eller E4" role="combobox" aria-expanded="false" aria-controls="forslag" aria-autocomplete="list">
+          <input id="q" name="q" type="search" autocomplete="off" placeholder="Ort, län eller väg, till exempel Rimbo eller E4" role="combobox" aria-expanded="false" aria-controls="forslag" aria-autocomplete="list">
           <button type="submit">Visa läget</button>
         </form>
         <ul class="forslag" id="forslag" role="listbox" hidden></ul>
       </div>
       <nav class="snabb" aria-label="Vanligast"><span class="etikett">Vanligast</span><a href="ort/stockholm/">Stockholm</a><a href="ort/goteborg/">Göteborg</a><a href="ort/malmo/">Malmö</a><a href="ort/uppsala/">Uppsala</a><a href="ort/umea/">Umeå</a><a href="ort/lulea/">Luleå</a><a href="vag/e4/">E4</a></nav>
+      <p class="nu-mening" id="l-mening">Fredag 1 januari kl. 12:00 rapporterar Trafikverket halka eller vinterväglag på 400 vägavsnitt i 16 län. Vägbanan är under noll vid 347 av 797 stationer, kallast −11,0 °C vid Leipojärvi.</p>
       <div class="approta appval"><div class="huvud"><span class="ikon"><svg viewBox="3 3 94 83" aria-hidden="true"><path fill-rule="evenodd" fill="#080B0D" d="M55.196 6 L96.196 77 A6 6 0 0 1 91 86 L9 86 A6 6 0 0 1 3.804 77 L44.804 6 A6 6 0 0 1 55.196 6 Z M46.4 32 L53.6 32 L52 58 L48 58 Z M45.6 68 A4.4 4.4 0 1 0 54.4 68 A4.4 4.4 0 1 0 45.6 68 Z"/></svg></span><div><p class="et">När du kör</p><b>Ladda ned appen och få väglaget i realtid i bilen.</b></div></div>
         <a class="knapp appval-knapp" data-plattform="ios" href="https://apps.apple.com/se/app/halkvakt/id6806939784?ct=start-ruta">Hämta i App Store</a>
         <p class="liten">Gratis · rösten varnar medan du kör<br><a class="appval-annan" href="https://play.google.com/store/apps/details?id=se.halkvakt.app">Har du Android? Google Play</a></p></div>
@@ -684,27 +686,42 @@
     const fall = document.querySelector('.orter-fall'); if (fall) fall.open = false;
   }
   let traffar = [], vald = -1;
+  // Orterna utan egen sida (assets/orter-sok.json, byggd av verktyg/ortsok.py) öppnar närmaste ortssida inom 30 km, annars livekartan
+  // vid orten. Filen hämtas först när rutan används; går den inte att hämta söker rutan bland sajtens sidor som förut.
+  let orter = [], hamtning = null, hamtat = false;
+  const laddaOrter = () => hamtning ??= fetch('assets/orter-sok.json').then(r => r.json()).then(d => {
+    orter = d.orter.split('\n').map((rad, i) => { const [namn, punkt, sida, kommun] = rad.split('|'), s = d.sidor[sida], k = d.sidor[kommun];
+      return { namn, alias: '', href: s ? 'ort/' + s[0] + '/' : 'karta.html?ort=' + encodeURIComponent(punkt + ',' + namn), typ: s ? 'Visar ' + s[1] : 'På kartan',
+        vid: k ? k[1] : '', n: norm(namn), na: '', nv: '', rang: 2.5, ord: i }; });
+  }).catch(() => {}).then(() => { hamtat = true; if (document.activeElement === q) visaForslag(); });
   const sok = t => { const n = norm(t), nv = vagFraga(n); if (!n) return [];
-    return sidor.filter(x => passar(x.n, n) || passar(x.na, n) || (nv && x.nv.startsWith(nv)))
-      .sort((a, b) => (b.n.startsWith(n) - a.n.startsWith(n)) || a.rang - b.rang || a.namn.localeCompare(b.namn, 'sv')).slice(0, 7)
+    const lika = x => x.n === n || x.na === n, borjar = x => x.n.startsWith(n) || x.na.startsWith(n), egen = x => x.rang !== 2.5;
+    return [...sidor, ...orter].filter(x => passar(x.n, n) || passar(x.na, n) || (nv && x.nv.startsWith(nv)))
+      // Sajtens egna sidor som börjar så går före de små orterna: "Sund" ger Sundsvall först och sedan byarna som heter Sund.
+      .sort((a, b) => (egen(b) && lika(b)) - (egen(a) && lika(a)) || (egen(b) && borjar(b)) - (egen(a) && borjar(a)) || lika(b) - lika(a) || borjar(b) - borjar(a) || a.rang - b.rang || (a.ord ?? 0) - (b.ord ?? 0) || a.namn.localeCompare(b.namn, 'sv'))
+      .filter((x, i) => i < 7 || lika(x))      // alla som heter precis det man skrev: Berg finns i många kommuner
       .map(x => passar(x.n, n) || !passar(x.na, n) ? x : { ...x, namn: x.namn + ' (' + x.alias + ')' }); };
   const visaForslag = () => {
     traffar = sok(q.value); vald = traffar.length ? 0 : -1; ul.innerHTML = '';
     if (!q.value.trim()) { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
     traffar.forEach((x, i) => { const li = document.createElement('li'), a = document.createElement('a');
       a.href = x.href; a.setAttribute('role', 'option'); a.setAttribute('aria-selected', String(i === vald));
-      a.append(x.namn); const t = document.createElement('i'); t.textContent = x.typ; a.append(t); li.append(a); ul.append(li); });
+      a.append(x.namn); if (x.vid) { const v = document.createElement('small'); v.textContent = x.vid; a.append(v); } const t = document.createElement('i'); t.textContent = x.typ; a.append(t); li.append(a); ul.append(li); });
     if (!traffar.length) { const li = document.createElement('li'); li.className = 'tom';
-      li.textContent = 'Ingen egen sida för ”' + q.value.trim() + '” än. Prova kommunen, en större ort i närheten eller välj län under kartan.'; ul.append(li); }
+      li.textContent = !hamtat ? 'Söker …' : 'Hittar inte ”' + q.value.trim() + '”. Prova en ort i närheten eller välj län under kartan.'; ul.append(li); }
     ul.hidden = false; q.setAttribute('aria-expanded', 'true');
   };
-  q.addEventListener('input', visaForslag);
+  q.addEventListener('focus', laddaOrter);
+  q.addEventListener('input', () => { laddaOrter(); visaForslag(); });
   q.addEventListener('keydown', e => {
     if (!traffar.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
     e.preventDefault(); vald = (vald + (e.key === 'ArrowDown' ? 1 : traffar.length - 1)) % traffar.length;
-    ul.querySelectorAll('a').forEach((a, i) => a.setAttribute('aria-selected', String(i === vald)));
+    ul.querySelectorAll('a').forEach((a, i) => { a.setAttribute('aria-selected', String(i === vald)); if (i === vald) a.scrollIntoView({ block: 'nearest' }); });
   });
-  document.getElementById('sok').addEventListener('submit', e => { e.preventDefault(); visaForslag(); if (vald >= 0) location.href = traffar[vald].href; });
+  document.getElementById('sok').addEventListener('submit', e => { e.preventDefault();
+    // Den valda raden gäller. Utan träff väntar sökningen in tätorterna först.
+    if (!ul.hidden && traffar[vald]) { location.href = traffar[vald].href; return; }
+    laddaOrter().then(() => { visaForslag(); if (vald >= 0) location.href = traffar[vald].href; }); });
   document.addEventListener('click', e => { if (!e.target.closest('.sokruta')) { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); } });
 
   // ---- Läget just nu, ur samma data som livekartan ----
