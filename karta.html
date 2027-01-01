@@ -27,10 +27,23 @@
   .topp { position: fixed; left: 0; right: 0; top: 0; }
   .topp .wrap { max-width: none; }
   .rad { position: fixed; z-index: 15; left: 0; right: 0; top: var(--topph, 72px); padding: 12px clamp(16px, 4vw, 60px);
-    pointer-events: none; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+    pointer-events: none; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .status { pointer-events: auto; background: rgba(15, 21, 24, .96); border: 1px solid var(--kant); border-radius: 16px; padding: 12px 16px;
     width: 100%; max-width: 560px; display: grid; gap: 6px; }
   .status [hidden] { display: none !important; }
+  /* Ortssökningen (1/1 2027, Bengt): ovanför panelen, samma bredd. Inte i inbäddat läge, där hela raden är dold. */
+  .kartsok { pointer-events: auto; position: relative; z-index: 2; width: 100%; max-width: 560px; }
+  .kartsok form { display: flex; align-items: center; gap: 10px; background: rgba(15, 21, 24, .96); border: 2px solid var(--gul); border-radius: 999px; padding: 0 5px 0 16px; }
+  .kartsok form:focus-within { box-shadow: 0 0 0 3px rgba(255, 201, 74, .25); }
+  .kartsok svg { width: 20px; height: 20px; flex: none; color: var(--gul); }
+  .kartsok input { flex: 1; min-width: 0; height: 46px; background: transparent; border: 0; outline: none; color: var(--text); font: 400 17px var(--sans); }
+  .kartsok button { flex: none; min-height: 36px; border: 0; border-radius: 18px; padding: 0 16px; background: var(--gul); color: var(--mark); font: 600 15px var(--sans); cursor: pointer; }
+  .kartsok ul { position: absolute; left: 0; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 6px 0; max-height: 50vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--kant); border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
+  .kartsok li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 18px; font-size: 16px; cursor: pointer; }
+  .kartsok li:hover, .kartsok li[aria-selected="true"] { background: var(--upp); }
+  .kartsok li small { color: var(--dampad); font-size: 14px; text-align: right; }
+  .kartsok li.tom { color: var(--text2); font-size: 15px; cursor: default; background: none; }
   .status .topprad { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .status .topprad .etikett { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .status { grid-template-columns: minmax(0, 1fr); }
@@ -141,6 +154,10 @@
   .maplibregl-popup-content { max-width: 300px; }
   .appknapp, .ark { display: none; }
   @media (max-width: 640px), (max-height: 620px) { .appdel { display: none; } }
+  /* En ort kan ha sex sträckor: listan rullar i rutan, så att den inte växer över knapparna och skärmen. */
+  .status.ort #detaljer { max-height: calc(100dvh - 540px); overflow-y: auto; }
+  @media (max-height: 620px) { .status.ort #detaljer { max-height: calc(100dvh - 430px); } }
+  @media (max-width: 640px) { .status.ort #detaljer { max-height: calc(100dvh - 520px); } }
   @media (max-width: 640px) {
     .appknapp { position: fixed; z-index: 15; left: 12px; right: 12px; bottom: calc(62px + env(safe-area-inset-bottom, 0px));
       display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; background: rgba(15, 21, 24, .97);
@@ -167,7 +184,8 @@
   html.inbaddad .appdel, html.inbaddad .appknapp, html.inbaddad .ark { display: none !important; }
   .ortnal { display: flex; align-items: center; gap: 7px; pointer-events: none; font: 600 11px var(--mono); letter-spacing: .12em; text-transform: uppercase;
     color: var(--text); text-shadow: 0 0 4px #080B0D, 0 0 8px #080B0D; }
-  .ortnal i { width: 12px; height: 12px; border-radius: 50%; background: #E9EFF2; box-shadow: 0 0 0 2px #080B0D; }
+  .ortnal.sokt { max-width: 44vw; line-height: 1.25; }
+  .ortnal i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E9EFF2; box-shadow: 0 0 0 2px #080B0D; }
 </style>
 </head>
 <body>
@@ -188,6 +206,14 @@
   </div>
 </header>
 <div class="rad">
+  <div class="kartsok">
+    <form id="ortsok" role="search" action="karta.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="ort" type="search" autocomplete="off" placeholder="Sök väglaget i din ort" aria-label="Sök väglaget i din ort" role="combobox" aria-expanded="false" aria-controls="ortlista" aria-autocomplete="list">
+      <button type="submit">Visa</button>
+    </form>
+    <ul id="ortlista" role="listbox" aria-label="Orter" hidden></ul>
+  </div>
   <div class="status" role="status">
     <div class="topprad">
       <p class="etikett"><span class="ljus" aria-hidden="true"></span><span id="tid">Uppdaterad 13:30</span></p>
@@ -273,6 +299,96 @@ function appDel() {
 }
 const PUNKT = (() => { const q = new URLSearchParams(location.search), p = (q.get('punkt') || '').split(',').map(Number);
   return p.length === 2 && p.every(Number.isFinite) ? { lon: p[0], lat: p[1], namn: (q.get('namn') || '').slice(0, 40) } : null; })();
+// Ortssökningen (1/1 2027): alla orter ur assets/orter-sok.json (verktyg/ortsok.py), hämtad först när rutan används. Allt sker i
+// webbläsaren. #ort=lon,lat,namn kommer från startsidans sökruta, efter # så att orten aldrig skickas till servern.
+let valdOrt = (() => { const m = /^([\d.]+),([\d.]+),(.{1,60})$/.exec(new URLSearchParams(location.hash.slice(1)).get('ort') || '');
+  return m ? { lon: +m[1], lat: +m[2], namn: m[3] } : null; })();
+// Kartans filer, en hämtning var. Ortens svar läser samma filer som kartan och väntar inte på den.
+const filer = {};
+const hamta = name => filer[name] ??= fetch(name === 'lan' ? 'assets/lan.geojson' : `data/${name}.${name === 'meta' ? 'json' : 'geojson'}?t=${Date.now()}`, { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => name === 'meta' ? null : { type: 'FeatureCollection', features: [] });
+function detaljer(rader) {
+  const dl = $('#detaljer');
+  $('.status').classList.toggle('ort', !!valdOrt);
+  dl.innerHTML = rader.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  dl.hidden = !rader.length; $('#mer').hidden = !rader.length;
+}
+$('#mer').addEventListener('click', () => {
+  const oppen = $('.status').classList.toggle('oppen');
+  $('#mer').setAttribute('aria-expanded', String(oppen));
+});
+// Svaret för den sökta orten: Trafikverkets sträckor inom 5 km, annars 10 eller 20, och närmaste vägväderstation inom 30 km. Stationens
+// värde får vara högst en timme gammalt, som i appen (Halkvakt DECISIONS #751), och ska vara rimligt, som på startsidan.
+// Saknas väglag säger texten det, aldrig att det är halkfritt.
+async function ortSvar(o) {
+  $('#rubrik').textContent = `Väglaget vid ${o.namn} just nu`;
+  $('#rader').textContent = 'Hämtar läget …';
+  detaljer([]);
+  const [vaglag, vader, m] = await Promise.all(['vaglag', 'vader', 'meta'].map(hamta));
+  if (valdOrt !== o) return;
+  if (m) $('#tid').textContent = 'Uppdaterad ' + fmtTid(m.generated_at);
+  if (!vaglag.features.length) { $('#rader').textContent = 'Datan kunde inte hämtas just nu. Prova att ladda om sidan.'; return; }
+  const kx = 111.32 * Math.cos(o.lat * Math.PI / 180), plan = ([lon, lat]) => [(lon - o.lon) * kx, (lat - o.lat) * 111.32];
+  const tillLinjen = c => { const p = c.map(plan); let km = Infinity;
+    for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], dx = p[i][0] - ax, dy = p[i][1] - ay, l = dx * dx + dy * dy;
+      const t = l ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / l)) : 0; km = Math.min(km, Math.hypot(ax + t * dx, ay + t * dy)); }
+    return km; };
+  const alla = vaglag.features.map(f => ({ ...f.properties, km: tillLinjen(f.geometry.coordinates) })).sort((a, b) => a.km - b.km);
+  const inom = [5, 10, 20].find(km => alla[0].km <= km), nara = alla.filter(s => s.km <= inom), hala = nara.filter(s => s.code > 1);
+  const vagar = [...new Set((hala.length ? hala : nara).map(s => vagNamn(s.road)))];
+  const lista = vagar.length > 4 ? vagar.slice(0, 4).join(', ') + ' med flera' : vagar.length > 1 ? vagar.slice(0, -1).join(', ') + ' och ' + vagar.at(-1) : vagar[0];
+  const vaglaget = !inom ? `Trafikverket rapporterar inget väglag inom 20 km från ${o.namn}, så vi vet inte om det är halt där.`
+    : nara.length === 1 ? `Den enda sträckan inom ${inom} km, ${lista}, har ${hala.length ? 'halka eller vinterväglag' : 'ingen halka och inget vinterväglag i Trafikverkets rapport'}.`
+    : hala.length ? `${hala.length} av ${nara.length} sträckor inom ${inom} km har halka eller vinterväglag: ${lista}.`
+    : `Ingen av de ${nara.length} sträckorna inom ${inom} km har halka eller vinterväglag i Trafikverkets rapport.`;
+  const nu = m ? Date.parse(m.generated_at) : Date.now();
+  const st = vader.features.filter(({ properties: p }) => p.land === 'SE' && p.yta != null && p.yta > -40 && p.yta < 60 && (p.luft == null || Math.abs(p.yta - p.luft) < 15)
+    && nu - Date.parse(p.t) <= 3600e3).map(f => ({ ...f.properties, km: Math.hypot(...plan(f.geometry.coordinates)) })).sort((a, b) => a.km - b.km)[0];
+  const vagbanan = st && st.km <= 30 ? `Mätstationen ${st.name.replace(/^\d+\s*/, '').replace(/\s+(Fjärryta|Yta|Vägyta)$/i, '')}, ${st.km < 1 ? 'under 1' : Math.round(st.km)} km bort, visar ${grad(st.yta)} i vägbanan.`
+    : 'Ingen mätstation inom 30 km visar vägbanans temperatur just nu.';
+  $('#rader').textContent = `${vaglaget} ${vagbanan}`;
+  detaljer([...hala, ...nara.filter(s => !hala.includes(s))].slice(0, 6).map(s => [
+    `${vagNamn(s.road, true)} ${(s.plats || '').replace(/^(?:E|Väg)\s*\d+(?:\s*\.\d+)?\s+/i, '').replace(/\s+-\s+/g, '–')}`, [s.text, ...(s.info || [])].join(', ')]));
+}
+// Kartan flyttar sig när den är klar, och efter texten: panelens höjd avgör var den fria ytan börjar.
+let flyttaTill = () => {};
+const visaOrt = async o => { valdOrt = o; await ortSvar(o); if (valdOrt === o) flyttaTill(o); };
+if (valdOrt) ortSvar(valdOrt);
+{
+  const q = $('#ort'), ul = $('#ortlista'), norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  let orter = [], hamtning = null, hamtat = false, traffar = [], vald = 0;
+  const ladda = () => hamtning ??= fetch('assets/orter-sok.json').then(r => r.json()).then(d => {
+    orter = [...d.sidor.map(([, namn, alias, lon, lat]) => ({ namn: alias || namn, vid: alias ? namn : '', egen: true, lon, lat, n: norm(namn), na: norm(alias) })),
+      ...d.orter.split('\n').map(rad => { const [namn, p, kommun] = rad.split('|'), [lon, lat] = p.split(',').map(Number);
+        return { namn, vid: d.sidor[kommun][1], egen: false, lon, lat, n: norm(namn), na: '' }; })];
+  }).catch(() => {}).then(() => { hamtat = true; if (document.activeElement === q) visa(); });
+  const stang = () => { ul.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+  const visa = () => {
+    const n = norm(q.value), lika = x => x.n === n || x.na === n, borjar = x => x.n.startsWith(n) || x.na.startsWith(n);
+    if (!n) { traffar = []; stang(); return; }
+    // Listan är redan ordnad, störst först, och sorteringen är stabil.
+    traffar = orter.filter(x => borjar(x) || (x.n + ' ' + x.na).split(/[\s–-]+/).some(w => w.startsWith(n)))
+      .sort((a, b) => (b.egen && lika(b)) - (a.egen && lika(a)) || (b.egen && borjar(b)) - (a.egen && borjar(a)) || lika(b) - lika(a) || borjar(b) - borjar(a)).filter((x, i) => i < 7 || lika(x));
+    vald = 0; ul.innerHTML = traffar.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}">${esc(x.namn)}<small>${esc(x.vid)}</small></li>`).join('')
+      || `<li class="tom">${hamtat ? `Hittar inte ”${esc(q.value.trim())}”. Zooma in på kartan där du ska köra.` : 'Söker …'}</li>`;
+    ul.hidden = false; q.setAttribute('aria-expanded', 'true');
+  };
+  const ta = o => { q.value = o.namn; stang(); q.blur(); visaOrt(o); };
+  if (valdOrt) q.value = valdOrt.namn;
+  q.addEventListener('focus', ladda);
+  q.addEventListener('input', () => { ladda(); visa(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape') stang();
+    if (!traffar.length || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault(); vald = (vald + (e.key === 'ArrowDown' ? 1 : traffar.length - 1)) % traffar.length;
+    ul.querySelectorAll('li').forEach((li, i) => { li.setAttribute('aria-selected', String(i === vald)); if (i === vald) li.scrollIntoView({ block: 'nearest' }); });
+  });
+  ul.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) ta(traffar[li.dataset.i]); });
+  $('#ortsok').addEventListener('submit', e => { e.preventDefault();
+    if (!ul.hidden && traffar[vald]) { ta(traffar[vald]); return; }
+    ladda().then(() => { visa(); if (traffar.length) ta(traffar[0]); }); });
+  document.addEventListener('click', e => { if (!e.target.closest('.kartsok')) stang(); });
+}
 // Inbäddad i en sida som skrollar: ett finger skrollar sidan, två fingrar (eller Ctrl/⌘ och hjulet) flyttar kartan.
 const map = new maplibregl.Map({
   container: 'map', style: 'https://tiles.openfreemap.org/styles/dark',
@@ -308,11 +424,7 @@ const forstaText = () => (map.getStyle().layers.find(x => x.type === 'symbol') |
 map.on('load', async () => {
   const d = {};
   for (const name of ['vaglag', 'kandidat', 'vader', 'olyckor', 'kameror', 'meta', 'lan']) {
-    try {
-      const r = await fetch(name === 'lan' ? 'assets/lan.geojson' : `data/${name}.${name === 'meta' ? 'json' : 'geojson'}?t=${Date.now()}`, { cache: 'no-cache' });
-      if (!r.ok) throw 0;
-      d[name] = await r.json();
-    } catch { d[name] = name === 'meta' ? null : { type: 'FeatureCollection', features: [] }; }
+    d[name] = await hamta(name);
   }
   // Länsgränserna (Natural Earth, public domain): alla svagt, det valda länet gult. Klick på ett län väljer det.
   map.addSource('lan', { type: 'geojson', data: d.lan });
@@ -402,6 +514,7 @@ map.on('load', async () => {
       detaljer([]);
     } else {
       map.fitBounds(SVERIGE, fit);
+      if (valdOrt) return;      // panelen visar orten
       $('#rubrik').textContent = 'Sveriges väglag just nu';
       const segs = d.vaglag.features;
       if (segs.length) {
@@ -441,11 +554,6 @@ map.on('load', async () => {
   function halkMening(hala, alla, vems) {
     return hala ? `${hala} av ${alla} sträckor med halka eller vinterväglag.` : `Ingen av ${vems} ${alla} sträckor har halka eller vinterväglag i Trafikverkets rapport.`;
   }
-  function detaljer(rader) {
-    const dl = $('#detaljer');
-    dl.innerHTML = rader.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    dl.hidden = !rader.length; $('#mer').hidden = !rader.length;
-  }
   visaLan(lanVal, false);
   // En ort (8/11, Axel: storstädernas sidor ska ha en riktig livekarta): ?punkt=lon,lat&namn=Stockholm zoomar in runt orten,
   // ungefär 40 km åt varje håll, och sätter ut orten (namnet står redan i kartan). Orten är vit, inte gul: gult betyder halka.
@@ -455,17 +563,26 @@ map.on('load', async () => {
     el.innerHTML = '<i></i>'; el.title = PUNKT.namn;
     new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat([PUNKT.lon, PUNKT.lat]).addTo(map);
   }
+  // Den sökta orten: hela landet tänds, kartan flyttar sig till orten på den fria ytan, och punkten är vit som storstädernas.
+  let ortMark = null;
+  flyttaTill = o => {
+    if (lanVal) visaLan(null, false);
+    history.replaceState(null, '', 'karta.html#ort=' + encodeURIComponent(`${o.lon},${o.lat},${o.namn}`));
+    const fri = kanter(), el = document.createElement('div'); el.className = 'ortnal sokt'; el.innerHTML = '<i></i>'; el.append(o.namn);
+    if (ortMark) ortMark.remove();
+    ortMark = new maplibregl.Marker({ element: el, anchor: 'left', offset: [-6, 0] }).setLngLat([o.lon, o.lat]).addTo(map);
+    map.easeTo({ center: [o.lon, o.lat], zoom: 9.2, offset: [(fri.left - fri.right) / 2, (fri.top - fri.bottom) / 2] });
+  };
+  if (valdOrt) flyttaTill(valdOrt);
+  // Väljer man ett län, eller hela landet, släpper kartan orten.
+  const valjLan = val => { valdOrt = null; if (ortMark) ortMark.remove(); $('#ort').value = ''; visaLan(val, true); };
   document.documentElement.classList.add('klar');
-  const panelHojd = () => document.documentElement.style.setProperty('--panelhojd', Math.round(document.querySelector('.status').getBoundingClientRect().height + 8) + 'px');
+  const panelHojd = () => document.documentElement.style.setProperty('--panelhojd', Math.round(document.querySelector('.status').getBoundingClientRect().bottom - document.querySelector('.topp').getBoundingClientRect().bottom - 4) + 'px');
   panelHojd(); new ResizeObserver(panelHojd).observe(document.querySelector('.status'));
   // ⓘ börjar stängd så att källorna inte täcker kartan; ett tryck öppnar dem.
   const attrib = document.querySelector('.maplibregl-ctrl-attrib');
   if (attrib) { attrib.removeAttribute('open'); attrib.classList.remove('maplibregl-compact-show'); }
-  $('#mer').addEventListener('click', () => {
-    const oppen = $('.status').classList.toggle('oppen');
-    $('#mer').setAttribute('aria-expanded', String(oppen));
-  });
-  $('#lanval').addEventListener('change', e => visaLan(lanAv(e.target.value), true));
+  $('#lanval').addEventListener('change', e => valjLan(lanAv(e.target.value)));
   // Brytaren (#578): avstängd kandidat ⇒ knappen säger det och går inte att slå på.
   if (m && m.kandidat && m.kandidat.pa === false) {
     const c = document.querySelector('.chip[data-layer="kandidat"]');
@@ -520,7 +637,7 @@ map.on('load', async () => {
   map.on('click', 'kameror', e => { const p = e.features[0].properties;
     pop(e, `<h3>Fartkamera</h3><div>${esc(p.name)}</div><div class="k">${esc(vagNamn(p.road, true))}</div>`); });
   map.on('click', 'lan-fyll', e => { if (INBADDAD || under(e, ['vaglag', 'vaglag-traff', 'kandidat-traff', 'kandidat-stad', 'vader', 'vader-ovr', 'olyckor', 'kameror'])) return;
-    const slug = e.features[0].properties.slug; if (!lanVal || lanVal.slug !== slug) visaLan(lanAv(slug), true); });
+    const slug = e.features[0].properties.slug; if (!lanVal || lanVal.slug !== slug) valjLan(lanAv(slug)); });
   for (const id of ['vaglag', 'kandidat']) {
     map.on('mousemove', id + '-traff', e => map.setFilter(id + '-lys', ['==', ['get', 'segment_id'], e.features[0].properties.segment_id]));
     map.on('mouseleave', id + '-traff', () => map.setFilter(id + '-lys', ingen));
