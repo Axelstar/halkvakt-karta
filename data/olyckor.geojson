@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[24.086435238,61.558280036]},"properties":{"land":"FI","typ":"Olycka","msg":"Tie 9, Kangasala. Ensitiedote liikenneonnettomuudesta.  · Onnettomuus","allvar":null,"road":null,"start":"2027-01-01T04:00:00.000Z"}}]}
