@@ -316,7 +316,7 @@ let visaOrt = o => { valdOrt = o; };
     traffar = orter.filter(x => borjar(x) || (x.n + ' ' + x.na).split(/[\s–-]+/).some(w => w.startsWith(n)))
       .sort((a, b) => (b.egen && lika(b)) - (a.egen && lika(a)) || (b.egen && borjar(b)) - (a.egen && borjar(a)) || lika(b) - lika(a) || borjar(b) - borjar(a)).filter((x, i) => i < 7 || lika(x));
     vald = 0; ul.innerHTML = traffar.map((x, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}">${esc(x.namn)}<small>${esc(x.vid)}</small></li>`).join('')
-      || `<li class="tom">${hamtat ? `Hittar inte ”${esc(q.value.trim())}”. Prova en ort i närheten.` : 'Söker …'}</li>`;
+      || `<li class="tom">${hamtat ? `Hittar inte ”${esc(q.value.trim())}”. Zooma in på kartan där du ska köra.` : 'Söker …'}</li>`;
     ul.hidden = false; q.setAttribute('aria-expanded', 'true');
   };
   const ta = o => { q.value = o.namn; stang(); q.blur(); visaOrt(o); };
