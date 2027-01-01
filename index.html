@@ -688,13 +688,12 @@
     const fall = document.querySelector('.orter-fall'); if (fall) fall.open = false;
   }
   let traffar = [], vald = -1;
-  // Orterna utan egen sida (assets/orter-sok.json, byggd av verktyg/ortsok.py) öppnar närmaste ortssida inom 30 km, annars livekartan
-  // vid orten. Filen hämtas först när rutan används; går den inte att hämta söker rutan bland sajtens sidor som förut.
+  // Orterna utan egen sida (assets/orter-sok.json, byggd av verktyg/ortsok.py) öppnar livekartan, som svarar för orten. Orten står efter #
+  // och skickas aldrig till servern. Filen hämtas först när rutan används; går den inte att hämta söker rutan bland sajtens sidor som förut.
   let orter = [], hamtning = null, hamtat = false;
   const laddaOrter = () => hamtning ??= fetch('assets/orter-sok.json').then(r => r.json()).then(d => {
-    orter = d.orter.split('\n').map((rad, i) => { const [namn, punkt, sida, kommun] = rad.split('|'), s = d.sidor[sida], k = d.sidor[kommun];
-      return { namn, alias: '', href: s ? 'ort/' + s[0] + '/' : 'karta.html?ort=' + encodeURIComponent(punkt + ',' + namn), typ: s ? 'Visar ' + s[1] : 'På kartan',
-        vid: k ? k[1] : '', n: norm(namn), na: '', nv: '', rang: 2.5, ord: i }; });
+    orter = d.orter.split('\n').map((rad, i) => { const [namn, punkt, kommun] = rad.split('|');
+      return { namn, alias: '', href: 'karta.html#ort=' + encodeURIComponent(punkt + ',' + namn), typ: 'På kartan', vid: d.sidor[kommun][1], n: norm(namn), na: '', nv: '', rang: 2.5, ord: i }; });
   }).catch(() => {}).then(() => { hamtat = true; if (document.activeElement === q) visaForslag(); });
   const sok = t => { const n = norm(t), nv = vagFraga(n); if (!n) return [];
     const lika = x => x.n === n || x.na === n, borjar = x => x.n.startsWith(n) || x.na.startsWith(n), egen = x => x.rang !== 2.5;

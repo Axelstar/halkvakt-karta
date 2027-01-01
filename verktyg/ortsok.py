@@ -4,14 +4,9 @@
 Platserna kommer ur Wikidata (CC0): tätorter, småorter, byar, stadsdelar, flygplatser och skidorter med namn och läge.
 SCB:s tätorter 2023 (CC0, Halkvakts data/orter/tatorter.json) ger befolkningen, som ordnar träffarna.
 
-Livekartan flyttar sig till ortens läge. Startsidan öppnar en sida: ortssidorna visar läget inom 30 km från sin egen punkt
-(LS_NARA_KM i Halkvakts publish/lanssidor.ts).
-  1. Kommunens sida, om orten ligger inom 30 km från den.
-  2. Annars närmaste ortssida inom 30 km.
-  3. Annars livekartan vid ortens punkt. En ort långt bort får alltså aldrig en annan orts läge.
+Orterna med en egen sida står i sidor. De andra står i orter och öppnar livekartan, som svarar för just den orten.
 
-Filen: {"sidor": [[slug, namn, centralort, lon, lat], ...], "orter": "namn|lon,lat|sida|kommun\\n..."}, störst först. Sida och kommun är
-nummer i sidor: tom sida betyder livekartan, och tom kommun att den är samma som sidan.
+Filen: {"sidor": [[slug, namn, centralort, lon, lat], ...], "orter": "namn|lon,lat|kommun\\n..."}, störst först. Kommun är numret i sidor.
 
 Kör från repots rot:  python3 verktyg/ortsok.py <Halkvakts rot> [--platser fil.json]
 --platser läser en sparad hämtning, eller sparar den nya där när filen inte finns.
@@ -127,9 +122,6 @@ def lagg(namn, lon, lat, vikt):
     p = (lon, lat)
     k = kommun(p)
     hem = kommunsida[k] if k else narmast(p)
-    mal = hem if km(p, sidor[hem]['p']) <= NARA_KM else narmast(p)
-    if km(p, sidor[mal]['p']) > NARA_KM:
-        mal = None
     # "Lundby, Borås" och "Hamra, Ärla socken" är Wikidatas sätt att skilja lika namn åt.
     for d in (delar(namn) if ' och ' in namn else [namn.split(',')[0].strip()]):
         hittade.add((norm(d), k))
@@ -137,7 +129,7 @@ def lagg(namn, lon, lat, vikt):
             continue        # orten har en egen sida
         v = folk.get((d, k), vikt)
         if (d, hem) not in ut or v > ut[(d, hem)][0]:
-            ut[(d, hem)] = (v, d, f'{lon:.2f},{lat:.2f}', '' if mal is None else str(mal), '' if hem == mal else str(hem))
+            ut[(d, hem)] = (v, d, f'{lon:.2f},{lat:.2f}', str(hem))
 
 
 for plats in platser:
@@ -160,7 +152,6 @@ fil = os.path.join(ROT, 'assets', 'orter-sok.json')
 with open(fil + '.tmp', 'w', encoding='utf-8', newline='\n') as f:
     json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 os.replace(fil + '.tmp', fil)
-kartan = sum(not r[3] for r in rader)
-print(f'{len(rader)} orter: {len(rader) - kartan} till en ortssida, {kartan} till livekartan. {os.path.getsize(fil)} byte')
+print(f'{len(rader)} orter utan egen sida, {len(sidor)} med. {os.path.getsize(fil)} byte')
 if saknas:
     print(f'{len(saknas)} av SCB:s tätortsnamn finns inte i Wikidata och är inte med:', ', '.join(f'{d} ({k})' for d, k in saknas))
