@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[13.309172491,55.619624681]},"properties":{"land":"SE","typ":"Olycka","msg":"Singelolycka med personbil söder om Sånahusen.","allvar":"Stor påverkan","road":"Väg 820","start":"2027-01-02T01:11:00.000Z"}}]}
