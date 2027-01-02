@@ -8,36 +8,36 @@
   "andrad": "2027-01-01T20:30:01+00:00"
  },
  "https://halkvakt.se/lan/stockholm/": {
-  "lage": "ny halkrisk på 12 och vinterväglag på 5 av 45 vägavsnitt i Stockholms län, kallast −3,1 °C vid 216 Älta Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 7 och vinterväglag på 5 av 45 vägavsnitt i Stockholms län, kallast −3,3 °C vid 216 Älta Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/uppsala/": {
-  "lage": "ny halkrisk på 8 och vinterväglag på 5 av 25 vägavsnitt i Uppsala län, kallast −1,1 °C vid Lövstabruk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 8 och vinterväglag på 5 av 25 vägavsnitt i Uppsala län, kallast −1,2 °C vid Lövstabruk. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/sodermanland/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 18 av 24 vägavsnitt i Södermanlands län, kallast −1,7 °C vid 410 Sparreholm Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 11 av 24 vägavsnitt i Södermanlands län, kallast −1,9 °C vid 410 Sparreholm Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/ostergotland/": {
-  "lage": "ny halkrisk på 7 av 36 vägavsnitt i Östergötlands län, kallast −1,3 °C vid Arkösund. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 7 av 36 vägavsnitt i Östergötlands län, kallast −1,1 °C vid Gullebo. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/jonkoping/": {
-  "lage": "ny halkrisk på 4 och vinterväglag på 7 av 52 vägavsnitt i Jönköpings län, kallast −1,1 °C vid Gunneryd. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 och vinterväglag på 7 av 52 vägavsnitt i Jönköpings län, kallast −0,9 °C vid Gunneryd. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/kronoberg/": {
   "lage": "ingen halkrisk på 28 vägavsnitt i Kronobergs län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T03:00:20+00:00"
  },
  "https://halkvakt.se/lan/kalmar/": {
-  "lage": "ny halkrisk på 10 av 35 vägavsnitt i Kalmar län, kallast −1,0 °C vid Loftahammar. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 10 av 35 vägavsnitt i Kalmar län, kallast −1,1 °C vid Loftahammar. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/gotland/": {
-  "lage": "ny halkrisk på 11 av 11 vägavsnitt i Gotlands län, kallast −0,7 °C vid Rute. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 11 av 11 vägavsnitt i Gotlands län, kallast 0,0 °C vid Rute. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/blekinge/": {
   "lage": "ingen halkrisk på 12 vägavsnitt i Blekinge län, ingen mätstation under noll. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -52,12 +52,12 @@
   "andrad": "2027-01-02T06:00:05+00:00"
  },
  "https://halkvakt.se/lan/vastra-gotaland/": {
-  "lage": "ny halkrisk på 37 och vinterväglag på 10 av 133 vägavsnitt i Västra Götalands län, kallast −2,8 °C vid 1620 Marka Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 28 och vinterväglag på 10 av 133 vägavsnitt i Västra Götalands län, kallast −2,4 °C vid 1620 Marka Fjärryta. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/varmland/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 24 av 53 vägavsnitt i Värmlands län, kallast −4,3 °C vid Lisskogsåsen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 24 av 53 vägavsnitt i Värmlands län, kallast −4,1 °C vid Lisskogsåsen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/orebro/": {
   "lage": "ny halkrisk på 7 av 26 vägavsnitt i Örebro län, kallast −2,2 °C vid Basttjärn. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -68,88 +68,88 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/lan/dalarna/": {
-  "lage": "ny halkrisk på 8 och vinterväglag på 30 av 38 vägavsnitt i Dalarnas län, kallast −6,2 °C vid Sörsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 8 och vinterväglag på 30 av 38 vägavsnitt i Dalarnas län, kallast −6,0 °C vid Sörsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/gavleborg/": {
-  "lage": "ny halkrisk på 4 och vinterväglag på 22 av 27 vägavsnitt i Gävleborgs län, kallast −4,1 °C vid Hamnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 och vinterväglag på 22 av 27 vägavsnitt i Gävleborgs län, kallast −4,3 °C vid Ljusne. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/vasternorrland/": {
   "lage": "ingen ny halkrisk, vinterväglag på 23 av 23 vägavsnitt i Västernorrlands län, kallast −4,4 °C vid Hällbydammen. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T00:30:20+00:00"
  },
  "https://halkvakt.se/lan/jamtland/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 17 av 17 vägavsnitt i Jämtlands län, kallast −7,8 °C vid Gevsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 17 av 17 vägavsnitt i Jämtlands län, kallast −8,0 °C vid Gevsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/vasterbotten/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 45 av 46 vägavsnitt i Västerbottens län, kallast −8,5 °C vid Umasjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 45 av 46 vägavsnitt i Västerbottens län, kallast −8,7 °C vid Umasjö. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/lan/norrbotten/": {
   "lage": "ingen ny halkrisk, vinterväglag på 58 av 59 vägavsnitt i Norrbottens län, kallast −11,4 °C vid Vassijaure. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/vag/e4/": {
-  "lage": "ny halkrisk på 4 och vinterväglag på 19 av 54 vägavsnitt på E4, kallast −5,2 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 och vinterväglag på 19 av 54 vägavsnitt på E4, kallast −5,1 °C vid Bertnäs. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/vag/e6/": {
-  "lage": "ny halkrisk på 6 av 24 vägavsnitt på E6, kallast −0,1 °C vid Hogdalsmotet. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ny halkrisk på 4 av 24 vägavsnitt på E6, kallast −0,1 °C vid Hogdalsmotet. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/vag/e18/": {
-  "lage": "ny halkrisk på 3 och vinterväglag på 6 av 20 vägavsnitt på E18, kallast −3,0 °C vid Brottby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 och vinterväglag på 6 av 20 vägavsnitt på E18, kallast −2,7 °C vid Brottby. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/vag/e20/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 19 vägavsnitt på E20, kallast −1,6 °C vid Vallsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 19 vägavsnitt på E20, kallast −1,5 °C vid Vallsjön. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/vag/e22/": {
-  "lage": "ingen halkrisk på 19 vägavsnitt på E22, kallast −0,9 °C vid Braberg. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 19 vägavsnitt på E22, kallast −0,8 °C vid Braberg. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/vag/rv40/": {
-  "lage": "ny halkrisk på 4 och vinterväglag på 2 av 12 vägavsnitt på väg 40, kallast −0,3 °C vid Strängsered. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 4 och vinterväglag på 2 av 12 vägavsnitt på väg 40, kallast −0,2 °C vid Strängsered. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/stockholm/": {
-  "lage": "ny halkrisk på 4 av 12 vägavsnitt inom 10 km från Stockholm, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 12 vägavsnitt inom 10 km från Stockholm, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sodertalje/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Södertälje, vägbanan −3,0 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Södertälje, vägbanan −2,9 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/uppsala/": {
-  "lage": "ny halkrisk på 4 och vinterväglag på 2 av 10 vägavsnitt till och från Uppsala, vägbanan −0,6 °C vid 317 Ekolsundsbron Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 och vinterväglag på 2 av 10 vägavsnitt till och från Uppsala, vägbanan −0,3 °C vid 317 Ekolsundsbron Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/eskilstuna/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 6 av 6 vägavsnitt till och från Eskilstuna, vägbanan −1,5 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 6 av 6 vägavsnitt till och från Eskilstuna, vägbanan −1,9 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nykoping/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 5 vägavsnitt till och från Nyköping, vägbanan −1,4 °C vid Vallhalla. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Nyköping, vägbanan −1,6 °C vid Vallhalla. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/linkoping/": {
-  "lage": "ny halkrisk på 2 av 6 vägavsnitt till och från Linköping, vägbanan −0,7 °C vid Bankekind. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 6 vägavsnitt till och från Linköping, vägbanan −0,6 °C vid 527 Linköping Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/norrkoping/": {
-  "lage": "ingen halkrisk på 7 vägavsnitt till och från Norrköping, vägbanan −1,3 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 7 vägavsnitt till och från Norrköping, vägbanan −1,4 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/motala/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Motala, vägbanan −0,6 °C vid Fågelsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Motala, vägbanan −0,5 °C vid Igelbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/jonkoping/": {
-  "lage": "ingen halkrisk på 6 vägavsnitt till och från Jönköping, vägbanan −1,1 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 6 vägavsnitt till och från Jönköping, vägbanan −0,9 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vaxjo/": {
   "lage": "ingen halkrisk på 6 vägavsnitt till och från Växjö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -208,76 +208,76 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/uddevalla/": {
-  "lage": "ny halkrisk på 5 av 5 vägavsnitt till och från Uddevalla, vägbanan −0,4 °C vid Kalseröd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 1 av 5 vägavsnitt till och från Uddevalla, vägbanan −0,3 °C vid Kalseröd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/karlstad/": {
-  "lage": "ingen halkrisk på 6 vägavsnitt till och från Karlstad, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 6 vägavsnitt till och från Karlstad, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/arvika/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Arvika, vägbanan −0,3 °C vid 1739 Speked Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:00:05+00:00"
  },
  "https://halkvakt.se/ort/orebro/": {
-  "lage": "ny halkrisk på 1 av 5 vägavsnitt till och från Örebro, vägbanan −1,2 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 5 vägavsnitt till och från Örebro, vägbanan −1,4 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vasteras/": {
-  "lage": "ingen halkrisk på 5 vägavsnitt till och från Västerås, vägbanan −0,8 °C vid Eskilstuna Ö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Västerås, vägbanan −0,8 °C vid Gröndal. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/falun/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 5 av 6 vägavsnitt till och från Falun, vägbanan −3,5 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 5 av 6 vägavsnitt till och från Falun, vägbanan −3,3 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/borlange/": {
-  "lage": "ny halkrisk på 2 och vinterväglag på 2 av 4 vägavsnitt till och från Borlänge, vägbanan −3,5 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 och vinterväglag på 2 av 4 vägavsnitt till och från Borlänge, vägbanan −3,3 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/mora/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Mora, vägbanan −4,7 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Mora, vägbanan −5,2 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/salen/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sälen, vägbanan −6,2 °C vid Sörsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sälen, vägbanan −6,0 °C vid Sörsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/alvdalen/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Älvdalen, vägbanan −4,7 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Älvdalen, vägbanan −5,2 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/gavle/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Gävle, vägbanan −2,5 °C vid Hagsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/hudiksvall/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Hudiksvall, vägbanan −2,3 °C vid Enånger. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Hudiksvall, vägbanan −2,5 °C vid Enånger. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sundsvall/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Sundsvall, vägbanan −1,8 °C vid Nedansjö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/ornskoldsvik/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Örnsköldsvik, vägbanan −4,2 °C vid Mellansel. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Örnsköldsvik, vägbanan −4,1 °C vid Mellansel. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/harnosand/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Härnösand, vägbanan −1,7 °C vid Högakusten. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/solleftea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Sollefteå, vägbanan −3,7 °C vid Graninge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Sollefteå, vägbanan −3,8 °C vid Graninge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ostersund/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Östersund, vägbanan −4,3 °C vid Lillsjöhögen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Östersund, vägbanan −3,9 °C vid Lillsjöhögen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/umea/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 5 av 6 vägavsnitt till och från Umeå, vägbanan −3,7 °C vid Brattby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:00:20+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 5 av 6 vägavsnitt till och från Umeå, vägbanan −3,8 °C vid Brattby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/skelleftea/": {
   "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Skellefteå, vägbanan −4,8 °C vid Varuträsk. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -296,128 +296,128 @@
   "andrad": "2027-01-02T06:00:05+00:00"
  },
  "https://halkvakt.se/ort/pitea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Piteå, vägbanan −5,2 °C vid Bertnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Piteå, vägbanan −5,1 °C vid Bertnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kiruna/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kiruna, vägbanan −8,1 °C vid Kiruna. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:00:05+00:00"
  },
  "https://halkvakt.se/ort/botkyrka/": {
-  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Tumba, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Tumba, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/danderyd/": {
-  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Djursholm, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Djursholm, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ekero/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Ekerö, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Ekerö, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/haninge/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt inom 10 km från Handen, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Handen, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/huddinge/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Huddinge, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Huddinge, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/jarfalla/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Jakobsberg, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Jakobsberg, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lidingo/": {
-  "lage": "ny halkrisk på 2 av 8 vägavsnitt inom 10 km från Lidingö, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Lidingö, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nacka/": {
-  "lage": "ny halkrisk på 4 av 8 vägavsnitt inom 10 km från Nacka, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 8 vägavsnitt inom 10 km från Nacka, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/norrtalje/": {
-  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 4 vägavsnitt till och från Norrtälje, vägbanan −2,4 °C vid Vätterhaga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 4 vägavsnitt till och från Norrtälje, vägbanan −2,5 °C vid Vätterhaga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nykvarn/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Nykvarn, vägbanan −3,0 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Nykvarn, vägbanan −2,9 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nynashamn/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt inom 10 km från Nynäshamn, vägbanan −2,7 °C vid Västerhaninge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Nynäshamn, vägbanan −2,4 °C vid Västerhaninge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/salem/": {
-  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Salem, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Salem, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sigtuna/": {
-  "lage": "ingen halkrisk på 5 vägavsnitt till och från Sigtuna, vägbanan −3,1 °C vid Åkersberga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Sigtuna, vägbanan −2,7 °C vid Brottby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sollentuna/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Sollentuna, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Sollentuna, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/solna/": {
-  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Solna, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Solna, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sundbyberg/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Sundbyberg, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Sundbyberg, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/tyreso/": {
-  "lage": "ny halkrisk på 4 av 5 vägavsnitt inom 10 km från Tyresö, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 5 vägavsnitt inom 10 km från Tyresö, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/taby/": {
-  "lage": "ny halkrisk på 1 av 5 vägavsnitt till och från Täby, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 5 vägavsnitt till och från Täby, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/upplands-vasby/": {
-  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Upplands Väsby, vägbanan −3,1 °C vid Åkersberga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 8 vägavsnitt inom 10 km från Upplands Väsby, vägbanan −2,7 °C vid Brottby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/upplands-bro/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Kungsängen, vägbanan −3,1 °C vid Åkersberga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Kungsängen, vägbanan −2,7 °C vid Brottby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vallentuna/": {
-  "lage": "ny halkrisk på 3 av 8 vägavsnitt inom 10 km från Vallentuna, vägbanan −3,1 °C vid Åkersberga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 av 8 vägavsnitt inom 10 km från Vallentuna, vägbanan −2,8 °C vid Gustavsberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vaxholm/": {
-  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Vaxholm, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Vaxholm, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/varmdo/": {
-  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Gustavsberg, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Gustavsberg, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/osteraker/": {
-  "lage": "ny halkrisk på 4 av 6 vägavsnitt inom 10 km från Åkersberga, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 6 vägavsnitt inom 10 km från Åkersberga, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/enkoping/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Enköping, vägbanan −0,6 °C vid 317 Ekolsundsbron Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Enköping, vägbanan −0,4 °C vid Björndalsviken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/heby/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Heby, vägbanan −0,6 °C vid Jordbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Heby, vägbanan −0,5 °C vid Jordbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/habo-balsta/": {
-  "lage": "ny halkrisk på 2 av 3 vägavsnitt inom 10 km från Bålsta, vägbanan −1,3 °C vid 233 Kungsängen Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 3 vägavsnitt inom 10 km från Bålsta, vägbanan −1,2 °C vid Rotebro. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/knivsta/": {
-  "lage": "ny halkrisk på 1 av 4 vägavsnitt till och från Knivsta, vägbanan −1,3 °C vid 233 Kungsängen Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 4 vägavsnitt till och från Knivsta, vägbanan −1,2 °C vid Rotebro. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/tierp/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Tierp, vägbanan −1,1 °C vid Lövstabruk. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Tierp, vägbanan −1,2 °C vid Lövstabruk. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/alvkarleby/": {
   "lage": "ingen ny halkrisk, vinterväglag på 1 av 2 vägavsnitt inom 10 km från Skutskär, vägbanan −1,3 °C vid Gävle. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -428,80 +428,80 @@
   "andrad": "2027-01-02T05:00:20+00:00"
  },
  "https://halkvakt.se/ort/flen/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Flen, vägbanan −1,7 °C vid 410 Sparreholm Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Flen, vägbanan −1,9 °C vid 410 Sparreholm Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/gnesta/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 2 vägavsnitt inom 10 km från Gnesta, vägbanan −2,2 °C vid Grödinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Gnesta, vägbanan −1,9 °C vid 410 Sparreholm Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/katrineholm/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 5 vägavsnitt till och från Katrineholm, vägbanan −1,3 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 5 vägavsnitt till och från Katrineholm, vägbanan −1,4 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/oxelosund/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Oxelösund, vägbanan −1,3 °C vid Arkösund. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Oxelösund, vägbanan −1,2 °C vid Brohagen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/strangnas/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Strängnäs, vägbanan −1,5 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 4 vägavsnitt till och från Strängnäs, vägbanan −1,9 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/trosa/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Trosa, vägbanan −2,4 °C vid Landfjärden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Trosa, vägbanan −2,0 °C vid Landfjärden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vingaker/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Vingåker, vägbanan −1,3 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Vingåker, vägbanan −1,4 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/boxholm/": {
-  "lage": "ny halkrisk på 1 av 2 vägavsnitt inom 10 km från Boxholm, vägbanan −0,3 °C vid Vadstena. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 2 vägavsnitt inom 10 km från Boxholm, vägbanan −0,1 °C vid Ödeshög. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/finspang/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Finspång, vägbanan −1,3 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Finspång, vägbanan −1,4 °C vid Västeråsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kinda/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Kinda, vägbanan −0,3 °C vid Brokind. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Kinda, vägbanan −0,2 °C vid Brokind. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/mjolby/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Mjölby, vägbanan −0,6 °C vid Fågelsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Mjölby, vägbanan −0,4 °C vid Fågelsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/soderkoping/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Söderköping, vägbanan −0,9 °C vid Braberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Söderköping, vägbanan −0,8 °C vid Braberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vadstena/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Vadstena, vägbanan −0,6 °C vid Fågelsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Vadstena, vägbanan −0,4 °C vid Fågelsta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/valdemarsvik/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Valdemarsvik, vägbanan −0,8 °C vid Ringarum. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Valdemarsvik, vägbanan −0,7 °C vid Ringarum. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ydre/": {
-  "lage": "ny halkrisk på 2 och vinterväglag på 1 av 3 vägavsnitt inom 10 km från Österbymo, vägbanan −0,3 °C vid Rydsnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 och vinterväglag på 1 av 3 vägavsnitt inom 10 km från Österbymo, vägbanan −0,2 °C vid Rydsnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/atvidaberg/": {
   "lage": "ny halkrisk på 3 av 3 vägavsnitt till och från Åtvidaberg, vägbanan −1,1 °C vid Gullebo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/odeshog/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Ödeshög, vägbanan −0,5 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Ödeshög, vägbanan −0,6 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/aneby/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 2 av 3 vägavsnitt till och från Aneby, vägbanan −0,5 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 2 av 3 vägavsnitt till och från Aneby, vägbanan −0,6 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/eksjo/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 6 vägavsnitt till och från Eksjö, vägbanan −0,3 °C vid Rydsnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 6 vägavsnitt till och från Eksjö, vägbanan −0,2 °C vid Rydsnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/gislaved/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Gislaved. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -512,24 +512,24 @@
   "andrad": "2027-01-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/habo/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Habo, vägbanan −1,1 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Habo, vägbanan −0,9 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/mullsjo/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Mullsjö, vägbanan −1,1 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Mullsjö, vägbanan −0,9 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nassjo/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Nässjö, vägbanan −0,4 °C vid Järabacken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Nässjö, vägbanan −0,2 °C vid Järabacken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/savsjo/": {
   "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Sävsjö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:00:20+00:00"
  },
  "https://halkvakt.se/ort/tranas/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Tranås, vägbanan −0,5 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Tranås, vägbanan −0,6 °C vid Adelöv. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vaggeryd/": {
   "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Vaggeryd, vägbanan 0,0 °C vid Röksberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -612,8 +612,8 @@
   "andrad": "2027-01-02T06:00:05+00:00"
  },
  "https://halkvakt.se/ort/vastervik/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Västervik, vägbanan −1,0 °C vid Loftahammar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Västervik, vägbanan −1,1 °C vid Loftahammar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/karlshamn/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Karlshamn. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -764,16 +764,16 @@
   "andrad": "2027-01-02T03:00:20+00:00"
  },
  "https://halkvakt.se/ort/ale/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Nödinge-Nol, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Nödinge-Nol, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/alingsas/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Alingsås, vägbanan −0,9 °C vid Vårgårda. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/bengtsfors/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Bengtsfors, vägbanan −1,0 °C vid 1552 Gustavsfors Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Bengtsfors, vägbanan −1,1 °C vid 1552 Gustavsfors Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/bollebygd/": {
   "lage": "ingen halkrisk på 2 vägavsnitt till och från Bollebygd, vägbanan −0,4 °C vid Götsered. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -788,64 +788,64 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/falkoping/": {
-  "lage": "ingen halkrisk på 5 vägavsnitt till och från Falköping, vägbanan −2,8 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Falköping, vägbanan −2,4 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/fargelanda/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Färgelanda. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Färgelanda, vägbanan 0,0 °C vid 1534 Ellenö Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/grastorp/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Grästorp, vägbanan −0,7 °C vid 1602 Dönstorp Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 3 vägavsnitt till och från Grästorp, vägbanan −0,6 °C vid 1602 Dönstorp Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/gullspang/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Gullspång, vägbanan −1,6 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Gullspång, vägbanan −1,5 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/gotene/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Götene, vägbanan −1,2 °C vid Skaraberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/herrljunga/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Herrljunga, vägbanan −2,8 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Herrljunga, vägbanan −2,4 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hjo/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Hjo, vägbanan −1,1 °C vid Borgunda. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/harryda/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 8 vägavsnitt inom 10 km från Mölnlycke, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 8 vägavsnitt inom 10 km från Mölnlycke, vägbanan 0,0 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/karlsborg/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Karlsborg, vägbanan −1,0 °C vid Fagersanna. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Karlsborg, vägbanan −1,1 °C vid Fagersanna. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kungalv/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 6 vägavsnitt inom 10 km från Kungälv, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 6 vägavsnitt inom 10 km från Kungälv, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lerum/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Lerum, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Lerum, vägbanan −0,2 °C vid Alingsås. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lidkoping/": {
   "lage": "ingen halkrisk på 4 vägavsnitt till och från Lidköping, vägbanan −1,2 °C vid Skaraberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/lilla-edet/": {
-  "lage": "ny halkrisk på 3 av 3 vägavsnitt till och från Lilla Edet, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 2 av 3 vägavsnitt till och från Lilla Edet, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lysekil/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Lysekil, vägbanan −0,4 °C vid Kalseröd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 1 av 2 vägavsnitt till och från Lysekil, vägbanan −0,3 °C vid Kalseröd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/mariestad/": {
-  "lage": "ingen halkrisk på 6 vägavsnitt till och från Mariestad, vägbanan −1,3 °C vid Lyrestad. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 6 vägavsnitt till och från Mariestad, vägbanan −1,2 °C vid Lyrestad. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/mark/": {
   "lage": "ny halkrisk på 2 av 4 vägavsnitt inom 10 km från Kinna. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -856,40 +856,40 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/munkedal/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Munkedal. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 2 vägavsnitt till och från Munkedal, vägbanan 0,0 °C vid 1534 Ellenö Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/molndal/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 8 vägavsnitt inom 10 km från Mölndal. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:30:20+00:00"
  },
  "https://halkvakt.se/ort/orust/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt inom 10 km från Henån, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Henån, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/partille/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Partille, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Partille, vägbanan 0,0 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/skara/": {
-  "lage": "ingen halkrisk på 5 vägavsnitt till och från Skara, vägbanan −2,8 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt till och från Skara, vägbanan −2,4 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sotenas/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Sotenäs, vägbanan 0,0 °C vid Månsemyr. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Sotenäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/stenungsund/": {
-  "lage": "ny halkrisk på 2 av 8 vägavsnitt inom 10 km från Stenungsund, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Stenungsund, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/stromstad/": {
   "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Strömstad, vägbanan −0,1 °C vid Hogdalsmotet. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:30:20+00:00"
  },
  "https://halkvakt.se/ort/svenljunga/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt inom 10 km från Svenljunga, vägbanan 0,0 °C vid Sörbo2. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 3 vägavsnitt inom 10 km från Svenljunga, vägbanan −0,1 °C vid Sörbo2. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/tanum/": {
   "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Tanum. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -900,24 +900,24 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/tidaholm/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Tidaholm, vägbanan −2,8 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Tidaholm, vägbanan −2,4 °C vid 1620 Marka Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/tjorn/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Skärhamn, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Skärhamn, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/tranemo/": {
-  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Tranemo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Tranemo, vägbanan 0,0 °C vid 1502 Kila Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/toreboda/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Töreboda, vägbanan −1,6 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Töreboda, vägbanan −1,5 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ulricehamn/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Ulricehamn, vägbanan −0,7 °C vid Humla. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Ulricehamn, vägbanan −0,7 °C vid Od. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vara/": {
   "lage": "ingen halkrisk på 5 vägavsnitt till och från Vara, vägbanan −0,9 °C vid Vårgårda. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -932,48 +932,48 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/amal/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Åmål, vägbanan −0,3 °C vid Edsleskog. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Åmål, vägbanan −0,4 °C vid Edsleskog. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ockero/": {
   "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Öckerö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T03:30:03+00:00"
  },
  "https://halkvakt.se/ort/eda/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Charlottenberg, vägbanan −0,8 °C vid Bogen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Charlottenberg, vägbanan −0,9 °C vid Bogen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/filipstad/": {
   "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Filipstad, vägbanan −1,0 °C vid Pickarbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/forshaga/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Forshaga, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Forshaga, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/grums/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Grums, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 3 vägavsnitt till och från Grums, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hagfors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt inom 10 km från Hagfors, vägbanan −2,2 °C vid Lönnhöjden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt inom 10 km från Hagfors, vägbanan −2,1 °C vid Lönnhöjden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hammaro/": {
-  "lage": "ingen halkrisk på 5 vägavsnitt inom 10 km från Skoghall, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 5 vägavsnitt inom 10 km från Skoghall, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kil/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Kil, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Kil, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kristinehamn/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt till och från Kristinehamn, vägbanan −0,7 °C vid Immetorp. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt till och från Kristinehamn, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/munkfors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt inom 10 km från Munkfors, vägbanan −1,7 °C vid Gumhöjden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt inom 10 km från Munkfors, vägbanan −1,9 °C vid Gumhöjden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/storfors/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Storfors, vägbanan −1,0 °C vid Pickarbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -984,56 +984,56 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/saffle/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Säffle, vägbanan −0,3 °C vid Edsleskog. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Säffle, vägbanan −0,4 °C vid Edsleskog. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/torsby/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt till och från Torsby, vägbanan −3,1 °C vid Ruskåsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt till och från Torsby, vägbanan −3,0 °C vid Ruskåsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/arjang/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Årjäng, vägbanan −1,0 °C vid 1552 Gustavsfors Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Årjäng, vägbanan −1,1 °C vid 1552 Gustavsfors Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/askersund/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Askersund, vägbanan −0,9 °C vid Herrefallet. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Askersund, vägbanan −0,8 °C vid Herrefallet. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/degerfors/": {
   "lage": "ingen halkrisk på 2 vägavsnitt till och från Degerfors, vägbanan −0,8 °C vid Lekhyttan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:30:20+00:00"
  },
  "https://halkvakt.se/ort/hallsberg/": {
-  "lage": "ny halkrisk på 1 av 3 vägavsnitt inom 10 km från Hallsberg, vägbanan −1,2 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 3 vägavsnitt inom 10 km från Hallsberg, vägbanan −1,4 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hallefors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt inom 10 km från Hällefors, vägbanan −1,5 °C vid Sirsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 4 vägavsnitt inom 10 km från Hällefors, vägbanan −1,5 °C vid Kopparberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/karlskoga/": {
   "lage": "ingen halkrisk på 5 vägavsnitt till och från Karlskoga, vägbanan −0,8 °C vid Lekhyttan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/kumla/": {
-  "lage": "ny halkrisk på 3 av 6 vägavsnitt inom 10 km från Kumla, vägbanan −1,2 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 av 6 vägavsnitt inom 10 km från Kumla, vägbanan −1,4 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/laxa/": {
-  "lage": "ny halkrisk på 1 av 4 vägavsnitt till och från Laxå, vägbanan −1,6 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ny halkrisk på 1 av 4 vägavsnitt till och från Laxå, vägbanan −1,5 °C vid Vallsjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lekeberg/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Fjugesta, vägbanan −1,2 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Fjugesta, vägbanan −1,4 °C vid 1809 Lanna Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lindesberg/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt till och från Lindesberg, vägbanan −0,7 °C vid Hägernäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt till och från Lindesberg, vägbanan −1,1 °C vid Hägernäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ljusnarsberg/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Ljusnarsberg, vägbanan −2,6 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Ljusnarsberg, vägbanan −2,9 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nora/": {
   "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Nora, vägbanan −0,5 °C vid Lohällen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1060,12 +1060,12 @@
   "andrad": "2027-01-02T05:00:20+00:00"
  },
  "https://halkvakt.se/ort/norberg/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Norberg, vägbanan −1,9 °C vid Viksberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Norberg, vägbanan −1,7 °C vid Viksberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sala/": {
-  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 5 vägavsnitt till och från Sala, vägbanan −0,6 °C vid Jordbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 5 vägavsnitt till och från Sala, vägbanan −0,5 °C vid Jordbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/skinnskatteberg/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Skinnskatteberg, vägbanan −2,1 °C vid Riddarhyttan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1080,52 +1080,52 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/gagnef/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 2 av 3 vägavsnitt till och från Gagnef, vägbanan −3,5 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 2 av 3 vägavsnitt till och från Gagnef, vägbanan −3,3 °C vid Smälingen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hedemora/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Hedemora, vägbanan −1,9 °C vid Solvarbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Hedemora, vägbanan −2,0 °C vid Solvarbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/leksand/": {
   "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Leksand, vägbanan −4,6 °C vid Garsås. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/ludvika/": {
-  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Ludvika, vägbanan −2,6 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 4 av 4 vägavsnitt till och från Ludvika, vägbanan −2,9 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/malung-salen/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Malung-Sälen, vägbanan −4,3 °C vid Lisskogsåsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Malung-Sälen, vägbanan −4,1 °C vid Lisskogsåsen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/orsa/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Orsa, vägbanan −4,7 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Orsa, vägbanan −5,2 °C vid Spjutmosjön. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/rattvik/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Rättvik, vägbanan −4,6 °C vid Garsås. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/smedjebacken/": {
-  "lage": "ny halkrisk på 1 av 1 vägavsnitt inom 10 km från Smedjebacken, vägbanan −2,6 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 av 1 vägavsnitt inom 10 km från Smedjebacken, vägbanan −2,9 °C vid Skeppmora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sater/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Säter, vägbanan −3,2 °C vid Karlsvik. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Säter, vägbanan −3,0 °C vid Karlsvik. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vansbro/": {
-  "lage": "ny halkrisk på 1 och vinterväglag på 3 av 4 vägavsnitt till och från Vansbro, vägbanan −2,5 °C vid Nötberget. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 1 och vinterväglag på 3 av 4 vägavsnitt till och från Vansbro, vägbanan −2,6 °C vid Nötberget. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/bollnas/": {
-  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 4 vägavsnitt till och från Bollnäs, vägbanan −4,1 °C vid Hamnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 4 vägavsnitt till och från Bollnäs, vägbanan −4,3 °C vid Hamnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/hofors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt inom 10 km från Hofors, vägbanan −1,9 °C vid Ryggen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt inom 10 km från Hofors, vägbanan −2,0 °C vid Ryggen. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ljusdal/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Ljusdal, vägbanan −2,7 °C vid Snäre. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1140,20 +1140,20 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/ovanaker/": {
-  "lage": "inget väglag rapporterat inom 10 km från Edsbyn, vägbanan −1,8 °C vid Alfta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "inget väglag rapporterat inom 10 km från Edsbyn, vägbanan −1,9 °C vid Alfta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/sandviken/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Sandviken, vägbanan −2,1 °C vid Ockelbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Sandviken, vägbanan −2,2 °C vid Ockelbo. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/soderhamn/": {
-  "lage": "ny halkrisk på 2 av 3 vägavsnitt till och från Söderhamn, vägbanan −4,1 °C vid Hamnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 3 vägavsnitt till och från Söderhamn, vägbanan −4,3 °C vid Hamnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kramfors/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Kramfors, vägbanan −3,2 °C vid Grillom. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Kramfors, vägbanan −3,1 °C vid Grillom. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/timra/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Timrå, vägbanan −1,8 °C vid Nedansjö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1164,8 +1164,8 @@
   "andrad": "2027-01-01T22:00:01+00:00"
  },
  "https://halkvakt.se/ort/berg/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Svenstavik, vägbanan −5,2 °C vid Brånan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Svenstavik, vägbanan −5,3 °C vid Brånan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/bracke/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Bräcke, vägbanan −3,8 °C vid Lillkrog. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1176,20 +1176,20 @@
   "andrad": "2027-01-01T15:00:04+00:00"
  },
  "https://halkvakt.se/ort/krokom/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Krokom, vägbanan −4,8 °C vid Mattmar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Krokom, vägbanan −4,7 °C vid Mattmar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ragunda/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Hammarstrand, vägbanan −3,8 °C vid Ärtrik. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Hammarstrand, vägbanan −3,7 °C vid Ärtrik. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/stromsund/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Strömsund, vägbanan −4,2 °C vid Hallviken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Strömsund, vägbanan −4,3 °C vid Hallviken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/are/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Åre, vägbanan −4,8 °C vid Mattmar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Åre, vägbanan −4,7 °C vid Mattmar. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/bjurholm/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Bjurholm, vägbanan −4,1 °C vid Älgmyran. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1200,8 +1200,8 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/mala/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Malå, vägbanan −7,3 °C vid Holmfors 2. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Malå, vägbanan −7,7 °C vid Holmfors 2. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nordmaling/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt inom 10 km från Nordmaling, vägbanan −3,8 °C vid Nyåker. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1216,16 +1216,16 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/sorsele/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sorsele, vägbanan −7,5 °C vid Giltjaur. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Sorsele, vägbanan −7,8 °C vid Giltjaur. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/storuman/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Storuman, vägbanan −8,0 °C vid Lomselenäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Storuman, vägbanan −8,1 °C vid Lomselenäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vindeln/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Vindeln, vägbanan −4,9 °C vid Hjuken/Hällnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Vindeln, vägbanan −4,8 °C vid Hjuken/Hällnäs. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vannas/": {
   "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Vännäs, vägbanan −4,1 °C vid Älgmyran. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1236,116 +1236,116 @@
   "andrad": "2027-01-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/arjeplog/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Arjeplog, vägbanan −7,7 °C vid Allejaur. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Arjeplog, vägbanan −7,9 °C vid Allejaur. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/arvidsjaur/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Arvidsjaur, vägbanan −7,3 °C vid Rönnberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Arvidsjaur, vägbanan −7,2 °C vid Rönnberg. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/boden/": {
   "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt till och från Boden, vägbanan −6,7 °C vid Bredåker. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:00:20+00:00"
  },
  "https://halkvakt.se/ort/gallivare/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Gällivare, vägbanan −8,7 °C vid Avvakko. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Gällivare, vägbanan −8,6 °C vid Avvakko. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/haparanda/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Haparanda, vägbanan −2,2 °C vid Seskarö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Haparanda, vägbanan −2,1 °C vid Salmis. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/jokkmokk/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Jokkmokk, vägbanan −7,0 °C vid Vajmat. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Jokkmokk, vägbanan −7,1 °C vid Vajmat. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kalix/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kalix, vägbanan −4,8 °C vid Töre. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 2 vägavsnitt till och från Kalix, vägbanan −4,6 °C vid Töre. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/pajala/": {
   "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Pajala, vägbanan −5,7 °C vid Aareavaara. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/alvsbyn/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Älvsbyn, vägbanan −7,6 °C vid Riddarhällan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T04:30:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 4 av 4 vägavsnitt till och från Älvsbyn, vägbanan −7,7 °C vid Riddarhällan. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/overkalix/": {
   "lage": "ingen ny halkrisk, vinterväglag på 2 av 3 vägavsnitt till och från Överkalix, vägbanan −6,4 °C vid Lansån. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T05:30:20+00:00"
  },
  "https://halkvakt.se/ort/overtornea/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Övertorneå, vägbanan −3,8 °C vid Övertorneå. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:00:20+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Övertorneå, vägbanan −3,7 °C vid Övertorneå. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/bro/": {
   "lage": "ny halkrisk på 1 av 2 vägavsnitt inom 10 km från Bro, vägbanan −2,4 °C vid Ekerö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/fisksatra/": {
-  "lage": "ny halkrisk på 4 av 5 vägavsnitt inom 10 km från Fisksätra, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 5 vägavsnitt inom 10 km från Fisksätra, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/jarna/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Järna, vägbanan −3,0 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt inom 10 km från Järna, vägbanan −2,9 °C vid Tullinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/rimbo/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Rimbo, vägbanan −3,1 °C vid Åkersberga. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 3 av 3 vägavsnitt till och från Rimbo, vägbanan −2,7 °C vid Brottby. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/saltsjobaden/": {
-  "lage": "ny halkrisk på 3 av 3 vägavsnitt inom 10 km från Saltsjöbaden, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 3 vägavsnitt inom 10 km från Saltsjöbaden, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/vasterhaninge/": {
-  "lage": "ny halkrisk på 2 av 2 vägavsnitt till och från Västerhaninge, vägbanan −3,1 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Västerhaninge, vägbanan −3,3 °C vid 216 Älta Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/alsike/": {
-  "lage": "ny halkrisk på 2 av 5 vägavsnitt inom 10 km från Alsike, vägbanan −1,3 °C vid 233 Kungsängen Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 2 av 5 vägavsnitt inom 10 km från Alsike, vägbanan −1,0 °C vid 233 Kungsängen Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/storvreta/": {
-  "lage": "ny halkrisk på 3 av 6 vägavsnitt inom 10 km från Storvreta, vägbanan −0,3 °C vid Drälinge. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 av 6 vägavsnitt inom 10 km från Storvreta, vägbanan −0,6 °C vid Dannemora. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/savja/": {
-  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 8 vägavsnitt inom 10 km från Sävja, vägbanan −0,6 °C vid 317 Ekolsundsbron Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ny halkrisk på 3 och vinterväglag på 1 av 8 vägavsnitt inom 10 km från Sävja, vägbanan −0,3 °C vid 317 Ekolsundsbron Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/torshalla/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt inom 10 km från Torshälla, vägbanan −1,5 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 5 av 5 vägavsnitt inom 10 km från Torshälla, vägbanan −1,9 °C vid 417 Slytan Fjärryta. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/krokek/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Krokek, vägbanan −1,3 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Krokek, vägbanan −1,4 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/lindo/": {
-  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Lindö, vägbanan −1,3 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 8 vägavsnitt inom 10 km från Lindö, vägbanan −1,4 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/ljungsbro/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Ljungsbro, vägbanan −1,0 °C vid Hällestad. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt inom 10 km från Ljungsbro, vägbanan −0,9 °C vid Hällestad. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/aby/": {
-  "lage": "ingen halkrisk på 4 vägavsnitt till och från Åby, vägbanan −1,3 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 4 vägavsnitt till och från Åby, vägbanan −1,4 °C vid Nya Korsbäcken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/anderstorp/": {
   "lage": "ingen halkrisk på 5 vägavsnitt inom 10 km från Anderstorp. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
   "andrad": "2027-01-02T04:30:20+00:00"
  },
  "https://halkvakt.se/ort/bankeryd/": {
-  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Bankeryd, vägbanan −1,1 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Bankeryd, vägbanan −0,9 °C vid Gunneryd. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/taberg/": {
-  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Taberg, vägbanan −0,4 °C vid Järabacken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T05:30:20+00:00"
+  "lage": "ingen halkrisk på 7 vägavsnitt inom 10 km från Taberg, vägbanan −0,2 °C vid Järabacken. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/farjestaden/": {
   "lage": "ingen halkrisk på 3 vägavsnitt till och från Färjestaden. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
@@ -1432,28 +1432,28 @@
   "andrad": "2027-01-02T06:30:00+00:00"
  },
  "https://halkvakt.se/ort/grabo/": {
-  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Gråbo, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 3 vägavsnitt inom 10 km från Gråbo, vägbanan −0,2 °C vid Alingsås. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/landvetter/": {
-  "lage": "ingen halkrisk på 2 vägavsnitt till och från Landvetter, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 2 vägavsnitt till och från Landvetter, vägbanan 0,0 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/nordostra-goteborg/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 2 av 8 vägavsnitt inom 10 km från Nordöstra Göteborg, vägbanan −0,4 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 2 av 8 vägavsnitt inom 10 km från Nordöstra Göteborg, vägbanan 0,0 °C vid Lillhem. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/surte/": {
-  "lage": "ingen ny halkrisk, vinterväglag på 1 av 8 vägavsnitt inom 10 km från Surte, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen ny halkrisk, vinterväglag på 1 av 8 vägavsnitt inom 10 km från Surte, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/alvangen/": {
-  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Älvängen, vägbanan −0,6 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:00:05+00:00"
+  "lage": "ingen halkrisk på 1 vägavsnitt inom 10 km från Älvängen, vägbanan −0,5 °C vid Tjörnbron. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/skare/": {
-  "lage": "ingen halkrisk på 6 vägavsnitt inom 10 km från Skåre, vägbanan −0,6 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
-  "andrad": "2027-01-02T06:30:00+00:00"
+  "lage": "ingen halkrisk på 6 vägavsnitt inom 10 km från Skåre, vägbanan −0,9 °C vid Alster. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
+  "andrad": "2027-01-02T07:00:03+00:00"
  },
  "https://halkvakt.se/ort/kvissleby/": {
   "lage": "ingen ny halkrisk, vinterväglag på 1 av 1 vägavsnitt inom 10 km från Kvissleby, vägbanan −1,8 °C vid Nedansjö. Appen varnar med rösten när du kör. Trafikverkets väglag, vägtemperatur och olyckor, uppdaterat var 30:e minut.",
